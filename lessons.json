@@ -901,6 +901,411 @@
           ]
         }
       ]
+    },
+    {
+      "id": "week-02",
+      "title": "第 2 週（12/11 考卷錯題特訓 ＋ 讀本 p.15–27）",
+      "items": [
+        {
+          "id": "week2-review-quiz-1211",
+          "title": "📝 考卷錯題特訓（12/11）",
+          "subtitle": "繪本範圍錯題拼字、造句與文法重點加強",
+          "icon": "📝",
+          "badge": "✨ 錯題克星小勳章",
+          "words": [
+            {
+              "en": "put on",
+              "zh": "穿上",
+              "hint": "自然發音提示：put (p-u-t) + on"
+            },
+            {
+              "en": "shoes",
+              "zh": "鞋子",
+              "hint": "自然發音提示：sh-oe-s（記得是 oe 不是 u 喔！）"
+            },
+            {
+              "en": "finally",
+              "zh": "終於；最後",
+              "hint": "自然發音提示：fi-nal-ly（記得有 a 和兩個 l 喔！）"
+            },
+            {
+              "en": "find",
+              "zh": "找到",
+              "hint": "自然發音提示：f-ind（i 發長音 ai）"
+            },
+            {
+              "en": "beach",
+              "zh": "海灘",
+              "hint": "自然發音提示：b-ea-ch（ea 發長音 i）"
+            },
+            {
+              "en": "seaside",
+              "zh": "海邊",
+              "hint": "自然發音提示：sea-side"
+            }
+          ],
+          "sentences": [
+            {
+              "en": "My sister and I wanted to put on our shoes, but we couldn't find them.",
+              "zh": "我和姐姐想要穿上我們的鞋子，但我們找不到。"
+            },
+            {
+              "en": "When our car finally arrived at the seaside, we ran to the beach happily.",
+              "zh": "當車子終於到達海邊，我們快樂地跑向海灘。"
+            }
+          ],
+          "grammar": [
+            {
+              "prompt": "It is cold outside. Please ______ your coat.",
+              "zh": "外面很冷，請穿上你的外套。",
+              "options": [
+                "put on",
+                "take off",
+                "look for",
+                "get up"
+              ],
+              "answer": "put on",
+              "fullSentence": "It is cold outside. Please put on your coat.",
+              "hint": "「穿上」衣服或鞋子要用固定片語 put on 喔！"
+            },
+            {
+              "prompt": "We waited for an hour, and the bus ______ arrived.",
+              "zh": "我們等了一小時，公車終於來了。",
+              "options": [
+                "final",
+                "finally",
+                "find",
+                "fine"
+              ],
+              "answer": "finally",
+              "fullSentence": "We waited for an hour, and the bus finally arrived.",
+              "hint": "「終於」用來修飾動詞 arrived，要選字尾有 -ly 的 finally！"
+            },
+            {
+              "prompt": "Do you ______ your teeth twice a day?",
+              "zh": "你一天刷牙兩次嗎？",
+              "options": [
+                "pull",
+                "call",
+                "brush",
+                "start"
+              ],
+              "answer": "brush",
+              "fullSentence": "Do you brush your teeth twice a day?",
+              "hint": "「刷牙」的動詞是 brush（brush your teeth）喔！"
+            }
+          ],
+          "reading": []
+        },
+        {
+          "id": "week2-reader-p15-27",
+          "title": "🐥 本週讀本（p.15–27 完結篇）",
+          "subtitle": "《The Chick Is Bored》後半段閱讀測驗（共 2 篇故事、8 題）",
+          "icon": "🐥",
+          "badge": "🏆 森林故事屋完結達人勳章",
+          "words": [],
+          "sentences": [],
+          "grammar": [],
+          "reading": [
+            {
+              "title": "Part 4: Like Miss Cat（p.15–19）",
+              "sentencePairs": [
+                {
+                  "en": "The chick sits, stands, and lies at the door.",
+                  "zh": "小雞在門口坐著、站著，又躺著。"
+                },
+                {
+                  "en": "The whole morning, no one else comes to his house.",
+                  "zh": "整個早上，沒有其他人來到他家。"
+                },
+                {
+                  "en": "He is bored--very bored, in fact.",
+                  "zh": "他覺得很無聊——事實上是非常無聊。"
+                },
+                {
+                  "en": "At noon, he sees the bird coming home from school.",
+                  "zh": "在中午，他看到小鳥放學回家。"
+                },
+                {
+                  "en": "\"Why didn't you go to school today?\" asks his friend.",
+                  "zh": "「你今天怎麼沒去上學？」他的朋友問。"
+                },
+                {
+                  "en": "\"There is a new student in our class. She is cute and fun. She just sat next to your desk. I think you would like to meet her tomorrow.\"",
+                  "zh": "「我們班來了一位新同學。她又可愛又有趣。她就坐在你的桌子旁邊。我想你明天會很想認識她。」"
+                },
+                {
+                  "en": "The chick is upset to hear that. He thinks that he should have gone to school this morning.",
+                  "zh": "小雞聽到這件事感到很懊惱。他覺得自己今天早上原本應該去上學的。"
+                },
+                {
+                  "en": "\"Staying at the door is so boring,\" the chick says to the old turtle later.",
+                  "zh": "「待在門口好無聊喔，」小雞後來對老烏龜說。"
+                },
+                {
+                  "en": "\"So, do you know anyone else who has a more interesting life than you do?\" asks the old turtle.",
+                  "zh": "「那麼，你還認識其他生活比你更有趣的人嗎？」老烏龜問。"
+                },
+                {
+                  "en": "The chick thinks for a while. Then he says, \"Miss Cat!\"",
+                  "zh": "小雞想了一會兒，然後說：「貓小姐！」"
+                },
+                {
+                  "en": "\"What is so interesting about her life?\" asks the old turtle.",
+                  "zh": "「她的生活有什麼有趣的？」老烏龜問。"
+                },
+                {
+                  "en": "\"She can sleep during the day. At night, she doesn't have to sleep. She can do what she wants at night.\"",
+                  "zh": "「她可以在白天睡覺。到了晚上，她不必睡覺。她晚上想做什麼就可以做什麼。」"
+                },
+                {
+                  "en": "\"She is always alone. She walks on the quiet streets. When she is lonely, she looks for friends. When she is hungry, she looks for rats. How interesting it is to stay up the whole night!\"",
+                  "zh": "「她總是單獨一人，走在安靜的街上。當她孤獨時，她就去找朋友；當她餓了，她就去找老鼠。整晚待著不睡是多麼有趣呀！」"
+                },
+                {
+                  "en": "This time, the old turtle doesn't say anything for a long, long time. The chick looks at him, wondering what he is thinking.",
+                  "zh": "這一次，老烏龜好久好久都沒有說話。小雞看著他，想知道他在想什麼。"
+                },
+                {
+                  "en": "Finally, the old turtle says, \"Do you really think that her life is more interesting than yours?\"",
+                  "zh": "最後，老烏龜說：「你真的認為她的生活比你的更有趣嗎？」"
+                },
+                {
+                  "en": "\"Yes, of course!\" the chick says.",
+                  "zh": "「是的，當然！」小雞說。"
+                },
+                {
+                  "en": "\"Then you can live like Miss Cat,\" the old turtle says. \"But be careful, or you might get into trouble.\"",
+                  "zh": "「那你可以像貓小姐一樣生活，」老烏龜說，「但要當心，否則你可能會惹麻煩。」"
+                },
+                {
+                  "en": "The chick sleeps the whole afternoon. He wakes up at night. He feels so great.",
+                  "zh": "小雞睡了整個下午。他在晚上醒來，覺得精神很好。"
+                },
+                {
+                  "en": "After he has dinner, he goes out for fun. Everything has become quiet. There are fewer people on the streets. He has nothing to do. Then he thinks of his friend.",
+                  "zh": "吃完晚餐後，他出門找樂子。一切都變得安靜了，街上的人也變少了。他沒事可做，於是想到他的朋友。"
+                },
+                {
+                  "en": "He goes to knock on the door of the bird's house. The bird's mother opens the door.",
+                  "zh": "他去敲小鳥家的門。小鳥的媽媽打開了門。"
+                },
+                {
+                  "en": "\"Why did you knock at this time of the night?\" she asks. \"It is ten o'clock. Go home. It's time for bed.\"",
+                  "zh": "「你怎麼在晚上這個時間敲門？」她問，「已經十點鐘了。回家吧，這是睡覺時間。」"
+                },
+                {
+                  "en": "She shuts the door loudly in his face.",
+                  "zh": "她當著他的面用力把門關上。"
+                }
+              ],
+              "paragraphs": [
+                "The chick sits, stands, and lies at the door. The whole morning, no one else comes to his house. He is bored--very bored, in fact.",
+                "At noon, he sees the bird coming home from school. \"Why didn't you go to school today?\" asks his friend. \"There is a new student in our class. She is cute and fun. She just sat next to your desk. I think you would like to meet her tomorrow.\"",
+                "The chick is upset to hear that. He thinks that he should have gone to school this morning.",
+                "\"Staying at the door is so boring,\" the chick says to the old turtle later. \"So, do you know anyone else who has a more interesting life than you do?\" asks the old turtle. The chick thinks for a while. Then he says, \"Miss Cat!\"",
+                "\"What is so interesting about her life?\" asks the old turtle. \"She can sleep during the day. At night, she doesn't have to sleep. She can do what she wants at night. She is always alone. She walks on the quiet streets. When she is lonely, she looks for friends. When she is hungry, she looks for rats. How interesting it is to stay up the whole night!\"",
+                "This time, the old turtle doesn't say anything for a long, long time. The chick looks at him, wondering what he is thinking. Finally, the old turtle says, \"Do you really think that her life is more interesting than yours?\" \"Yes, of course!\" the chick says. \"Then you can live like Miss Cat,\" the old turtle says. \"But be careful, or you might get into trouble.\"",
+                "The chick sleeps the whole afternoon. He wakes up at night. He feels so great. After he has dinner, he goes out for fun. Everything has become quiet. There are fewer people on the streets. He has nothing to do. Then he thinks of his friend.",
+                "He goes to knock on the door of the bird's house. The bird's mother opens the door. \"Why did you knock at this time of the night?\" she asks. \"It is ten o'clock. Go home. It's time for bed.\" She shuts the door loudly in his face."
+              ],
+              "questions": [
+                {
+                  "q": "What happens during the whole morning while the chick stays at the door?",
+                  "options": [
+                    "A. Many friends come to play with him.",
+                    "B. No one else comes and he is very bored.",
+                    "C. He goes to school with the bird.",
+                    "D. He sleeps until noon."
+                  ],
+                  "answer": "B. No one else comes and he is very bored.",
+                  "hint": "看看第一段，整個早上（The whole morning）有沒有其他人來他家？小雞的感覺是什麼呢？"
+                },
+                {
+                  "q": "Why is the chick upset after talking to the bird?",
+                  "options": [
+                    "A. Because the bird ate all the cookies.",
+                    "B. Because he lost his shoes.",
+                    "C. Because there is a cute new student sitting next to his desk.",
+                    "D. Because the bird didn't talk to him."
+                  ],
+                  "answer": "C. Because there is a cute new student sitting next to his desk.",
+                  "hint": "看看小鳥朋友跟小雞說班上發生了什麼新鮮事（new student）！"
+                },
+                {
+                  "q": "Why does the chick think Miss Cat's life is interesting?",
+                  "options": [
+                    "A. She can sleep during the day and stay up the whole night.",
+                    "B. She goes to school every morning.",
+                    "C. She eats cake and chocolate all day.",
+                    "D. She stands at the door and barks."
+                  ],
+                  "answer": "A. She can sleep during the day and stay up the whole night.",
+                  "hint": "找找看小雞怎麼形容貓小姐白天（during the day）和晚上（at night）的生活喔！"
+                },
+                {
+                  "q": "Why does the bird's mother shut the door loudly?",
+                  "options": [
+                    "A. Because she doesn't know the chick.",
+                    "B. Because the bird is not at home.",
+                    "C. Because it is raining outside.",
+                    "D. Because it is ten o'clock at night and time for bed."
+                  ],
+                  "answer": "D. Because it is ten o'clock at night and time for bed.",
+                  "hint": "看看最後一段小鳥媽媽開門後說現在幾點（ten o'clock）了？"
+                }
+              ]
+            },
+            {
+              "title": "Part 5: The Wolf & The Old Turtle's Secret（p.20–27）",
+              "sentencePairs": [
+                {
+                  "en": "The chick has to leave. He feels sad. He has no one to talk to at this time of the night.",
+                  "zh": "小雞只好離開。他覺得很難過，在晚上這個時間沒有人可以跟他說話。"
+                },
+                {
+                  "en": "When he is wandering on the streets, he hears a car coming from behind. The car stops. Out comes a sheep. Somehow, he finds that the sheep looks strange.",
+                  "zh": "當他在街上遊蕩時，聽到身後有車子開過來。車子停了下來，走出一隻綿羊。不知怎的，他覺得這隻綿羊看起來怪怪的。"
+                },
+                {
+                  "en": "\"Hi, dear, where are you going at this time of the night?\" the sheep asks. \"Where are your parents?\"",
+                  "zh": "「嗨，親愛的，你晚上這個時間要去哪裡？」綿羊問，「你的父母在哪裡？」"
+                },
+                {
+                  "en": "The chick finds that the sheep's legs are thick and have long hair. He also finds that the sheep sounds strange, too. Anyway, he is happy to have someone to talk to at this moment when he is lonely.",
+                  "zh": "小雞發現綿羊的腿很粗而且長著長毛，也覺得綿羊的聲音聽起來很奇怪。無論如何，在此刻孤單的時候有人可以聊天，他還是很開心。"
+                },
+                {
+                  "en": "The chick answers, \"I am alone. I have nothing to do.\"",
+                  "zh": "小雞回答：「我單獨一人，沒事可做。」"
+                },
+                {
+                  "en": "\"Then come to my house,\" the sheep says kindly. \"I will give you some food and drinks. We can talk for as long as we want to.\" The chick agrees to go with the sheep.",
+                  "zh": "「那就來我家吧，」綿羊親切地說，「我會給你一些食物和飲料，我們想聊多久就可以聊多久。」小雞答應跟綿羊一起走。"
+                },
+                {
+                  "en": "Just at that moment, there is a police siren. As soon as the sheep sees the police car coming, he panics. When he turns to run away, something drops from his face to the ground. It is a mask.",
+                  "zh": "就在那一刻，響起了警車的警笛聲。綿羊一看到警車開過來就恐慌起來。當他轉身想逃跑時，有個東西從他臉上掉落到地上。那是一個面具。"
+                },
+                {
+                  "en": "The chick is greatly shocked. The sheep turns out to be a wolf!",
+                  "zh": "小雞非常震驚。這隻綿羊竟然是一隻狼！"
+                },
+                {
+                  "en": "\"Come with me quickly!\" the wolf says as he wants to pull the chick into his car.",
+                  "zh": "「快跟我走！」狼一邊說，一邊想把小雞拉進車裡。"
+                },
+                {
+                  "en": "\"No!\" the chick says. He knows that a wolf is a dangerous animal. He runs away. When seeing this, the wolf has to get into the car and drive away without the chick.",
+                  "zh": "「不要！」小雞說。他知道狼是危險的動物，於是趕緊跑走。狼看到這樣，只好自己上車開車逃跑。"
+                },
+                {
+                  "en": "The police car stops beside the chick. Out comes a police lion.",
+                  "zh": "警車停在小雞旁邊，走出來一隻獅子警察。"
+                },
+                {
+                  "en": "\"It is the wolf again!\" the police lion says, picking up the mask from the ground. \"He was wearing this mask to fool you. Many animals were sent to prison because of this bad wolf. Anyone who makes friends with this guy will someday get into trouble. I came in time. You are lucky.\"",
+                  "zh": "「又是這隻狼！」獅子警察撿起地上的面具說，「他戴著這個面具想愚弄你。很多動物因為這隻壞狼而被送進監獄。任何跟這傢伙交朋友的人總有一天會惹麻煩。我及時趕到了，你真幸運。」"
+                },
+                {
+                  "en": "The next day, on his way to school, the chick sees the old turtle still lying on the stone in the pond.",
+                  "zh": "隔天，在上學的路上，小雞看到老烏龜依然躺在池塘裡的石頭上。"
+                },
+                {
+                  "en": "\"It is dangerous going out at midnight,\" the chick says. \"Yes, I know that,\" the old turtle agrees.",
+                  "zh": "「半夜出門很危險，」小雞說。「是的，我知道，」老烏龜同意。"
+                },
+                {
+                  "en": "\"So why did you still ask me to live like Miss Cat?\" \"How else could I make you understand,\" the old turtle says, \"that school life is the most interesting?\"",
+                  "zh": "「那你為什麼還要叫我像貓小姐一樣生活？」老烏龜說：「除了這樣，我還有什麼方法能讓你明白，學校生活才是最有趣的呢？」"
+                },
+                {
+                  "en": "The chick asks, \"By the way, why do you lie on the same stone in the pond all day long? Don't you feel bored?\"",
+                  "zh": "小雞問：「對了，你為什麼整天都躺在池塘裡同一塊石頭上？你不覺得無聊嗎？」"
+                },
+                {
+                  "en": "\"I do feel bored,\" says the old turtle. \"But what else can I do? I am too old to go to school.\"",
+                  "zh": "「我確實覺得無聊，」老烏龜說，「但我還能做什麼呢？我已經太老不能上學了。」"
+                },
+                {
+                  "en": "\"Didn't you go to school when you were young?\" asks the chick. \"No, I didn't,\" the old turtle says. He lowers his head, feeling sad and sorry for himself. \"I fooled around with friends who didn't like going to school like me.\"",
+                  "zh": "「你年輕時沒有去上學嗎？」小雞問。「沒有，」老烏龜低下頭，替自己感到難過和後悔，「我跟一群和我一樣不愛上學的朋友四處鬼混。」"
+                },
+                {
+                  "en": "\"What was the reason you didn't go to school?\" \"One day, I met a wolf. At first, I didn't like him. But later, we became friends. He taught me to smoke, drink, and steal. Later, I stole things. I was caught by the police. Then I was put in prison. When I was set free, I was too old to go to school.\"",
+                  "zh": "「你沒去上學的原因是什麼？」「有一天我碰到一隻狼。起初我不喜歡他，但後來我們成了朋友。他教我抽菸、喝酒和偷竊。後來我偷了東西，被警察抓到，接著被關進監獄。當我被釋放時，已經太老不能上學了。」"
+                },
+                {
+                  "en": "The chick is greatly shocked. Now he thinks it was lucky he didn't go with the wolf.",
+                  "zh": "小雞非常震驚。現在他覺得自己沒有跟狼走真是太幸運了。"
+                },
+                {
+                  "en": "\"Thank you for teaching me a lesson,\" the chick says to the old turtle. \"School life is the most interesting life I have ever found.\" After that, the chick goes to school happily every day.",
+                  "zh": "「謝謝你教了我一課，」小雞對老烏龜說，「學校生活是我曾經發現最有趣的生活。」從那以後，小雞每天都開開心心地去上學。"
+                }
+              ],
+              "paragraphs": [
+                "The chick has to leave. He feels sad. He has no one to talk to at this time of the night. When he is wandering on the streets, he hears a car coming from behind. The car stops. Out comes a sheep. Somehow, he finds that the sheep looks strange.",
+                "\"Hi, dear, where are you going at this time of the night?\" the sheep asks. \"Where are your parents?\" The chick finds that the sheep's legs are thick and have long hair. He also finds that the sheep sounds strange, too. Anyway, he is happy to have someone to talk to at this moment when he is lonely. The chick answers, \"I am alone. I have nothing to do.\"",
+                "\"Then come to my house,\" the sheep says kindly. \"I will give you some food and drinks. We can talk for as long as we want to.\" The chick agrees to go with the sheep.",
+                "Just at that moment, there is a police siren. As soon as the sheep sees the police car coming, he panics. When he turns to run away, something drops from his face to the ground. It is a mask. The chick is greatly shocked. The sheep turns out to be a wolf!",
+                "\"Come with me quickly!\" the wolf says as he wants to pull the chick into his car. \"No!\" the chick says. He knows that a wolf is a dangerous animal. He runs away. When seeing this, the wolf has to get into the car and drive away without the chick.",
+                "The police car stops beside the chick. Out comes a police lion. \"It is the wolf again!\" the police lion says, picking up the mask from the ground. \"He was wearing this mask to fool you. Many animals were sent to prison because of this bad wolf. Anyone who makes friends with this guy will someday get into trouble. I came in time. You are lucky.\"",
+                "The next day, on his way to school, the chick sees the old turtle still lying on the stone in the pond. \"It is dangerous going out at midnight,\" the chick says. \"Yes, I know that,\" the old turtle agrees. \"So why did you still ask me to live like Miss Cat?\" \"How else could I make you understand,\" the old turtle says, \"that school life is the most interesting?\"",
+                "The chick asks, \"By the way, why do you lie on the same stone in the pond all day long? Don't you feel bored?\" \"I do feel bored,\" says the old turtle. \"But what else can I do? I am too old to go to school.\" \"Didn't you go to school when you were young?\" asks the chick. \"No, I didn't,\" the old turtle says. He lowers his head, feeling sad and sorry for himself. \"I fooled around with friends who didn't like going to school like me.\"",
+                "\"What was the reason you didn't go to school?\" \"One day, I met a wolf. At first, I didn't like him. But later, we became friends. He taught me to smoke, drink, and steal. Later, I stole things. I was caught by the police. Then I was put in prison. When I was set free, I was too old to go to school.\"",
+                "The chick is greatly shocked. Now he thinks it was lucky he didn't go with the wolf. \"Thank you for teaching me a lesson,\" the chick says to the old turtle. \"School life is the most interesting life I have ever found.\" After that, the chick goes to school happily every day."
+              ],
+              "questions": [
+                {
+                  "q": "Who does the strange sheep turn out to be?",
+                  "options": [
+                    "A. A bad wolf wearing a mask.",
+                    "B. A police lion.",
+                    "C. The bird's father.",
+                    "D. Miss Cat."
+                  ],
+                  "answer": "A. A bad wolf wearing a mask.",
+                  "hint": "看看警車來了以後，從綿羊臉上掉下來的面具（mask）後面其實是誰呢？"
+                },
+                {
+                  "q": "Who saves the chick from the wolf?",
+                  "options": [
+                    "A. The old turtle.",
+                    "B. Mr. Dog.",
+                    "C. A police lion.",
+                    "D. The mailman."
+                  ],
+                  "answer": "C. A police lion.",
+                  "hint": "看看警車停在小雞旁邊後，從車裡走出來的是哪一位警察（Out comes a...）？"
+                },
+                {
+                  "q": "Why did the old turtle go to prison when he was young?",
+                  "options": [
+                    "A. Because he barked at a mailman.",
+                    "B. Because he made friends with a wolf and stole things.",
+                    "C. Because he ate too much cake.",
+                    "D. Because he climbed a mango tree."
+                  ],
+                  "answer": "B. Because he made friends with a wolf and stole things.",
+                  "hint": "看看老烏龜說他年輕時認識了狼，狼教他做了什麼事（steal）才被警察抓進監獄？"
+                },
+                {
+                  "q": "What lesson does the chick learn at the end of the story?",
+                  "options": [
+                    "A. Staying up all night is fun.",
+                    "B. Living like a dog is easy.",
+                    "C. Lying on a stone is the best life.",
+                    "D. School life is the most interesting life."
+                  ],
+                  "answer": "D. School life is the most interesting life.",
+                  "hint": "看看最後一段小雞對老烏龜說的話：\"School life is the most...\""
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
