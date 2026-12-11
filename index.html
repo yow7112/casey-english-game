@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🏡 森林娃娃屋英文闖關遊戲</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="森林英文屋">
+  <style>
+    :root {
+      --cream: #FFFDF7;
+      --cream-warm: #FAF3E3;
+      --wood-light: #F3E2C7;
+      --wood: #D4A373;
+      --wood-dark: #8C5A3C;
+      --wood-deep: #5D3A24;
+      --green-soft: #EAF4EE;
+      --green-mint: #A8D5BA;
+      --green-deep: #4A7C59;
+      --pink-soft: #FFF0F3;
+      --pink: #F4B6C2;
+      --pink-deep: #D96C82;
+      --gold: #F4B942;
+      --gold-soft: #FFF6DC;
+      --text-main: #4A3728;
+      --text-muted: #7C6655;
+      --shadow-soft: 0 8px 24px rgba(140, 90, 60, 0.12);
+      --shadow-btn: 0 4px 0 rgba(140, 90, 60, 0.22);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--cream-warm);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(168, 213, 186, 0.28) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(244, 182, 194, 0.26) 0%, transparent 30%),
+        radial-gradient(circle at 80% 88%, rgba(212, 163, 115, 0.2) 0%, transparent 36%);
+      line-height: 1.55;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      width: 100%;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--cream);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 2px solid #F6D277;
+      color: #8A5A00;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-soft);
+      border: 2px solid var(--green-mint);
+      color: var(--green-deep);
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Login Card */
+    .login-card {
+      max-width: 440px;
+      margin: 24px auto;
+      background: var(--cream);
+      border: 3px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .login-label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+    }
+
+    .login-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--wood-light);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .login-input:focus {
+      border-color: var(--green-deep);
+      background: #FFFDF7;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      margin-top: 24px;
+      background: #FFFBF2;
+      border: 2px dashed var(--wood);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .admin-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--wood-deep);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--wood-light);
+      text-align: left;
+    }
+
+    .admin-table th {
+      color: var(--wood-dark);
+      font-weight: 800;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #74B48C 0%, #56966E 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #3E7353;
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #F3A1B2 0%, #E07B91 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #BA5B70;
+    }
+
+    .btn-wood {
+      background: var(--wood-light);
+      color: var(--wood-deep);
+      border: 2px solid var(--wood);
+      box-shadow: 0 3px 0 rgba(140, 90, 60, 0.25);
+    }
+
+    .btn-soft {
+      background: var(--cream);
+      color: var(--wood-deep);
+      border: 2px solid var(--wood-light);
+    }
+
+    .btn-audio {
+      background: #FFF6E5;
+      color: #7A4B1E;
+      border: 2px solid #EBC791;
+      box-shadow: 0 3px 0 #DFB473;
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .btn-audio-slow {
+      background: #EEF8F2;
+      color: #2E6848;
+      border: 2px solid #A8D5BA;
+      box-shadow: 0 3px 0 #8AC4A1;
+    }
+
+    .btn-audio-stop {
+      background: #FFF0F3;
+      color: #B43D56;
+      border: 2px solid #F4B6C2;
+      box-shadow: 0 3px 0 #E499A8;
+    }
+
+    .btn-audio-bi {
+      background: #F4F0FF;
+      color: #5A3E85;
+      border: 2px solid #CBB8EE;
+      box-shadow: 0 3px 0 #B39CE0;
+    }
+
+    .btn-audio-bi-slow {
+      background: #EEF6FA;
+      color: #2B5E78;
+      border: 2px solid #A9D3E6;
+      box-shadow: 0 3px 0 #8ABFD9;
+    }
+
+    .btn-audio-pause {
+      background: #FFF8DC;
+      color: #8A5A00;
+      border: 2px solid #F0CE74;
+      box-shadow: 0 3px 0 #DFB852;
+    }
+
+    .btn-audio-pause.is-paused {
+      background: linear-gradient(180deg, #74B48C 0%, #56966E 100%);
+      color: #FFFFFF;
+      border-color: #4A7C59;
+      box-shadow: 0 3px 0 #3E7353;
+    }
+
+    .btn-audio-prev {
+      background: #FFF2E6;
+      color: #8C4A1C;
+      border: 2px solid #EBC09A;
+      box-shadow: 0 3px 0 #D9A679;
+    }
+
+    .btn-audio-pause:disabled,
+    .btn-audio-prev:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .audio-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid var(--wood);
+      box-shadow: 0 3px 0 rgba(140, 90, 60, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      min-height: 46px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--wood-deep);
+    }
+
+    .audio-select {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      max-width: 175px;
+      padding: 4px 2px;
+    }
+
+    .reading-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      background: var(--cream-warm);
+      border: 1px dashed var(--wood);
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin: 0 0 10px;
+      display: none;
+    }
+
+    .reading-status.show {
+      display: block;
+    }
+
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--cream);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-soft);
+      width: 100%;
+    }
+
+    /* Week Selector & Status Card */
+    .week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--cream);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(140, 90, 60, 0.08);
+    }
+
+    .week-bar-label {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .week-select {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--wood-deep);
+      background: var(--cream-warm);
+      border: 2px solid var(--wood);
+      border-radius: 999px;
+      padding: 8px 16px;
+      min-height: 44px;
+      max-width: 100%;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .status-card {
+      max-width: 540px;
+      margin: 28px auto;
+      background: var(--cream);
+      border: 3px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .status-card.error {
+      border-color: var(--pink);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF5F7 100%);
+    }
+
+    .error-detail {
+      margin: 12px 0 18px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px dashed var(--pink-deep);
+      border-radius: var(--radius-sm);
+      color: #8E3046;
+      font-size: 0.92rem;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    /* Home Menu */
+    .welcome-banner {
+      text-align: center;
+      background: linear-gradient(135deg, #FFF8EC 0%, #F2F9F4 55%, #FFF0F4 100%);
+      border: 2px dashed var(--wood);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      margin-bottom: 22px;
+    }
+
+    .welcome-animals {
+      font-size: 2rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+    }
+
+    .welcome-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: var(--wood-deep);
+    }
+
+    .welcome-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .unit-card {
+      background: var(--cream);
+      border: 3px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .unit-card.cleared {
+      border-color: #9ED1B2;
+      background: linear-gradient(180deg, #FFFDF7 0%, #F4FBF6 100%);
+    }
+
+    .unit-badge-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      align-self: flex-start;
+    }
+
+    .unit-card.cleared .unit-badge-ribbon {
+      background: var(--green-soft);
+      color: var(--green-deep);
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .unit-emoji {
+      font-size: 2.6rem;
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: var(--cream-warm);
+      border: 2px solid var(--wood-light);
+      flex-shrink: 0;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--wood-deep);
+    }
+
+    .unit-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .unit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cream-warm);
+      color: var(--wood-dark);
+      border: 1px solid var(--wood-light);
+    }
+
+    .unit-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--wood-light);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    /* Stage Nav & Progress */
+    .stage-progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stage-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--cream);
+      color: var(--text-muted);
+      border: 2px solid var(--wood-light);
+      min-height: 40px;
+    }
+
+    .stage-pill.active {
+      background: var(--green-deep);
+      color: #fff;
+      border-color: var(--green-deep);
+    }
+
+    .stage-pill.done {
+      background: var(--green-soft);
+      color: var(--green-deep);
+      border-color: var(--green-mint);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--wood-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #74B48C, #F4B942);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--wood-light);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--wood-deep);
+    }
+
+    .stage-counter {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      background: var(--cream-warm);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: linear-gradient(180deg, #FFF9EE 0%, #FFFDF8 100%);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .prompt-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+      margin: 4px 0;
+      word-break: break-word;
+    }
+
+    .prompt-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 4px 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .options-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .option-card {
+      width: 100%;
+      min-height: 60px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 2px solid var(--wood-light);
+      box-shadow: 0 4px 0 rgba(212, 163, 115, 0.35);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card.left-align {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .option-card:active {
+      transform: translateY(2px);
+    }
+
+    .option-card.correct {
+      background: var(--green-soft);
+      border-color: var(--green-deep);
+      color: #245437;
+      box-shadow: 0 4px 0 rgba(74, 124, 89, 0.3);
+    }
+
+    .option-card.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+      color: #9A2F48;
+      animation: shake 0.32s ease;
+    }
+
+    /* Matching Game */
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--wood-dark);
+      margin-bottom: 2px;
+    }
+
+    .match-tile {
+      min-height: 58px;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 2px solid var(--wood-light);
+      box-shadow: 0 3px 0 rgba(212, 163, 115, 0.35);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .match-tile.selected {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #7A4B00;
+      transform: scale(1.02);
+    }
+
+    .match-tile.matched {
+      background: var(--green-soft);
+      border-color: var(--green-mint);
+      color: var(--green-deep);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .match-tile.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+      animation: shake 0.32s ease;
+    }
+
+    /* Spelling & Sentence Bridge */
+    .answer-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 68px;
+      padding: 14px 12px;
+      background: #FFF8EC;
+      border: 2px dashed var(--wood);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .bridge-slots {
+      background: linear-gradient(180deg, #F6E6CE 0%, #EED5B3 100%);
+      border: 3px solid #C6925E;
+      min-height: 76px;
+    }
+
+    .space-gap {
+      width: 18px;
+      height: 10px;
+      display: inline-block;
+    }
+
+    .letter-slot {
+      min-width: 42px;
+      height: 48px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--wood);
+      background: #FFFFFF;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-slot.empty {
+      background: rgba(255, 255, 255, 0.55);
+      border-style: dashed;
+      color: transparent;
+    }
+
+    .tiles-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tile-btn {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 2px solid var(--wood);
+      box-shadow: 0 4px 0 rgba(140, 90, 60, 0.25);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+    }
+
+    .tile-btn.word-tile {
+      font-size: 1.04rem;
+      padding: 10px 16px;
+      border-radius: 14px;
+    }
+
+    .tile-btn.used {
+      opacity: 0.28;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .tile-btn.placed {
+      background: #FFFDF7;
+      border-color: var(--green-deep);
+      color: var(--green-deep);
+      box-shadow: 0 3px 0 rgba(74, 124, 89, 0.25);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Feedback / Hints */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.good {
+      background: var(--green-soft);
+      border: 2px solid var(--green-mint);
+      color: #245437;
+    }
+
+    .feedback-box.hint {
+      background: var(--pink-soft);
+      border: 2px solid var(--pink);
+      color: #8E3046;
+    }
+
+    .feedback-box.phonics {
+      background: var(--gold-soft);
+      border: 2px solid #F6D277;
+      color: #7A4B00;
+    }
+
+    /* Grammar blank highlight */
+    .blank-pill {
+      display: inline-block;
+      min-width: 68px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border-bottom: 3px solid var(--pink-deep);
+      color: var(--green-deep);
+      font-weight: 800;
+      background: var(--pink-soft);
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* Stage 6 Reading Split Layout */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .reading-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .mobile-toggle-story {
+        display: none !important;
+      }
+      .story-body.collapsed {
+        display: block !important;
+      }
+    }
+
+    .story-panel {
+      background: #FFFBF2;
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .story-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .story-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--wood-deep);
+    }
+
+    .story-body {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--wood-light);
+      font-size: 1.06rem;
+      line-height: 1.75;
+      color: #3A2C21;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 900px) {
+      .story-body {
+        max-height: 520px;
+      }
+    }
+
+    .story-body p {
+      margin: 0 0 12px;
+    }
+
+    .story-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-body.collapsed {
+      display: none;
+    }
+
+    .reading-quiz-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Completion Celebration */
+    .celebration-card {
+      text-align: center;
+      padding: 28px 18px;
+      background: radial-gradient(circle at top, #FFF9DB 0%, #FFFDF7 60%, #F2F9F4 100%);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 0 36px rgba(244, 185, 66, 0.35);
+    }
+
+    .dollhouse-glow {
+      font-size: 4.4rem;
+      display: inline-block;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 232, 140, 0.9) 0%, rgba(255, 245, 200, 0.25) 65%, transparent 100%);
+      animation: pulseGlow 2s infinite ease-in-out;
+      margin-bottom: 8px;
+    }
+
+    .badge-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-soft);
+      border: 2px solid var(--pink);
+      color: var(--pink-deep);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      margin: 12px 0;
+    }
+
+    /* Floating Star Toast */
+    .star-burst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #E69A00;
+      text-shadow: 0 4px 16px rgba(255, 215, 0, 0.65);
+      opacity: 0;
+      z-index: 999;
+    }
+
+    .star-burst.animate {
+      animation: starPop 0.85s ease forwards;
+    }
+
+    @keyframes starPop {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+      35% { opacity: 1; transform: translate(-50%, -55%) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(244, 185, 66, 0.55)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(244, 185, 66, 0.95)); }
+    }
+
+    @media (max-width: 540px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 1.1rem;
+      }
+      .prompt-big {
+        font-size: 1.25rem;
+      }
+      .card {
+        padding: 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">🏡</span>
+        <div>
+          <h1 class="brand-title">森林娃娃屋英文闖關</h1>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句！</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="user-pill" id="userPill" style="display:none;"></div>
+        <div class="star-pill" id="globalStarPill" style="display:none;">⭐ <span id="globalStars">0</span></div>
+        <button class="btn btn-wood" id="backMenuBtn" style="display:none;" onclick="returnToMenu()">🏡 返回選單</button>
+        <button class="btn btn-soft" id="logoutBtn" style="display:none; min-height:42px; padding:6px 14px; font-size:0.9rem;" onclick="logoutUser()">🚪 切換帳號</button>
+      </div>
+    </header>
+
+    <main id="appRoot"></main>
+  </div>
+
+  <div class="star-burst" id="starBurst">⭐ +1</div>
+
+  <script>
+    // =========================================================================
+    // ===== 帳號設定區（未來要新增或修改帳號密碼請改這裡）=====
+    // =========================================================================
+    const ACCOUNTS = [
+      { username: "yow", password: "yow", displayName: "Yow（管理者）", role: "admin", icon: "🦊" },
+      { username: "casey", password: "casey", displayName: "Casey", role: "student", icon: "🐰" },
+      { username: "hansel", password: "hansel", displayName: "Hansel", role: "student", icon: "🐻" },
+      { username: "frita", password: "frita", displayName: "Frita", role: "parent", icon: "🌸" },
+      { username: "guest", password: "guest", displayName: "訪客體驗", role: "guest", icon: "🐿️" }
+    ];
+
+    // =========================================================================
+    // ===== 課程資料由外部 lessons.json 動態載入（資料與程式分離）=====
+    // =========================================================================
+    let WEEKS = [];
+
+    function getAllUnits() {
+      const all = [];
+      WEEKS.forEach(w => {
+        if (Array.isArray(w.items)) {
+          w.items.forEach(item => all.push(item));
+        }
+      });
+      return all;
+    }
+
+    function getCurrentWeek() {
+      if (!WEEKS.length) return null;
+      return WEEKS.find(w => w.id === state.selectedWeekId) || WEEKS[WEEKS.length - 1];
+    }
+
+    function selectWeek(weekId) {
+      stopSpeech();
+      state.selectedWeekId = weekId;
+      render();
+    }
+
+    async function loadLessons() {
+      state.dataStatus = "loading";
+      state.dataError = "";
+      render();
+
+      try {
+        const res = await fetch("lessons.json", { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`找不到課程檔案 lessons.json（HTTP 狀態碼：${res.status}）`);
+        }
+        let data;
+        try {
+          data = await res.json();
+        } catch (parseErr) {
+          throw new Error(`lessons.json 格式錯誤，無法解析 JSON：${parseErr.message}`);
+        }
+        if (!data || !Array.isArray(data.weeks) || data.weeks.length === 0) {
+          throw new Error("lessons.json 內容缺少有效的 weeks 陣列（至少需要一週課程）。");
+        }
+        WEEKS = data.weeks;
+        // 預設進入最新一週（陣列最後一筆）
+        state.selectedWeekId = WEEKS[WEEKS.length - 1].id;
+        state.dataStatus = "ready";
+        render();
+      } catch (err) {
+        state.dataStatus = "error";
+        state.dataError = err && err.message ? err.message : String(err);
+        render();
+      }
+    }
+    // =========================================================================
+    // 帳號登入與分帳號 LocalStorage 進度管理
+    // =========================================================================
+    const CURRENT_USER_KEY = "forest_dollhouse_current_user_v2";
+    const USER_DATA_PREFIX = "forest_dollhouse_user_data_v2_";
+
+    function getCurrentAccount() {
+      try {
+        const uname = localStorage.getItem(CURRENT_USER_KEY);
+        if (!uname) return null;
+        return ACCOUNTS.find(a => a.username === uname) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadUserData(username) {
+      const uname = username || (state.user && state.user.username);
+      if (!uname) return { totalStars: 0, units: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(USER_DATA_PREFIX + uname));
+        if (raw && typeof raw === "object") {
+          return {
+            totalStars: Number(raw.totalStars) || 0,
+            units: raw.units && typeof raw.units === "object" ? raw.units : {}
+          };
+        }
+      } catch (e) {}
+      return { totalStars: 0, units: {} };
+    }
+
+    function saveUserData(data, username) {
+      const uname = username || (state.user && state.user.username);
+      if (!uname) return;
+      try {
+        localStorage.setItem(USER_DATA_PREFIX + uname, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      return loadUserData().units;
+    }
+
+    function saveProgress(unitsData) {
+      const data = loadUserData();
+      data.units = unitsData;
+      saveUserData(data);
+    }
+
+    function getUnitMaxStars(unit) {
+      let total = 0;
+      if (unit.words && unit.words.length > 0) {
+        total += unit.words.length; // Stage 1
+        total += unit.words.length; // Stage 2
+        total += unit.words.length; // Stage 3
+      }
+      if (unit.sentences && unit.sentences.length > 0) {
+        total += unit.sentences.length; // Stage 4
+      }
+      if (unit.grammar && unit.grammar.length > 0) {
+        total += unit.grammar.length; // Stage 5
+      }
+      if (unit.reading && unit.reading.length > 0) {
+        unit.reading.forEach(r => total += r.questions.length); // Stage 6
+      }
+      return total;
+    }
+
+    function getTotalSavedStars() {
+      return loadUserData().totalStars || 0;
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const unameInput = document.getElementById("loginUsername");
+      const pwdInput = document.getElementById("loginPassword");
+      const errBox = document.getElementById("loginError");
+      const uname = (unameInput.value || "").trim().toLowerCase();
+      const pwd = (pwdInput.value || "").trim();
+
+      const matched = ACCOUNTS.find(a => a.username.toLowerCase() === uname && a.password === pwd);
+      if (!matched) {
+        playGentleWrongSound();
+        errBox.className = "feedback-box show hint";
+        errBox.textContent = "🦊 帳號或密碼不對喔，請再檢查一次再試試看！";
+        return;
+      }
+
+      state.user = matched;
+      try {
+        localStorage.setItem(CURRENT_USER_KEY, matched.username);
+      } catch (e) {}
+      playSuccessSound();
+      state.view = "menu";
+      state.unit = null;
+      render();
+    }
+
+    function logoutUser() {
+      stopSpeech();
+      state.user = null;
+      state.unit = null;
+      state.view = "login";
+      try {
+        localStorage.removeItem(CURRENT_USER_KEY);
+      } catch (e) {}
+      render();
+    }
+
+    function adminResetAccount(username) {
+      if (!state.user || state.user.role !== "admin") return;
+      if (!confirm(`確定要清除帳號「${username}」在此裝置上的星星與進度嗎？`)) return;
+      saveUserData({ totalStars: 0, units: {} }, username);
+      render();
+    }
+
+    // =========================================================================
+    // Web Audio API 清脆音效（無需外部音檔）
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSuccessSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+        gain.gain.setValueAtTime(0.001, now + i * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.07 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.07);
+        osc.stop(now + i * 0.07 + 0.25);
+      });
+    }
+
+    function playGentleWrongSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    }
+
+    function playFanfareSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const melody = [523.25, 659.25, 783.99, 659.25, 1046.5];
+      const times = [0, 0.12, 0.24, 0.36, 0.48];
+      melody.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + times[i]);
+        gain.gain.setValueAtTime(0.001, now + times[i]);
+        gain.gain.exponentialRampToValueAtTime(0.2, now + times[i] + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + times[i]);
+        osc.stop(now + times[i] + 0.38);
+      });
+    }
+
+    function showStarBurst() {
+      const el = document.getElementById("starBurst");
+      el.classList.remove("animate");
+      void el.offsetWidth;
+      el.classList.add("animate");
+    }
+
+    // =========================================================================
+    // Web Speech API 語音朗讀（相容 iPad / iPhone Safari、Android、電腦）
+    // =========================================================================
+    let preferredVoice = null;
+    let preferredZhVoice = null;
+    let speechSessionId = 0;
+    let currentUtterance = null;
+
+    const RATE_STORAGE_KEY = "forest_dollhouse_reading_rate_v1";
+    const SPEED_OPTIONS = [0.3, 0.5, 0.7, 1];
+
+    function loadSavedRate() {
+      try {
+        const val = parseFloat(localStorage.getItem(RATE_STORAGE_KEY));
+        if (SPEED_OPTIONS.includes(val)) return val;
+      } catch (e) {}
+      return 1;
+    }
+
+    // 讀本長文專屬朗讀佇列（支援全英／中英交替、即時變速不斷訊、逐字暫停繼續、回到上一句）
+    const storySpeech = {
+      active: false,
+      paused: false,
+      mode: "en", // "en" | "bilingual"
+      rate: loadSavedRate(),
+      queue: [],  // [{ text, lang, sentenceNum, totalSentences }]
+      index: 0,
+      charOffset: 0,
+      utterBaseOffset: 0,
+      lastBoundaryChar: 0,
+      hasBoundary: false,
+      utterStartTime: 0
+    };
+
+    function scoreZhVoice(v) {
+      const name = v.name || "";
+      const lang = v.lang || "";
+      let score = 0;
+      if (/^zh[-_]TW$/i.test(lang)) score += 100;
+      else if (/^zh/i.test(lang)) score += 40;
+      // 優先選自然、神經網路、增強版或 Siri 聲音（最不機械）
+      if (/Natural|Online|Neural|Premium|Enhanced|優化|增強|優質/i.test(name)) score += 80;
+      if (/Siri/i.test(name)) score += 60;
+      if (/HsiaoChen|HsiaoYu|Meijia|Mei-Jia|Yating|Hanhan|Xiaoxiao|Google 國語/i.test(name)) score += 35;
+      // 避開低沉男聲或特殊趣味音效聲線
+      if (/Eddy|Reed|Grandpa|Rocko|Sandy|Shelley|Flo|YunJhe|Zhiwei|Li-Mu|Yu-shu|Sinji|Compact/i.test(name)) score -= 50;
+      return score;
+    }
+
+    function initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      const isDeepOrNovelty = (v) =>
+        /Eddy|Reed|Grandpa|Rocko|Sandy|Shelley|Flo|YunJhe|Zhiwei|Li-Mu|Yu-shu|Sinji/i.test(v.name || "");
+
+      preferredVoice =
+        voices.find(v => v.lang === "en-US" && /Natural|Online|Enhanced|Premium|Siri/i.test(v.name) && !isDeepOrNovelty(v)) ||
+        voices.find(v => v.lang === "en-US" && /Samantha|Alex|Google US English|Jenny|Aria/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US" && !isDeepOrNovelty(v)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => v.lang && v.lang.startsWith("en")) ||
+        null;
+
+      const zhVoices = voices
+        .filter(v => /^zh/i.test(v.lang || ""))
+        .sort((a, b) => scoreZhVoice(b) - scoreZhVoice(a));
+
+      // 優先使用第一個 Hanhan 聲線，若裝置沒有 Hanhan 則自動退回最自然的台灣國語聲線
+      preferredZhVoice =
+        zhVoices.find(v => /hanhan/i.test(v.name || "")) ||
+        zhVoices[0] ||
+        null;
+    }
+
+    if ("speechSynthesis" in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    function updateStorySpeechUI() {
+      const pauseBtn = document.getElementById("storyPauseBtn");
+      const prevBtn = document.getElementById("storyPrevBtn");
+      const speedSel = document.getElementById("storySpeedSelect");
+      const statusEl = document.getElementById("readingStatus");
+
+      if (speedSel && parseFloat(speedSel.value) !== storySpeech.rate) {
+        speedSel.value = String(storySpeech.rate);
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = !storySpeech.active;
+      }
+
+      if (pauseBtn) {
+        if (!storySpeech.active) {
+          pauseBtn.disabled = true;
+          pauseBtn.classList.remove("is-paused");
+          pauseBtn.textContent = "⏸️ 暫停朗讀";
+        } else if (storySpeech.paused) {
+          pauseBtn.disabled = false;
+          pauseBtn.classList.add("is-paused");
+          pauseBtn.textContent = "▶️ 繼續朗讀";
+        } else {
+          pauseBtn.disabled = false;
+          pauseBtn.classList.remove("is-paused");
+          pauseBtn.textContent = "⏸️ 暫停朗讀";
+        }
+      }
+
+      if (statusEl) {
+        if (!storySpeech.active || !storySpeech.queue[storySpeech.index]) {
+          statusEl.classList.remove("show");
+          statusEl.textContent = "";
+        } else {
+          const item = storySpeech.queue[storySpeech.index];
+          const modeLabel = storySpeech.mode === "bilingual" ? "中英朗讀" : "全英朗讀";
+          const langLabel = item.lang === "zh-TW" ? "中文翻譯" : "英文句子";
+          if (storySpeech.paused) {
+            const snippet = item.text.slice(storySpeech.charOffset, storySpeech.charOffset + 20).trim();
+            const whereText = snippet ? `（接著唸：「${snippet}...」）` : "";
+            statusEl.textContent = `⏸️ 已暫停在第 ${item.sentenceNum} / ${item.totalSentences} 句${whereText}（${storySpeech.rate}x）— 按「▶️ 繼續朗讀」即可接著聽！`;
+          } else {
+            statusEl.textContent = `🔊 正在${modeLabel}（${storySpeech.rate}x）：第 ${item.sentenceNum} / ${item.totalSentences} 句（${langLabel}）`;
+          }
+          statusEl.classList.add("show");
+        }
+      }
+    }
+
+    function captureCurrentCharOffset() {
+      const item = storySpeech.queue[storySpeech.index];
+      if (!item) return;
+      if (storySpeech.hasBoundary) {
+        storySpeech.charOffset = Math.min(
+          item.text.length,
+          storySpeech.utterBaseOffset + storySpeech.lastBoundaryChar
+        );
+      } else {
+        const elapsedSec = Math.max(0, (Date.now() - storySpeech.utterStartTime) / 1000);
+        const charsPerSec = item.lang === "zh-TW" ? 4.2 * storySpeech.rate : 13 * storySpeech.rate;
+        let est = Math.min(item.text.length, storySpeech.utterBaseOffset + Math.floor(elapsedSec * charsPerSec));
+        if (item.lang === "en-US" && est > storySpeech.utterBaseOffset && est < item.text.length) {
+          const prevSpace = item.text.lastIndexOf(" ", est);
+          if (prevSpace >= storySpeech.utterBaseOffset) {
+            est = prevSpace + 1;
+          }
+        }
+        storySpeech.charOffset = est;
+      }
+    }
+
+    function stopSpeech() {
+      speechSessionId += 1;
+      currentUtterance = null;
+      storySpeech.active = false;
+      storySpeech.paused = false;
+      storySpeech.queue = [];
+      storySpeech.index = 0;
+      storySpeech.charOffset = 0;
+      storySpeech.utterBaseOffset = 0;
+      storySpeech.lastBoundaryChar = 0;
+      storySpeech.hasBoundary = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateStorySpeechUI();
+    }
+
+    function speakText(text, rate = 0.9) {
+      if (!("speechSynthesis" in window) || !text) return;
+      stopSpeech();
+      initVoices();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      utter.volume = 1.0;
+      if (preferredVoice) utter.voice = preferredVoice;
+      currentUtterance = utter;
+      utter.onend = () => {
+        if (currentUtterance === utter) currentUtterance = null;
+      };
+      utter.onerror = () => {
+        if (currentUtterance === utter) currentUtterance = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function buildStoryQueue(story, mode) {
+      const queue = [];
+
+      if (story.sentencePairs && story.sentencePairs.length > 0) {
+        const total = story.sentencePairs.length;
+        story.sentencePairs.forEach((pair, idx) => {
+          const sentenceNum = idx + 1;
+          if (pair.en) {
+            queue.push({ text: pair.en, lang: "en-US", sentenceNum, totalSentences: total });
+          }
+          if (mode === "bilingual" && pair.zh) {
+            queue.push({ text: pair.zh, lang: "zh-TW", sentenceNum, totalSentences: total });
+          }
+        });
+      } else if (story.paragraphs && story.paragraphs.length > 0) {
+        const chunks = [];
+        story.paragraphs.forEach(p => {
+          const cleaned = String(p || "").trim();
+          if (!cleaned) return;
+          const sentences = cleaned.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g);
+          if (sentences) {
+            sentences.forEach(s => {
+              const trimmed = s.trim();
+              if (trimmed) chunks.push(trimmed);
+            });
+          } else {
+            chunks.push(cleaned);
+          }
+        });
+        chunks.forEach((txt, idx) => {
+          queue.push({ text: txt, lang: "en-US", sentenceNum: idx + 1, totalSentences: chunks.length });
+        });
+      }
+      return queue;
+    }
+
+    function playStoryQueueFromCurrent() {
+      if (!("speechSynthesis" in window)) return;
+      initVoices();
+      speechSessionId += 1;
+      const mySession = speechSessionId;
+
+      function speakNext() {
+        if (mySession !== speechSessionId || storySpeech.paused) return;
+        if (storySpeech.index >= storySpeech.queue.length) {
+          storySpeech.active = false;
+          storySpeech.paused = false;
+          storySpeech.charOffset = 0;
+          currentUtterance = null;
+          updateStorySpeechUI();
+          return;
+        }
+
+        const item = storySpeech.queue[storySpeech.index];
+        const remaining = item.text.slice(storySpeech.charOffset);
+        if (!remaining.trim()) {
+          storySpeech.index += 1;
+          storySpeech.charOffset = 0;
+          speakNext();
+          return;
+        }
+
+        storySpeech.utterBaseOffset = storySpeech.charOffset;
+        storySpeech.lastBoundaryChar = 0;
+        storySpeech.hasBoundary = false;
+        storySpeech.utterStartTime = Date.now();
+        updateStorySpeechUI();
+
+        const utter = new SpeechSynthesisUtterance(remaining);
+        utter.lang = item.lang;
+        utter.rate = storySpeech.rate;
+
+        if (item.lang === "zh-TW") {
+          utter.volume = 1.0;
+          // 保持自然微亮音調（避免過高造成機械失真）
+          utter.pitch = 1.05;
+          if (preferredZhVoice) utter.voice = preferredZhVoice;
+        } else {
+          utter.volume = storySpeech.mode === "bilingual" ? 0.8 : 1.0;
+          utter.pitch = 1.0;
+          if (preferredVoice) utter.voice = preferredVoice;
+        }
+
+        currentUtterance = utter;
+
+        // 追蹤目前正在唸到哪一個字，供暫停或即時變速時無縫銜接
+        utter.onboundary = (event) => {
+          if (mySession !== speechSessionId || storySpeech.paused) return;
+          if (typeof event.charIndex === "number" && event.charIndex >= 0) {
+            storySpeech.hasBoundary = true;
+            storySpeech.lastBoundaryChar = event.charIndex;
+          }
+        };
+
+        utter.onend = () => {
+          if (mySession !== speechSessionId || storySpeech.paused) return;
+          storySpeech.index += 1;
+          storySpeech.charOffset = 0;
+          speakNext();
+        };
+        utter.onerror = () => {
+          if (mySession !== speechSessionId || storySpeech.paused) return;
+          storySpeech.index += 1;
+          storySpeech.charOffset = 0;
+          speakNext();
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    }
+
+    function speakCurrentStory(mode = "en") {
+      const cur = state.readingItems[state.qIdx];
+      if (!cur || !cur.story) return;
+      stopSpeech();
+      const queue = buildStoryQueue(cur.story, mode);
+      if (queue.length === 0) return;
+      storySpeech.active = true;
+      storySpeech.paused = false;
+      storySpeech.mode = mode;
+      storySpeech.queue = queue;
+      storySpeech.index = 0;
+      storySpeech.charOffset = 0;
+      playStoryQueueFromCurrent();
+    }
+
+    function changeStorySpeed(newRateStr) {
+      const parsed = parseFloat(newRateStr);
+      if (isNaN(parsed) || parsed <= 0) return;
+      storySpeech.rate = parsed;
+      try {
+        localStorage.setItem(RATE_STORAGE_KEY, String(parsed));
+      } catch (e) {}
+
+      // 若正在朗讀中，立刻記住當下唸到的字，以新倍速無縫繼續朗讀不中斷
+      if (storySpeech.active && !storySpeech.paused) {
+        captureCurrentCharOffset();
+        speechSessionId += 1;
+        currentUtterance = null;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        playStoryQueueFromCurrent();
+      } else {
+        updateStorySpeechUI();
+      }
+    }
+
+    function togglePauseStory() {
+      if (!storySpeech.active) return;
+      if (!storySpeech.paused) {
+        captureCurrentCharOffset();
+        storySpeech.paused = true;
+        speechSessionId += 1;
+        currentUtterance = null;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        updateStorySpeechUI();
+      } else {
+        storySpeech.paused = false;
+        playStoryQueueFromCurrent();
+      }
+    }
+
+    function prevSentenceStory() {
+      if (!storySpeech.active || storySpeech.queue.length === 0) return;
+      const safeIdx = Math.min(storySpeech.index, storySpeech.queue.length - 1);
+      const curItem = storySpeech.queue[safeIdx];
+      const targetSentenceNum = Math.max(1, curItem.sentenceNum - 1);
+      const targetIdx = storySpeech.queue.findIndex(q => q.sentenceNum === targetSentenceNum);
+
+      speechSessionId += 1;
+      currentUtterance = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      storySpeech.index = targetIdx >= 0 ? targetIdx : 0;
+      storySpeech.charOffset = 0;
+      storySpeech.paused = false;
+      playStoryQueueFromCurrent();
+    }
+
+    function speakCurrentReadingQuestion(rate = 0.9) {
+      const cur = state.readingItems[state.qIdx];
+      if (!cur || !cur.qObj || !cur.qObj.q) return;
+      speakText(cur.qObj.q, rate);
+    }
+
+    // =========================================================================
+    // 遊戲進行狀態
+    // =========================================================================
+    const initialUser = getCurrentAccount();
+    const state = {
+      dataStatus: "loading", // loading | ready | error
+      dataError: "",
+      selectedWeekId: "",
+      user: initialUser,
+      view: initialUser ? "menu" : "login", // login | menu | stage | complete
+      unit: null,
+      activeStages: [],
+      stageIdx: 0,
+      completedStages: new Set(),
+      sessionStars: 0,
+      // 各關卡暫存
+      qIdx: 0,
+      locked: false,
+      wrongAttempts: 0,
+      // Stage 2 Matching
+      matchRound: 0,
+      matchRounds: [],
+      selectedEn: null,
+      selectedZh: null,
+      matchedCount: 0,
+      // Stage 3 Spelling
+      spellLetters: [],
+      spellPlaced: [],
+      // Stage 4 Sentence Bridge
+      bridgeTiles: [],
+      bridgePlaced: [],
+      // Stage 6 Reading
+      readingItems: [],
+      storyCollapsed: false
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHeader() {
+      const backBtn = document.getElementById("backMenuBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const userPill = document.getElementById("userPill");
+      const starPill = document.getElementById("globalStarPill");
+      const starSpan = document.getElementById("globalStars");
+
+      if (!state.user || state.view === "login") {
+        backBtn.style.display = "none";
+        logoutBtn.style.display = "none";
+        userPill.style.display = "none";
+        starPill.style.display = "none";
+        return;
+      }
+
+      userPill.style.display = "inline-flex";
+      userPill.textContent = `${state.user.icon} ${state.user.displayName}`;
+      starPill.style.display = "inline-flex";
+      logoutBtn.style.display = "inline-flex";
+      starSpan.textContent = `累積 ${getTotalSavedStars()}`;
+
+      if (state.view === "menu") {
+        backBtn.style.display = "none";
+      } else {
+        backBtn.style.display = "inline-flex";
+      }
+    }
+
+    function awardStar() {
+      state.sessionStars += 1;
+      // 即時累加該帳號的總星星數並更新單一單元最高紀錄
+      if (state.user) {
+        const userData = loadUserData();
+        userData.totalStars = (userData.totalStars || 0) + 1;
+        if (state.unit) {
+          const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false };
+          if (state.sessionStars > cur.bestStars) {
+            cur.bestStars = state.sessionStars;
+          }
+          userData.units[state.unit.id] = cur;
+        }
+        saveUserData(userData);
+      }
+      updateHeader();
+      playSuccessSound();
+      showStarBurst();
+    }
+
+    function buildActiveStages(unit) {
+      const stages = [];
+      if (unit.words && unit.words.length > 0) {
+        stages.push({ id: "listen", label: "🎧 聽力屋", fullName: "第一關：森林聽力屋" });
+        stages.push({ id: "match", label: "🌳 配對樂", fullName: "第二關：樹屋配對樂" });
+        stages.push({ id: "spell", label: "✏️ 拼字工坊", fullName: "第三關：拼字小工坊" });
+      }
+      if (unit.sentences && unit.sentences.length > 0) {
+        stages.push({ id: "sentence", label: "🌉 造句橋", fullName: "第四關：森林造句橋" });
+      }
+      if (unit.grammar && unit.grammar.length > 0) {
+        stages.push({ id: "grammar", label: "✨ 文法屋", fullName: "第五關：魔法文法屋" });
+      }
+      if (unit.reading && unit.reading.length > 0) {
+        stages.push({ id: "reading", label: "📖 故事屋", fullName: "第六關：森林故事屋" });
+      }
+      return stages;
+    }
+
+    function returnToMenu() {
+      stopSpeech();
+      state.view = "menu";
+      state.unit = null;
+      render();
+    }
+
+    function startUnit(unitId) {
+      stopSpeech();
+      const unit = getAllUnits().find(u => u.id === unitId);
+      if (!unit) return;
+      state.unit = unit;
+      state.activeStages = buildActiveStages(unit);
+      state.stageIdx = 0;
+      state.completedStages = new Set();
+      state.sessionStars = 0;
+      state.view = "stage";
+      initCurrentStage();
+      render();
+    }
+
+    function jumpToStage(idx) {
+      stopSpeech();
+      if (idx < 0 || idx >= state.activeStages.length) return;
+      state.stageIdx = idx;
+      initCurrentStage();
+      render();
+    }
+
+    function nextStage() {
+      stopSpeech();
+      state.completedStages.add(state.stageIdx);
+      if (state.stageIdx + 1 < state.activeStages.length) {
+        state.stageIdx += 1;
+        initCurrentStage();
+        render();
+      } else {
+        // 單元全部過關！
+        const prog = loadProgress();
+        const cur = prog[state.unit.id] || { bestStars: 0, cleared: false };
+        cur.cleared = true;
+        cur.bestStars = Math.max(cur.bestStars, state.sessionStars);
+        prog[state.unit.id] = cur;
+        saveProgress(prog);
+        state.view = "complete";
+        render();
+        playFanfareSound();
+      }
+    }
+
+    function initCurrentStage() {
+      const stage = state.activeStages[state.stageIdx];
+      state.qIdx = 0;
+      state.locked = false;
+      state.wrongAttempts = 0;
+
+      if (stage.id === "match") {
+        // 每回合 5 組配對，避免手機畫面太長
+        const shuffledWords = shuffle(state.unit.words);
+        const rounds = [];
+        for (let i = 0; i < shuffledWords.length; i += 5) {
+          const slice = shuffledWords.slice(i, i + 5);
+          rounds.push({
+            enList: shuffle(slice),
+            zhList: shuffle(slice),
+            total: slice.length
+          });
+        }
+        state.matchRounds = rounds;
+        state.matchRound = 0;
+        state.selectedEn = null;
+        state.selectedZh = null;
+        state.matchedCount = 0;
+      } else if (stage.id === "spell") {
+        setupSpellingQuestion();
+      } else if (stage.id === "sentence") {
+        setupSentenceQuestion();
+      } else if (stage.id === "reading") {
+        const flat = [];
+        state.unit.reading.forEach((story, sIdx) => {
+          story.questions.forEach((qObj, qIdx) => {
+            flat.push({ story, storyIdx: sIdx, qObj, qInStory: qIdx + 1, totalInStory: story.questions.length });
+          });
+        });
+        state.readingItems = flat;
+        state.storyCollapsed = false;
+      }
+    }
+
+    // =========================================================================
+    // 主渲染函式
+    // =========================================================================
+    function render() {
+      updateHeader();
+      const root = document.getElementById("appRoot");
+      if (state.dataStatus === "loading") {
+        renderLoading(root);
+      } else if (state.dataStatus === "error") {
+        renderDataError(root);
+      } else if (!state.user || state.view === "login") {
+        renderLogin(root);
+      } else if (state.view === "menu") {
+        renderMenu(root);
+      } else if (state.view === "complete") {
+        renderComplete(root);
+      } else {
+        renderStageShell(root);
+      }
+    }
+
+    function renderLoading(root) {
+      root.innerHTML = `
+        <section class="status-card">
+          <div style="font-size:3rem; margin-bottom:8px;">🏡🌿</div>
+          <h2 style="margin:0 0 8px; color:var(--wood-deep);">正在打開森林娃娃屋...</h2>
+          <p style="margin:0; color:var(--text-muted);">正在讀取課程資料（lessons.json），請稍候一下喔！</p>
+        </section>
+      `;
+    }
+
+    function renderDataError(root) {
+      const isFileProtocol = window.location.protocol === "file:";
+      const fileHint = isFileProtocol
+        ? `<p style="margin:8px 0 0; font-size:0.9rem; color:var(--text-muted);">💡 提示：目前是直接雙擊本機檔案（<code>file://</code>）開啟，瀏覽器安全性限制會阻擋 <code>fetch("lessons.json")</code>。請上傳到 Netlify 或透過本機伺服器開啟即可正常讀取。</p>`
+        : "";
+
+      root.innerHTML = `
+        <section class="status-card error">
+          <div style="font-size:3rem; margin-bottom:8px;">🦊💦</div>
+          <h2 style="margin:0 0 8px; color:#9A2F48;">哎呀！讀取課程資料失敗了</h2>
+          <p style="margin:0; color:var(--text-muted);">請確認 <code>lessons.json</code> 與 <code>index.html</code> 放在同一個資料夾，且 JSON 格式正確。</p>
+          <div class="error-detail">
+            <strong>錯誤原因：</strong>${escapeHtml(state.dataError)}
+          </div>
+          ${fileHint}
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="loadLessons()">🔄 重新讀取課程</button>
+        </section>
+      `;
+    }
+
+    function renderLogin(root) {
+      root.innerHTML = `
+        <section class="login-card">
+          <div style="font-size:3rem; margin-bottom:6px;">🏡✨</div>
+          <h2 style="margin:0 0 6px; font-size:1.45rem; color:var(--wood-deep);">森林娃娃屋登入</h2>
+          <p style="margin:0; color:var(--text-muted); font-size:0.95rem;">
+            登入自己的帳號，系統會自動保存妳的累積星星 ⭐ 與過關進度喔！
+          </p>
+          <form class="login-form" onsubmit="handleLoginSubmit(event)">
+            <label class="login-label">
+              <span>👤 帳號</span>
+              <input class="login-input" id="loginUsername" type="text" autocomplete="username" autocapitalize="none" placeholder="請輸入帳號" required />
+            </label>
+            <label class="login-label">
+              <span>🔑 密碼</span>
+              <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="請輸入密碼" required />
+            </label>
+            <button class="btn btn-primary" type="submit" style="width:100%; margin-top:4px;">🐰 進入森林娃娃屋</button>
+          </form>
+          <div class="feedback-box" id="loginError"></div>
+        </section>
+      `;
+    }
+
+    function renderMenu(root) {
+      const prog = loadProgress();
+      const currentWeek = getCurrentWeek();
+      const weekUnits = currentWeek && Array.isArray(currentWeek.items) ? currentWeek.items : [];
+      const allUnitsCount = getAllUnits().length;
+
+      const weekOptionsHtml = WEEKS.map(w => `
+        <option value="${escapeAttr(w.id)}" ${currentWeek && w.id === currentWeek.id ? "selected" : ""}>
+          ${escapeHtml(w.title)}
+        </option>
+      `).join("");
+
+      const cardsHtml = weekUnits.map(unit => {
+        const stages = buildActiveStages(unit);
+        const maxStars = getUnitMaxStars(unit);
+        const record = prog[unit.id] || { bestStars: 0, cleared: false };
+        const tagsHtml = stages.map(s => `<span class="stage-tag">${s.label}</span>`).join("");
+
+        return `
+          <div class="unit-card ${record.cleared ? "cleared" : ""}">
+            <div>
+              <div class="unit-badge-ribbon">
+                ${record.cleared ? "✨ 已點亮娃娃屋燈光！" : "🌿 等待小探險家挑戰"}
+              </div>
+              <div class="unit-header" style="margin-top:10px;">
+                <div class="unit-emoji">${unit.icon}</div>
+                <div>
+                  <h3 class="unit-title">${unit.title}</h3>
+                  <p class="unit-subtitle">${unit.subtitle}</p>
+                </div>
+              </div>
+              <div class="unit-tags" style="margin-top:12px;">
+                ${tagsHtml}
+              </div>
+            </div>
+            <div>
+              <div class="unit-progress-row">
+                <span>⭐ 最高紀錄：${record.bestStars} / ${maxStars} 顆星</span>
+                <span>${record.cleared ? "🏅 已過關" : `共 ${stages.length} 關`}</span>
+              </div>
+              <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="startUnit('${unit.id}')">
+                ${record.cleared ? "🌸 再玩一次" : "🐰 開始闖關"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      let adminHtml = "";
+      if (state.user && state.user.role === "admin") {
+        const rows = ACCOUNTS.map(acc => {
+          const d = loadUserData(acc.username);
+          const clearedCount = Object.values(d.units || {}).filter(u => u.cleared).length;
+          return `
+            <tr>
+              <td>${acc.icon} ${escapeHtml(acc.displayName)}（${escapeHtml(acc.username)}）</td>
+              <td>⭐ ${d.totalStars}</td>
+              <td>${clearedCount} / ${allUnitsCount} 單元</td>
+              <td>
+                <button class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:0.82rem;" onclick="adminResetAccount('${escapeJs(acc.username)}')">重置</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        adminHtml = `
+          <section class="admin-panel">
+            <h3>🛠️ 管理者檢視（此裝置各帳號進度）</h3>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>帳號</th>
+                  <th>累積星星</th>
+                  <th>過關數</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      root.innerHTML = `
+        <section class="welcome-banner">
+          <div class="welcome-animals">🐰 🐻 🐿️ 🦊 🌸</div>
+          <h2>歡迎回來，${escapeHtml(state.user.displayName)}！</h2>
+          <p>目前已累積 <strong>⭐ ${getTotalSavedStars()} 顆星星</strong>，選一個單元繼續探險吧！</p>
+        </section>
+        <section class="week-bar">
+          <label class="week-bar-label" for="weekSelect">📅 選擇週次</label>
+          <select class="week-select" id="weekSelect" onchange="selectWeek(this.value)">
+            ${weekOptionsHtml}
+          </select>
+        </section>
+        <section class="unit-grid">
+          ${cardsHtml}
+        </section>
+        ${adminHtml}
+      `;
+    }
+
+    function renderStageShell(root) {
+      const stage = state.activeStages[state.stageIdx];
+      const pct = Math.round(((state.stageIdx) / state.activeStages.length) * 100);
+
+      const pillsHtml = state.activeStages.map((s, idx) => {
+        const cls = idx === state.stageIdx ? "active" : (state.completedStages.has(idx) ? "done" : "");
+        return `<button class="stage-pill ${cls}" onclick="jumpToStage(${idx})">${state.completedStages.has(idx) ? "✓ " : ""}${s.label}</button>`;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="stage-progress-wrap">
+          <div class="stage-pills">${pillsHtml}</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width:${Math.max(8, pct)}%"></div>
+          </div>
+        </div>
+        <div class="card" id="stageContent"></div>
+      `;
+
+      const container = document.getElementById("stageContent");
+      if (stage.id === "listen") renderListenStage(container, stage);
+      else if (stage.id === "match") renderMatchStage(container, stage);
+      else if (stage.id === "spell") renderSpellStage(container, stage);
+      else if (stage.id === "sentence") renderSentenceStage(container, stage);
+      else if (stage.id === "grammar") renderGrammarStage(container, stage);
+      else if (stage.id === "reading") renderReadingStage(container, stage);
+    }
+
+    // =========================================================================
+    // 第一關：森林聽力屋（聽，words）
+    // =========================================================================
+    function renderListenStage(container, stage) {
+      const words = state.unit.words;
+      const current = words[state.qIdx];
+
+      // 產生 4 個中文選項
+      const distractors = shuffle(words.filter(w => w.en !== current.en)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">🎧 ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.qIdx + 1} / ${words.length} 題</span>
+        </div>
+        <div class="prompt-box">
+          <p class="prompt-sub">🐿️ 點下面按鈕聽英文發音，再選出正確的中文意思！</p>
+          <div class="audio-row">
+            <button class="btn btn-audio" onclick="speakText('${escapeJs(current.en)}', 0.9)">🔊 正常速度</button>
+            <button class="btn btn-audio btn-audio-slow" onclick="speakText('${escapeJs(current.en)}', 0.5)">🐢 慢速朗讀</button>
+          </div>
+        </div>
+        <div class="options-grid" id="listenOptions">
+          ${options.map(opt => `
+            <button class="option-card" onclick="checkListenAnswer(this, '${escapeJs(opt.en)}', '${escapeJs(current.en)}')">
+              ${escapeHtml(opt.zh)}
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback-box" id="stageFeedback"></div>
+      `;
+    }
+
+    function checkListenAnswer(btn, chosenEn, correctEn) {
+      if (state.locked) return;
+      const fb = document.getElementById("stageFeedback");
+      if (chosenEn === correctEn) {
+        state.locked = true;
+        btn.classList.add("correct");
+        awardStar();
+        fb.className = "feedback-box show good";
+        fb.innerHTML = `🌟 太棒了！這個單字是 <strong>${escapeHtml(correctEn)}</strong>！`;
+        setTimeout(() => {
+          state.locked = false;
+          if (state.qIdx + 1 < state.unit.words.length) {
+            state.qIdx += 1;
+            render();
+          } else {
+            nextStage();
+          }
+        }, 950);
+      } else {
+        playGentleWrongSound();
+        btn.classList.add("wrong");
+        setTimeout(() => btn.classList.remove("wrong"), 400);
+        fb.className = "feedback-box show hint";
+        fb.textContent = "🐰 沒關係，不扣星！再按一次「🐢 慢速朗讀」仔細聽聽看喔！";
+      }
+    }
+
+    // =========================================================================
+    // 第二關：樹屋配對樂（讀，words）
+    // =========================================================================
+    function renderMatchStage(container, stage) {
+      const roundObj = state.matchRounds[state.matchRound];
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">🌳 ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.matchRound + 1} / ${state.matchRounds.length} 回合</span>
+        </div>
+        <p class="prompt-sub" style="text-align:center; margin-top:0;">🐻 先點左邊英文單字（會唸出來喔！），再點右邊對應的中文意思配對消除！</p>
+        <div class="match-columns">
+          <div class="match-col" id="matchEnCol">
+            <div class="match-col-title">英文單字 🔊</div>
+            ${roundObj.enList.map(w => `
+              <button class="match-tile" data-en="${escapeAttr(w.en)}" onclick="selectMatchEn(this, '${escapeJs(w.en)}')">
+                ${escapeHtml(w.en)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="match-col" id="matchZhCol">
+            <div class="match-col-title">中文意思 🌸</div>
+            ${roundObj.zhList.map(w => `
+              <button class="match-tile" data-en="${escapeAttr(w.en)}" onclick="selectMatchZh(this, '${escapeJs(w.en)}')">
+                ${escapeHtml(w.zh)}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="feedback-box" id="stageFeedback"></div>
+      `;
+    }
+
+    function selectMatchEn(btn, en) {
+      if (state.locked || btn.classList.contains("matched")) return;
+      speakText(en, 0.9);
+      document.querySelectorAll("#matchEnCol .match-tile.selected").forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.selectedEn = { btn, en };
+      tryCheckMatch();
+    }
+
+    function selectMatchZh(btn, en) {
+      if (state.locked || btn.classList.contains("matched")) return;
+      document.querySelectorAll("#matchZhCol .match-tile.selected").forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.selectedZh = { btn, en };
+      tryCheckMatch();
+    }
+
+    function tryCheckMatch() {
+      if (!state.selectedEn || !state.selectedZh) return;
+      const fb = document.getElementById("stageFeedback");
+      const enObj = state.selectedEn;
+      const zhObj = state.selectedZh;
+
+      if (enObj.en === zhObj.en) {
+        enObj.btn.classList.remove("selected");
+        zhObj.btn.classList.remove("selected");
+        enObj.btn.classList.add("matched");
+        zhObj.btn.classList.add("matched");
+        state.selectedEn = null;
+        state.selectedZh = null;
+        state.matchedCount += 1;
+        awardStar();
+        fb.className = "feedback-box show good";
+        fb.textContent = "⭐ 配對成功！你好厲害！";
+
+        const roundObj = state.matchRounds[state.matchRound];
+        if (state.matchedCount >= roundObj.total) {
+          state.locked = true;
+          setTimeout(() => {
+            state.locked = false;
+            if (state.matchRound + 1 < state.matchRounds.length) {
+              state.matchRound += 1;
+              state.matchedCount = 0;
+              render();
+            } else {
+              nextStage();
+            }
+          }, 800);
+        }
+      } else {
+        state.locked = true;
+        playGentleWrongSound();
+        enObj.btn.classList.add("wrong");
+        zhObj.btn.classList.add("wrong");
+        fb.className = "feedback-box show hint";
+        fb.textContent = "🦊 差一點點喔！這兩個不是同一組，再試試看～";
+        setTimeout(() => {
+          enObj.btn.classList.remove("wrong", "selected");
+          zhObj.btn.classList.remove("wrong", "selected");
+          state.selectedEn = null;
+          state.selectedZh = null;
+          state.locked = false;
+        }, 450);
+      }
+    }
+
+    // =========================================================================
+    // 第三關：拼字小工坊（寫，words）
+    // =========================================================================
+    function setupSpellingQuestion() {
+      const current = state.unit.words[state.qIdx];
+      // 只把非空白字元做成字母方塊（片語中的空白自動呈現間隔，更直覺）
+      const pureLetters = current.en.replace(/\s+/g, "").split("");
+      state.spellLetters = shuffle(pureLetters.map((ch, idx) => ({ id: idx, ch, used: false })));
+      state.spellPlaced = [];
+      state.wrongAttempts = 0;
+    }
+
+    function renderSpellStage(container, stage) {
+      const words = state.unit.words;
+      const current = words[state.qIdx];
+      const targetChars = current.en.split("");
+
+      let placedPtr = 0;
+      const slotsHtml = targetChars.map(ch => {
+        if (ch === " ") {
+          return `<span class="space-gap"></span>`;
+        }
+        const placedItem = state.spellPlaced[placedPtr];
+        const thisIdx = placedPtr;
+        placedPtr += 1;
+        if (placedItem) {
+          return `<button class="letter-slot" onclick="removeSpellLetter(${thisIdx})">${escapeHtml(placedItem.ch)}</button>`;
+        }
+        return `<span class="letter-slot empty">_</span>`;
+      }).join("");
+
+      const poolHtml = state.spellLetters.map((item, idx) => `
+        <button class="tile-btn ${item.used ? "used" : ""}" onclick="pickSpellLetter(${idx})">
+          ${escapeHtml(item.ch)}
+        </button>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">✏️ ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.qIdx + 1} / ${words.length} 題</span>
+        </div>
+        <div class="prompt-box">
+          <p class="prompt-sub">🐰 看中文、聽發音，點下方字母方塊拼出單字（點已填入的字母可退回）</p>
+          <div class="prompt-big">${escapeHtml(current.zh)}</div>
+          <div class="audio-row">
+            <button class="btn btn-audio" onclick="speakText('${escapeJs(current.en)}', 0.9)">🔊 正常速度</button>
+            <button class="btn btn-audio btn-audio-slow" onclick="speakText('${escapeJs(current.en)}', 0.65)">🐢 慢速朗讀</button>
+          </div>
+        </div>
+        <div class="answer-slots">${slotsHtml}</div>
+        <div class="tiles-pool">${poolHtml}</div>
+        <div class="action-row">
+          <button class="btn btn-soft" onclick="clearSpellLetters()">🔄 全部重排</button>
+          <button class="btn btn-primary" onclick="checkSpellAnswer()">✨ 檢查答案</button>
+        </div>
+        <div class="feedback-box ${state.wrongAttempts >= 2 ? "show phonics" : ""}" id="stageFeedback">
+          ${state.wrongAttempts >= 2 ? `💡 ${escapeHtml(current.hint)}` : ""}
+        </div>
+      `;
+    }
+
+    function pickSpellLetter(poolIdx) {
+      if (state.locked) return;
+      const item = state.spellLetters[poolIdx];
+      if (!item || item.used) return;
+      item.used = true;
+      state.spellPlaced.push(item);
+      render();
+    }
+
+    function removeSpellLetter(placedIdx) {
+      if (state.locked) return;
+      const removed = state.spellPlaced.splice(placedIdx, 1)[0];
+      if (removed) removed.used = false;
+      render();
+    }
+
+    function clearSpellLetters() {
+      if (state.locked) return;
+      state.spellLetters.forEach(item => item.used = false);
+      state.spellPlaced = [];
+      render();
+    }
+
+    function checkSpellAnswer() {
+      if (state.locked) return;
+      const current = state.unit.words[state.qIdx];
+      const expected = current.en.replace(/\s+/g, "").toLowerCase();
+      const attempt = state.spellPlaced.map(x => x.ch).join("").toLowerCase();
+      const fb = document.getElementById("stageFeedback");
+
+      if (attempt.length < expected.length) {
+        fb.className = "feedback-box show hint";
+        fb.textContent = "🐿️ 還有空格還沒填完喔，再放幾個字母試試看！";
+        return;
+      }
+
+      if (attempt === expected) {
+        state.locked = true;
+        awardStar();
+        speakText(current.en, 0.9);
+        fb.className = "feedback-box show good";
+        fb.innerHTML = `🎉 拼對了！<strong>${escapeHtml(current.en)}</strong>（${escapeHtml(current.zh)}）`;
+        setTimeout(() => {
+          state.locked = false;
+          if (state.qIdx + 1 < state.unit.words.length) {
+            state.qIdx += 1;
+            setupSpellingQuestion();
+            render();
+          } else {
+            nextStage();
+          }
+        }, 1100);
+      } else {
+        state.wrongAttempts += 1;
+        playGentleWrongSound();
+        if (state.wrongAttempts >= 2) {
+          fb.className = "feedback-box show phonics";
+          fb.innerHTML = `💡 給你一個小提示：<strong>${escapeHtml(current.hint)}</strong><br>點上面的字母可以退回修改喔！`;
+        } else {
+          fb.className = "feedback-box show hint";
+          fb.textContent = "🐰 字母順序有一點點不一樣喔，不扣星！聽聽慢速發音再調整一下～";
+        }
+      }
+    }
+
+    // =========================================================================
+    // 第四關：森林造句橋（句子重組，sentences）
+    // =========================================================================
+    function setupSentenceQuestion() {
+      const current = state.unit.sentences[state.qIdx];
+      // 以空白切分，標點符號自然附在最後一個字上，避免標點位置誤判
+      const tokens = current.en.trim().split(/\s+/);
+      state.bridgeTiles = shuffle(tokens.map((word, idx) => ({ id: idx, word, used: false })));
+      state.bridgePlaced = [];
+      state.wrongAttempts = 0;
+    }
+
+    function renderSentenceStage(container, stage) {
+      const sentences = state.unit.sentences;
+      const current = sentences[state.qIdx];
+
+      const placedHtml = state.bridgePlaced.length > 0
+        ? state.bridgePlaced.map((item, idx) => `
+            <button class="tile-btn word-tile placed" onclick="removeBridgeWord(${idx})">
+              ${escapeHtml(item.word)}
+            </button>
+          `).join("")
+        : `<span style="color: var(--wood-dark); font-weight: 700;">🌿 點下方單字方塊，依序排上木橋組成句子！</span>`;
+
+      const poolHtml = state.bridgeTiles.map((item, idx) => `
+        <button class="tile-btn word-tile ${item.used ? "used" : ""}" onclick="pickBridgeWord(${idx})">
+          ${escapeHtml(item.word)}
+        </button>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">🌉 ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.qIdx + 1} / ${sentences.length} 題</span>
+        </div>
+        <div class="prompt-box">
+          <p class="prompt-sub">🦊 把英文單字排上木橋，完成這句話（點橋上的方塊可退回）</p>
+          <div class="prompt-big">${escapeHtml(current.zh)}</div>
+          <div class="audio-row">
+            <button class="btn btn-audio" onclick="speakText('${escapeJs(current.en)}', 0.9)">🔊 聽完整句子</button>
+            <button class="btn btn-audio btn-audio-slow" onclick="speakText('${escapeJs(current.en)}', 0.65)">🐢 慢速朗讀</button>
+          </div>
+        </div>
+        <div class="answer-slots bridge-slots">${placedHtml}</div>
+        <div class="tiles-pool">${poolHtml}</div>
+        <div class="action-row">
+          <button class="btn btn-soft" onclick="clearBridgeWords()">🔄 清空木橋</button>
+          <button class="btn btn-primary" onclick="checkBridgeAnswer()">🌉 過橋檢查</button>
+        </div>
+        <div class="feedback-box" id="stageFeedback"></div>
+      `;
+    }
+
+    function pickBridgeWord(idx) {
+      if (state.locked) return;
+      const item = state.bridgeTiles[idx];
+      if (!item || item.used) return;
+      item.used = true;
+      state.bridgePlaced.push(item);
+      render();
+    }
+
+    function removeBridgeWord(placedIdx) {
+      if (state.locked) return;
+      const removed = state.bridgePlaced.splice(placedIdx, 1)[0];
+      if (removed) removed.used = false;
+      render();
+    }
+
+    function clearBridgeWords() {
+      if (state.locked) return;
+      state.bridgeTiles.forEach(item => item.used = false);
+      state.bridgePlaced = [];
+      render();
+    }
+
+    function checkBridgeAnswer() {
+      if (state.locked) return;
+      const current = state.unit.sentences[state.qIdx];
+      const attempt = state.bridgePlaced.map(x => x.word).join(" ").trim();
+      const fb = document.getElementById("stageFeedback");
+
+      if (state.bridgePlaced.length < state.bridgeTiles.length) {
+        fb.className = "feedback-box show hint";
+        fb.textContent = "🐻 木橋還沒鋪完喔，下面還有單字方塊沒放上去！";
+        return;
+      }
+
+      if (attempt === current.en.trim()) {
+        state.locked = true;
+        awardStar();
+        speakText(current.en, 0.9);
+        fb.className = "feedback-box show good";
+        fb.innerHTML = `🌉 太厲害了！木橋順利接通：<strong>${escapeHtml(current.en)}</strong>`;
+        setTimeout(() => {
+          state.locked = false;
+          if (state.qIdx + 1 < state.unit.sentences.length) {
+            state.qIdx += 1;
+            setupSentenceQuestion();
+            render();
+          } else {
+            nextStage();
+          }
+        }, 1600);
+      } else {
+        state.wrongAttempts += 1;
+        playGentleWrongSound();
+        const firstWord = current.en.trim().split(/\s+/)[0];
+        fb.className = "feedback-box show hint";
+        fb.innerHTML = state.wrongAttempts >= 2
+          ? `💡 小提示：這句話的第一個字是 <strong>${escapeHtml(firstWord)}</strong>，也可以按「🐢 慢速朗讀」跟著聲音排喔！`
+          : "🐰 順序還差一點點，不扣星！按「🐢 慢速朗讀」聽聽看再調整吧～";
+      }
+    }
+
+    // =========================================================================
+    // 第五關：魔法文法屋（文法填空，grammar）
+    // =========================================================================
+    function renderGrammarStage(container, stage) {
+      const list = state.unit.grammar;
+      const current = list[state.qIdx];
+      const formattedPrompt = escapeHtml(current.prompt).replace(/______/g, '<span class="blank-pill">______</span>');
+
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">✨ ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.qIdx + 1} / ${list.length} 題</span>
+        </div>
+        <div class="prompt-box">
+          <p class="prompt-sub">${escapeHtml(current.zh)}</p>
+          <div class="prompt-big" id="grammarSentence">${formattedPrompt}</div>
+          <div class="audio-row">
+            <button class="btn btn-audio" onclick="speakText('${escapeJs(current.prompt.replace(/______/g, 'blank'))}', 0.9)">🔊 聽題目</button>
+            <button class="btn btn-audio btn-audio-slow" onclick="speakText('${escapeJs(current.prompt.replace(/______/g, 'blank'))}', 0.65)">🐢 慢速聽題目</button>
+          </div>
+        </div>
+        <div class="options-grid">
+          ${current.options.map(opt => `
+            <button class="option-card" onclick="checkGrammarAnswer(this, '${escapeJs(opt)}')">
+              ${escapeHtml(opt)}
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback-box" id="stageFeedback"></div>
+      `;
+    }
+
+    function checkGrammarAnswer(btn, chosen) {
+      if (state.locked) return;
+      const current = state.unit.grammar[state.qIdx];
+      const fb = document.getElementById("stageFeedback");
+
+      if (chosen === current.answer) {
+        state.locked = true;
+        btn.classList.add("correct");
+        document.getElementById("grammarSentence").textContent = current.fullSentence;
+        awardStar();
+        speakText(current.fullSentence, 0.9);
+        fb.className = "feedback-box show good";
+        fb.innerHTML = `✨ 答對了！完整句子：<strong>${escapeHtml(current.fullSentence)}</strong>`;
+        setTimeout(() => {
+          state.locked = false;
+          if (state.qIdx + 1 < state.unit.grammar.length) {
+            state.qIdx += 1;
+            render();
+          } else {
+            nextStage();
+          }
+        }, 1650);
+      } else {
+        playGentleWrongSound();
+        btn.classList.add("wrong");
+        setTimeout(() => btn.classList.remove("wrong"), 400);
+        fb.className = "feedback-box show hint";
+        fb.innerHTML = `🧚 魔法小提示（不扣星）：${escapeHtml(current.hint)}`;
+      }
+    }
+
+    // =========================================================================
+    // 第六關：森林故事屋（讀本閱讀測驗，reading）
+    // =========================================================================
+    function renderReadingStage(container, stage) {
+      const items = state.readingItems;
+      const cur = items[state.qIdx];
+
+      container.innerHTML = `
+        <div class="stage-header">
+          <h2 class="stage-title">📖 ${stage.fullName}</h2>
+          <span class="stage-counter">第 ${state.qIdx + 1} / ${items.length} 題</span>
+        </div>
+
+        <div class="reading-layout">
+          <div class="story-panel">
+            <div class="story-head">
+              <h3 class="story-title">🌿 ${escapeHtml(cur.story.title)}</h3>
+              <button class="btn btn-soft mobile-toggle-story" style="min-height:38px; padding:6px 12px; font-size:0.88rem;" onclick="toggleStoryBody()">
+                ${state.storyCollapsed ? "📖 展開文章" : "🔼 收合文章"}
+              </button>
+            </div>
+            <div class="audio-row" style="justify-content:flex-start; margin: 0 0 8px;">
+              <button class="btn btn-audio" onclick="speakCurrentStory('en')">🔊 全英朗讀</button>
+              <button class="btn btn-audio btn-audio-bi" onclick="speakCurrentStory('bilingual')">🌐 中英朗讀</button>
+              <button class="btn btn-audio btn-audio-prev" id="storyPrevBtn" onclick="prevSentenceStory()" disabled>⏮️ 上一句</button>
+              <button class="btn btn-audio btn-audio-pause" id="storyPauseBtn" onclick="togglePauseStory()" disabled>⏸️ 暫停朗讀</button>
+              <button class="btn btn-audio btn-audio-stop" onclick="stopSpeech()">⏹️ 停止朗讀</button>
+            </div>
+            <div class="audio-row" style="justify-content:flex-start; margin: 0 0 10px;">
+              <label class="audio-select-wrap">
+                <span>⚡ 倍速</span>
+                <select class="audio-select" id="storySpeedSelect" onchange="changeStorySpeed(this.value)">
+                  ${SPEED_OPTIONS.map(r => `<option value="${r}" ${storySpeech.rate === r ? "selected" : ""}>${r}x</option>`).join("")}
+                </select>
+              </label>
+            </div>
+            <div class="reading-status" id="readingStatus"></div>
+            <div class="story-body ${state.storyCollapsed ? "collapsed" : ""}" id="storyBody">
+              ${cur.story.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+            </div>
+          </div>
+
+          <div class="reading-quiz-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="stage-tag">本篇第 ${cur.qInStory} / ${cur.totalInStory} 題</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-audio" style="min-height:38px; padding:5px 12px; font-size:0.85rem;" onclick="speakCurrentReadingQuestion(0.9)">🔊 唸題目</button>
+                <button class="btn btn-audio btn-audio-slow" style="min-height:38px; padding:5px 12px; font-size:0.85rem;" onclick="speakCurrentReadingQuestion(0.65)">🐢 慢速</button>
+              </div>
+            </div>
+            <div class="prompt-big" style="font-size:1.15rem; margin-bottom:14px;">
+              ${escapeHtml(cur.qObj.q)}
+            </div>
+            <div class="options-grid single-col">
+              ${cur.qObj.options.map(opt => `
+                <button class="option-card left-align" onclick="checkReadingAnswer(this, '${escapeJs(opt)}')">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join("")}
+            </div>
+            <div class="feedback-box" id="stageFeedback"></div>
+          </div>
+        </div>
+      `;
+      updateStorySpeechUI();
+    }
+
+    function toggleStoryBody() {
+      state.storyCollapsed = !state.storyCollapsed;
+      render();
+      updateStorySpeechUI();
+    }
+
+    function checkReadingAnswer(btn, chosen) {
+      if (state.locked) return;
+      const cur = state.readingItems[state.qIdx];
+      const fb = document.getElementById("stageFeedback");
+
+      if (chosen === cur.qObj.answer) {
+        state.locked = true;
+        stopSpeech();
+        btn.classList.add("correct");
+        awardStar();
+        fb.className = "feedback-box show good";
+        fb.textContent = "🌟 答對了！妳讀得好仔細喔！";
+        setTimeout(() => {
+          state.locked = false;
+          if (state.qIdx + 1 < state.readingItems.length) {
+            state.qIdx += 1;
+            render();
+          } else {
+            nextStage();
+          }
+        }, 1050);
+      } else {
+        playGentleWrongSound();
+        btn.classList.add("wrong");
+        setTimeout(() => btn.classList.remove("wrong"), 400);
+        fb.className = "feedback-box show hint";
+        fb.innerHTML = `🔍 找答案小線索（不扣星）：${escapeHtml(cur.qObj.hint)}`;
+      }
+    }
+
+    // =========================================================================
+    // 單元過關畫面：點亮森林娃娃屋
+    // =========================================================================
+    function renderComplete(root) {
+      const maxStars = getUnitMaxStars(state.unit);
+      root.innerHTML = `
+        <section class="celebration-card">
+          <div class="dollhouse-glow">🏡✨</div>
+          <h2 style="margin:6px 0; font-size:1.65rem; color:var(--wood-deep);">
+            太棒了！森林娃娃屋點亮囉！
+          </h2>
+          <p style="margin:6px 0 12px; color:var(--text-muted); font-size:1.05rem;">
+            🐰 🐻 🐿️ 🦊 全部的小動物都為妳拍拍手！
+          </p>
+          <div class="badge-display">${escapeHtml(state.unit.badge)}</div>
+          <div style="font-size:1.35rem; font-weight:800; color:#8A5A00; margin:12px 0 6px;">
+            本次收集 ⭐ ${state.sessionStars} / ${maxStars} 顆星星！
+          </div>
+          <div style="font-size:1.05rem; font-weight:700; color:var(--green-deep); margin:0 0 22px;">
+            ${escapeHtml(state.user.displayName)} 目前總累積：⭐ ${getTotalSavedStars()} 顆星星
+          </div>
+          <div class="action-row">
+            <button class="btn btn-pink" onclick="startUnit('${state.unit.id}')">🌸 再挑戰一次</button>
+            <button class="btn btn-primary" onclick="returnToMenu()">🏡 回到森林選單</button>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 安全跳脫工具
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function escapeJs(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;")
+        .replace(/\n/g, "\\n");
+    }
+
+    // 啟動並載入外部課程資料
+    loadLessons();
+  </script>
+</body>
+</html>

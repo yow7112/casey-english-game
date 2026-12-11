@@ -1,0 +1,906 @@
+{
+  "weeks": [
+    {
+      "id": "week-01",
+      "title": "第 1 週（繪本 p.33–36 ＋ 讀本 p.2–14）",
+      "items": [
+        {
+          "id": "week1-picturebook-p33-36",
+          "title": "🌿 本週繪本（p.33–36）",
+          "subtitle": "《Who Am I》＆《It's No Use Crying over Spilt Milk》＋考卷錯題加強",
+          "icon": "🦊",
+          "badge": "🌟 森林繪本小達人勳章",
+          "words": [
+            {
+              "en": "disgusting",
+              "zh": "令人厭惡的",
+              "hint": "自然發音提示：dis-gust-ing"
+            },
+            {
+              "en": "scream",
+              "zh": "尖叫",
+              "hint": "自然發音提示：scr-eam（ea 發長音 i）"
+            },
+            {
+              "en": "twice",
+              "zh": "兩次",
+              "hint": "自然發音提示：tw-ice（字尾 e 不發音）"
+            },
+            {
+              "en": "notice",
+              "zh": "注意",
+              "hint": "自然發音提示：no-tice（ce 發 s 音）"
+            },
+            {
+              "en": "dentist",
+              "zh": "牙醫",
+              "hint": "自然發音提示：den-tist"
+            },
+            {
+              "en": "right away",
+              "zh": "立刻",
+              "hint": "自然發音提示：right + a-way"
+            },
+            {
+              "en": "extremely",
+              "zh": "非常",
+              "hint": "自然發音提示：ex-treme-ly"
+            },
+            {
+              "en": "scary",
+              "zh": "可怕的",
+              "hint": "自然發音提示：scar-y"
+            },
+            {
+              "en": "advice",
+              "zh": "建議；忠告",
+              "hint": "自然發音提示：ad-vice（名詞是 c 喔！）"
+            },
+            {
+              "en": "stay away",
+              "zh": "遠離",
+              "hint": "自然發音提示：stay + a-way"
+            },
+            {
+              "en": "another",
+              "zh": "另一個",
+              "hint": "自然發音提示：an-oth-er"
+            },
+            {
+              "en": "become",
+              "zh": "變得",
+              "hint": "自然發音提示：be-come"
+            },
+            {
+              "en": "alone",
+              "zh": "獨自",
+              "hint": "自然發音提示：a-lone"
+            },
+            {
+              "en": "homeless",
+              "zh": "無家可歸的",
+              "hint": "自然發音提示：home-less"
+            },
+            {
+              "en": "decide",
+              "zh": "決定",
+              "hint": "自然發音提示：de-cide"
+            },
+            {
+              "en": "sunbathe",
+              "zh": "做日光浴",
+              "hint": "自然發音提示：sun-bathe"
+            },
+            {
+              "en": "volleyball",
+              "zh": "排球",
+              "hint": "自然發音提示：vol-ley-ball"
+            },
+            {
+              "en": "sandcastle",
+              "zh": "沙城堡",
+              "hint": "自然發音提示：sand-cas-tle（t 不發音）"
+            },
+            {
+              "en": "seaside",
+              "zh": "海邊",
+              "hint": "自然發音提示：sea-side"
+            },
+            {
+              "en": "somewhere",
+              "zh": "在某處",
+              "hint": "自然發音提示：some-where"
+            },
+            {
+              "en": "remember",
+              "zh": "記得",
+              "hint": "自然發音提示：re-mem-ber"
+            },
+            {
+              "en": "totally",
+              "zh": "完全",
+              "hint": "自然發音提示：to-tal-ly（兩個 l）"
+            },
+            {
+              "en": "nervous",
+              "zh": "緊張的",
+              "hint": "自然發音提示：ner-vous"
+            },
+            {
+              "en": "everywhere",
+              "zh": "到處",
+              "hint": "自然發音提示：ev-ery-where"
+            },
+            {
+              "en": "truth",
+              "zh": "事實",
+              "hint": "自然發音提示：tr-uth"
+            },
+            {
+              "en": "without",
+              "zh": "沒有",
+              "hint": "自然發音提示：with-out"
+            },
+            {
+              "en": "suddenly",
+              "zh": "突然",
+              "hint": "自然發音提示：sud-den-ly（記得有 den 喔！）"
+            },
+            {
+              "en": "prepare",
+              "zh": "準備",
+              "hint": "自然發音提示：pre-pare"
+            }
+          ],
+          "sentences": [
+            {
+              "en": "In the beginning, I have no home.",
+              "zh": "剛開始，我沒有家。"
+            },
+            {
+              "en": "When they feel pain, they notice me.",
+              "zh": "當他們感到痛時，他們就會注意到我。"
+            },
+            {
+              "en": "I hate dentists because they use scary tools.",
+              "zh": "我討厭牙醫，因為他們會使用可怕的工具。"
+            },
+            {
+              "en": "I need to find another home to live in.",
+              "zh": "我需要找到另一個家住在裡面。"
+            },
+            {
+              "en": "She thought it would be fun to hide our shoes.",
+              "zh": "她覺得把我們的鞋子藏起來會很好玩。"
+            },
+            {
+              "en": "It's no use crying over spilt milk.",
+              "zh": "覆水難收（牛奶打翻了，哭也沒用）。"
+            },
+            {
+              "en": "You should let me know the truth earlier.",
+              "zh": "妳應該早一點讓我知道事實。"
+            },
+            {
+              "en": "I was too tired to walk back home.",
+              "zh": "我太累了而不能走回家。"
+            }
+          ],
+          "grammar": [
+            {
+              "prompt": "After cleaning the room, I was ______ tired ______ walk home.",
+              "zh": "打掃完房間後，我太累而不能走回家。",
+              "options": [
+                "too / to",
+                "so / that",
+                "very / to",
+                "too / for"
+              ],
+              "answer": "too / to",
+              "fullSentence": "After cleaning the room, I was too tired to walk home.",
+              "hint": "「太……而不能……」要找好朋友 too ... to ... 喔！"
+            },
+            {
+              "prompt": "The box is ______ heavy ______ carry.",
+              "zh": "這個箱子太重了而搬不動。",
+              "options": [
+                "too / to",
+                "so / to",
+                "very / that",
+                "too / that"
+              ],
+              "answer": "too / to",
+              "fullSentence": "The box is too heavy to carry.",
+              "hint": "東西「太」重「而不能」搬，記得用 too ... to ...！"
+            },
+            {
+              "prompt": "I love to see people scream ______ me.",
+              "zh": "我喜歡看人們因為我而尖叫。",
+              "options": [
+                "because",
+                "because of",
+                "so",
+                "although"
+              ],
+              "answer": "because of",
+              "fullSentence": "I love to see people scream because of me.",
+              "hint": "me 只有一個字，不是完整句子，所以 because 後面要加上 of 喔！"
+            },
+            {
+              "prompt": "I hate dentists ______ they use scary tools.",
+              "zh": "我討厭牙醫，因為他們使用可怕的工具。",
+              "options": [
+                "because",
+                "because of",
+                "so that",
+                "without"
+              ],
+              "answer": "because",
+              "fullSentence": "I hate dentists because they use scary tools.",
+              "hint": "後面有主詞和動詞（完整的一句話），直接用 because 就好！"
+            },
+            {
+              "prompt": "People don't take good ______ of their own teeth.",
+              "zh": "人們沒有好好照顧自己的牙齒。",
+              "options": [
+                "look",
+                "care",
+                "advice",
+                "rest"
+              ],
+              "answer": "care",
+              "fullSentence": "People don't take good care of their own teeth.",
+              "hint": "「好好照顧」的固定片語是 take good care of（等於 look after）喔！"
+            },
+            {
+              "prompt": "Dentists give people some ______ to stay away from me.",
+              "zh": "牙醫會給人們一些遠離我的建議。",
+              "options": [
+                "advise",
+                "advice",
+                "advices",
+                "advising"
+              ],
+              "answer": "advice",
+              "fullSentence": "Dentists give people some advice to stay away from me.",
+              "hint": "some 後面要放名詞喔！有 c 的 advice 才是名詞（建議），而且不可數不加 s。"
+            },
+            {
+              "prompt": "The dentist's tools look ______ scary.",
+              "zh": "牙醫的工具看起來非常可怕。",
+              "options": [
+                "extreme",
+                "extremely",
+                "excited",
+                "exciting"
+              ],
+              "answer": "extremely",
+              "fullSentence": "The dentist's tools look extremely scary.",
+              "hint": "要形容「非常」可怕（修飾形容詞 scary），要選字尾有 -ly 的 extremely！"
+            },
+            {
+              "prompt": "My father said he would ______ volleyball with my brother.",
+              "zh": "我爸爸說他會跟我哥哥一起打排球。",
+              "options": [
+                "plays",
+                "played",
+                "play",
+                "playing"
+              ],
+              "answer": "play",
+              "fullSentence": "My father said he would play volleyball with my brother.",
+              "hint": "助動詞 would 後面的動詞要變回原本的樣子（原形動詞）喔！"
+            },
+            {
+              "prompt": "It's cold outside. Please ______ your coat.",
+              "zh": "外面很冷，請穿上妳的外套。",
+              "options": [
+                "put on",
+                "take off",
+                "look for",
+                "get out"
+              ],
+              "answer": "put on",
+              "fullSentence": "It's cold outside. Please put on your coat.",
+              "hint": "「穿上」衣服要用 put on，take off 是脫掉喔！"
+            },
+            {
+              "prompt": "My sister and I were ______ nervous ______ we started to dig everywhere.",
+              "zh": "我和妹妹如此緊張，以致於我們開始到處挖。",
+              "options": [
+                "too / to",
+                "so / that",
+                "very / that",
+                "so / to"
+              ],
+              "answer": "so / that",
+              "fullSentence": "My sister and I were so nervous that we started to dig everywhere.",
+              "hint": "「如此……以致於……」後面接著一整句話時，要用 so ... that ... 喔！"
+            },
+            {
+              "prompt": "While the dentist was ______ out my tooth, I couldn't stop crying.",
+              "zh": "當牙醫正在拔我的牙齒時，我忍不住一直哭。",
+              "options": [
+                "pull",
+                "pulling",
+                "pulled",
+                "pulleing"
+              ],
+              "answer": "pulling",
+              "fullSentence": "While the dentist was pulling out my tooth, I couldn't stop crying.",
+              "hint": "was + 動詞ing 表示「當時正在拔牙」，pull 直接加上 ing 就對了！"
+            },
+            {
+              "prompt": "My father ______ to propose in the ______ room.",
+              "zh": "我爸爸決定在客廳求婚。",
+              "options": [
+                "decide / live",
+                "decided / living",
+                "deciding / lived",
+                "decides / liven"
+              ],
+              "answer": "decided / living",
+              "fullSentence": "My father decided to propose in the living room.",
+              "hint": "「客廳」是 living room，而且事情發生在過去，決定要用過去式 decided！"
+            }
+          ],
+          "reading": []
+        },
+        {
+          "id": "week1-reader-chick-is-bored",
+          "title": "🐥 本週讀本（The Chick Is Bored）",
+          "subtitle": "p.2–14 故事閱讀與理解測驗（共 3 篇故事、9 題）",
+          "icon": "🐥",
+          "badge": "📖 森林故事屋小書蟲勳章",
+          "words": [],
+          "sentences": [],
+          "grammar": [],
+          "reading": [
+            {
+              "title": "Part 1: Like Mr. Pig（p.2–7）",
+              "sentencePairs": [
+                {
+                  "en": "A chick is coming home from school.",
+                  "zh": "一隻小雞正從學校走回家。"
+                },
+                {
+                  "en": "He is walking by a pond with his head down.",
+                  "zh": "他低著頭走在池塘旁。"
+                },
+                {
+                  "en": "He looks sad.",
+                  "zh": "他看起來很難過。"
+                },
+                {
+                  "en": "An old turtle is lying on a stone in the pond.",
+                  "zh": "一隻老烏龜正躺在池塘裡的石頭上。"
+                },
+                {
+                  "en": "He sees the chick walking with his head down.",
+                  "zh": "他看到小雞低著頭在走路。"
+                },
+                {
+                  "en": "\"Hi, Chick, what is wrong with you?\" the turtle asks.",
+                  "zh": "「嗨，小雞，你怎麼了？」烏龜問道。"
+                },
+                {
+                  "en": "\"You look so sad.\"",
+                  "zh": "「你看起來好難過。」"
+                },
+                {
+                  "en": "\"I don't know what is wrong with me,\" answers the chick, \"but I feel that my life is so boring.\"",
+                  "zh": "「我不知道自己怎麼了，」小雞回答，「但我覺得我的生活好無聊。」"
+                },
+                {
+                  "en": "\"Why? Why did you say that?\"",
+                  "zh": "「為什麼？你為什麼這麼說？」"
+                },
+                {
+                  "en": "\"Look, each day of my life is the same.\"",
+                  "zh": "「你看，我生活的每一天都一模一樣。」"
+                },
+                {
+                  "en": "\"I go to school every day.\"",
+                  "zh": "「我每天都要去上學。」"
+                },
+                {
+                  "en": "\"I get up, eat breakfast, walk to school, listen to classes, come home from school, eat dinner, study, and go to bed.\"",
+                  "zh": "「我起床、吃早餐、走去上學、上課聽講、放學回家、吃晚餐、讀書，然後上床睡覺。」"
+                },
+                {
+                  "en": "\"Why is that boring? School life should be fun!\"",
+                  "zh": "「那怎麼會無聊呢？學校生活應該很有趣呀！」"
+                },
+                {
+                  "en": "The surprised old turtle says, \"Do you know anyone who has a more interesting life than you do?\"",
+                  "zh": "驚訝的老烏龜說：「你認識有誰的生活比你更有趣嗎？」"
+                },
+                {
+                  "en": "\"Mr. Pig,\" the chick answers quickly.",
+                  "zh": "「豬先生，」小雞很快地回答。"
+                },
+                {
+                  "en": "\"What is so interesting about his life?\" asks the turtle.",
+                  "zh": "「他的生活有什麼有趣的？」烏龜問。"
+                },
+                {
+                  "en": "\"He can eat any time he wants to eat,\" the chick says.",
+                  "zh": "「他什麼時候想吃就可以吃，」小雞說。"
+                },
+                {
+                  "en": "\"A pig eats and eats and eats all his life. That is interesting.\"",
+                  "zh": "「豬一輩子就是一直吃、一直吃、一直吃。那真有趣。」"
+                },
+                {
+                  "en": "\"Then do as Mr. Pig does,\" the old turtle says. \"Eat and eat and eat.\"",
+                  "zh": "「那就照豬先生那樣做吧，」老烏龜說，「一直吃、一直吃、一直吃。」"
+                },
+                {
+                  "en": "The chick decides to do as the old turtle says.",
+                  "zh": "小雞決定照老烏龜說的去做。"
+                },
+                {
+                  "en": "The next day, the chick doesn't go to school.",
+                  "zh": "隔天，小雞沒有去上學。"
+                },
+                {
+                  "en": "He wants to live like a pig.",
+                  "zh": "他想要像豬一樣生活。"
+                },
+                {
+                  "en": "He eats breakfast, then a snack, then candy and chocolate, cake, and fruit.",
+                  "zh": "他吃了早餐，接著吃點心，然後吃糖果和巧克力、蛋糕和水果。"
+                },
+                {
+                  "en": "When he is thirsty, he drinks coca cola, coffee, juice, and milk.",
+                  "zh": "當他口渴時，他喝可口可樂、咖啡、果汁和牛奶。"
+                },
+                {
+                  "en": "He eats and drinks everything he can find in the house.",
+                  "zh": "他把家裡找得到的東西全部都吃進肚子、喝進肚子裡。"
+                },
+                {
+                  "en": "He finds it interesting eating like a pig.",
+                  "zh": "他覺得像豬一樣吃東西真有趣。"
+                },
+                {
+                  "en": "When it is noon, he is too full to eat anymore.",
+                  "zh": "到了中午，他太飽了，再也吃不下了。"
+                },
+                {
+                  "en": "When he sees a snack or a piece of cake, he feels like he is going to throw up.",
+                  "zh": "當他看到點心或一塊蛋糕時，就覺得自己快要吐了。"
+                },
+                {
+                  "en": "He looks out the window.",
+                  "zh": "他看向窗外。"
+                },
+                {
+                  "en": "He sees his friend, also a bird, coming back from school.",
+                  "zh": "他看到他的朋友，也是一隻小鳥，正從學校回來。"
+                },
+                {
+                  "en": "He is eating cookies happily.",
+                  "zh": "他正開心地吃著餅乾。"
+                },
+                {
+                  "en": "The bird sees the chick and says hello to him.",
+                  "zh": "小鳥看到小雞，便向他打招呼。"
+                },
+                {
+                  "en": "\"Why didn't you come to school today?\" the bird says.",
+                  "zh": "「你今天怎麼沒來上學？」小鳥說。"
+                },
+                {
+                  "en": "\"We had a big party, eating cake, cookies, and chocolate.\"",
+                  "zh": "「我們舉辦了一場大派對，吃了蛋糕、餅乾和巧克力喔。」"
+                },
+                {
+                  "en": "When he hears \"cake, cookies, and chocolate,\" the chick has had enough.",
+                  "zh": "當他聽到「蛋糕、餅乾和巧克力」時，小雞再也受不了了。"
+                },
+                {
+                  "en": "He throws up.",
+                  "zh": "他吐了出來。"
+                },
+                {
+                  "en": "His friend is shocked to see this and runs away.",
+                  "zh": "他的朋友看到這一幕嚇壞了，趕緊跑走。"
+                },
+                {
+                  "en": "\"Eating the whole day is not interesting at all!\" the chick says later to the old turtle.",
+                  "zh": "「吃一整天一點也不有趣！」小雞後來對老烏龜說。"
+                },
+                {
+                  "en": "\"I don't want my life to be like Mr. Pig's.\"",
+                  "zh": "「我不想讓我的生活像豬先生一樣。」"
+                },
+                {
+                  "en": "The old turtle says, \"Do you still know anyone else who has a more interesting life than you do?\"",
+                  "zh": "老烏龜說：「你還認識其他生活比你更有趣的人嗎？」"
+                },
+                {
+                  "en": "\"Mr. Rat.\"",
+                  "zh": "「老鼠先生。」"
+                }
+              ],
+              "paragraphs": [
+                "A chick is coming home from school. He is walking by a pond with his head down. He looks sad.",
+                "An old turtle is lying on a stone in the pond. He sees the chick walking with his head down.",
+                "\"Hi, Chick, what is wrong with you?\" the turtle asks. \"You look so sad.\"",
+                "\"I don't know what is wrong with me,\" answers the chick, \"but I feel that my life is so boring.\"",
+                "\"Why? Why did you say that?\"",
+                "\"Look, each day of my life is the same. I go to school every day. I get up, eat breakfast, walk to school, listen to classes, come home from school, eat dinner, study, and go to bed.\"",
+                "\"Why is that boring? School life should be fun!\" The surprised old turtle says, \"Do you know anyone who has a more interesting life than you do?\"",
+                "\"Mr. Pig,\" the chick answers quickly.",
+                "\"What is so interesting about his life?\" asks the turtle.",
+                "\"He can eat any time he wants to eat,\" the chick says. \"A pig eats and eats and eats all his life. That is interesting.\"",
+                "\"Then do as Mr. Pig does,\" the old turtle says. \"Eat and eat and eat.\"",
+                "The chick decides to do as the old turtle says. The next day, the chick doesn't go to school. He wants to live like a pig. He eats breakfast, then a snack, then candy and chocolate, cake, and fruit. When he is thirsty, he drinks coca cola, coffee, juice, and milk. He eats and drinks everything he can find in the house. He finds it interesting eating like a pig.",
+                "When it is noon, he is too full to eat anymore. When he sees a snack or a piece of cake, he feels like he is going to throw up.",
+                "He looks out the window. He sees his friend, also a bird, coming back from school. He is eating cookies happily. The bird sees the chick and says hello to him.",
+                "\"Why didn't you come to school today?\" the bird says. \"We had a big party, eating cake, cookies, and chocolate.\"",
+                "When he hears \"cake, cookies, and chocolate,\" the chick has had enough. He throws up. His friend is shocked to see this and runs away.",
+                "\"Eating the whole day is not interesting at all!\" the chick says later to the old turtle. \"I don't want my life to be like Mr. Pig's.\"",
+                "The old turtle says, \"Do you still know anyone else who has a more interesting life than you do?\"",
+                "\"Mr. Rat.\""
+              ],
+              "questions": [
+                {
+                  "q": "Why does the chick feel his life is boring?",
+                  "options": [
+                    "A. He has no friends.",
+                    "B. Each day of his life is the same.",
+                    "C. He doesn't like the old turtle.",
+                    "D. He is hungry."
+                  ],
+                  "answer": "B. Each day of his life is the same.",
+                  "hint": "再看看文章前段小雞跟烏龜說的話，他每天過的生活是不是都「一樣（the same）」呢？"
+                },
+                {
+                  "q": "What does the chick do to live like Mr. Pig?",
+                  "options": [
+                    "A. He sleeps all day.",
+                    "B. He goes to a school party.",
+                    "C. He stays home and eats and drinks everything.",
+                    "D. He walks by a pond."
+                  ],
+                  "answer": "C. He stays home and eats and drinks everything.",
+                  "hint": "看看隔天小雞沒去上學，他在家裡做了什麼事呢？"
+                },
+                {
+                  "q": "Why does the chick throw up (嘔吐) at the end?",
+                  "options": [
+                    "A. He is sick.",
+                    "B. He eats bad fruit.",
+                    "C. He is too full and hears about cake, cookies, and chocolate.",
+                    "D. He is scared of his friend."
+                  ],
+                  "answer": "C. He is too full and hears about cake, cookies, and chocolate.",
+                  "hint": "找找看小鳥朋友說學校派對吃了什麼，已經太飽的小雞聽到後反應是什麼喔！"
+                }
+              ]
+            },
+            {
+              "title": "Part 2: Like Mr. Rat（p.8–12）",
+              "sentencePairs": [
+                {
+                  "en": "\"What is so interesting about his life?\" asks the old turtle.",
+                  "zh": "「他的生活有什麼有趣的？」老烏龜問。"
+                },
+                {
+                  "en": "\"He keeps looking for food,\" answers the chick.",
+                  "zh": "「他不停地尋找食物，」小雞回答。"
+                },
+                {
+                  "en": "\"He goes to one place after another.\"",
+                  "zh": "「他去了一個又一個地方。」"
+                },
+                {
+                  "en": "\"When he finds some food, he takes it home for his family. That is interesting!\"",
+                  "zh": "「當他找到一些食物，就會帶回家給家人。那真有趣！」"
+                },
+                {
+                  "en": "\"Sometimes, there is danger all around him. Just think of the danger!\"",
+                  "zh": "「有時候，他身邊到處都是危險。想想看那些危險！」"
+                },
+                {
+                  "en": "\"What an exciting life Mr. Rat has!\"",
+                  "zh": "「老鼠先生過著多麼刺激的人生啊！」"
+                },
+                {
+                  "en": "\"Then do as Mr. Rat does,\" the old turtle says. \"You will have a very interesting life.\"",
+                  "zh": "「那就照老鼠先生那樣做吧，」老烏龜說，「你會有非常有趣的生活。」"
+                },
+                {
+                  "en": "The next day, the chick doesn't go to school.",
+                  "zh": "隔天，小雞沒有去上學。"
+                },
+                {
+                  "en": "He goes out looking for food for his family.",
+                  "zh": "他出門去幫家人尋找食物。"
+                },
+                {
+                  "en": "First, he goes to the woods.",
+                  "zh": "首先，他去了樹林。"
+                },
+                {
+                  "en": "He feels so free in the woods.",
+                  "zh": "他在樹林裡感到非常自由。"
+                },
+                {
+                  "en": "He doesn't have to go to school.",
+                  "zh": "他不必去上學。"
+                },
+                {
+                  "en": "He doesn't have to eat boring breakfast at home.",
+                  "zh": "他不必在家吃無聊的早餐。"
+                },
+                {
+                  "en": "And he can help his family by bringing food home.",
+                  "zh": "而且他可以藉著帶食物回家來幫助家人。"
+                },
+                {
+                  "en": "When he thinks of this, he feels happy and proud.",
+                  "zh": "當他想到這件事，覺得又開心又驕傲。"
+                },
+                {
+                  "en": "After he walks the whole morning, he still has not found anything to take home.",
+                  "zh": "走了一整個早上之後，他還是什麼都沒找到可以帶回家的。"
+                },
+                {
+                  "en": "He is very tired, hungry, and thirsty.",
+                  "zh": "他又累、又餓、又口渴。"
+                },
+                {
+                  "en": "Finally, he sees a mango tree.",
+                  "zh": "最後，他看到了一棵芒果樹。"
+                },
+                {
+                  "en": "He wants to pick mangoes.",
+                  "zh": "他想要摘芒果。"
+                },
+                {
+                  "en": "He jumps and jumps, but he can't reach them.",
+                  "zh": "他跳了又跳，但還是伸手碰不到它們。"
+                },
+                {
+                  "en": "He tries to climb up the tree, but he can't.",
+                  "zh": "他試著爬上樹，但也爬不上去。"
+                },
+                {
+                  "en": "He goes home and takes a ladder with him.",
+                  "zh": "他回家拿了一把梯子過來。"
+                },
+                {
+                  "en": "He puts the ladder against the tree.",
+                  "zh": "他把梯子靠在樹上。"
+                },
+                {
+                  "en": "He climbs up the ladder.",
+                  "zh": "他爬上了梯子。"
+                },
+                {
+                  "en": "When he reaches out for a mango, he hears a noise above his head.",
+                  "zh": "當他伸手去拿芒果時，聽到頭頂上傳來一陣聲音。"
+                },
+                {
+                  "en": "He looks up and gets a great shock.",
+                  "zh": "他抬頭一看，嚇了一大跳。"
+                },
+                {
+                  "en": "It is a snake. The snake is hissing at him.",
+                  "zh": "那是一條蛇。那條蛇正對著他發出嘶嘶聲。"
+                },
+                {
+                  "en": "\"Get away, little chick,\" the snake says, \"or I will eat you up.\"",
+                  "zh": "「走開，小雞，」蛇說，「否則我就把你吃掉。」"
+                },
+                {
+                  "en": "The chick is so frightened that he falls from the ladder.",
+                  "zh": "小雞如此害怕，以致於從梯子上摔了下來。"
+                },
+                {
+                  "en": "He gets hurt and cries out.",
+                  "zh": "他受傷了，大哭了起來。"
+                },
+                {
+                  "en": "At that time, his friend, the bird, is passing by him coming back from school.",
+                  "zh": "就在那時，他的小鳥朋友放學剛好經過旁邊。"
+                },
+                {
+                  "en": "He says to the chick, \"Why didn't you come to school? Oh, you've got hurt! What's happened?\"",
+                  "zh": "他對小雞說：「你怎麼沒來上學？喔，你受傷了！發生什麼事了？」"
+                },
+                {
+                  "en": "The chick doesn't say anything.",
+                  "zh": "小雞什麼話也沒說。"
+                },
+                {
+                  "en": "He goes home with tears in his eyes.",
+                  "zh": "他帶著眼淚走回家。"
+                },
+                {
+                  "en": "\"It is not fun at all looking for food,\" says the chick later to the old turtle.",
+                  "zh": "「尋找食物一點也不好玩，」小雞後來對老烏龜說。"
+                },
+                {
+                  "en": "\"I thought you liked danger.\"",
+                  "zh": "「我以為你喜歡危險呢。」"
+                },
+                {
+                  "en": "\"But I am scared of snakes,\" the chick says.",
+                  "zh": "「可是我害怕蛇呀，」小雞說。"
+                }
+              ],
+              "paragraphs": [
+                "\"What is so interesting about his life?\" asks the old turtle.",
+                "\"He keeps looking for food,\" answers the chick. \"He goes to one place after another. When he finds some food, he takes it home for his family. That is interesting! Sometimes, there is danger all around him. Just think of the danger! What an exciting life Mr. Rat has!\"",
+                "\"Then do as Mr. Rat does,\" the old turtle says. \"You will have a very interesting life.\"",
+                "The next day, the chick doesn't go to school. He goes out looking for food for his family. First, he goes to the woods. He feels so free in the woods. He doesn't have to go to school. He doesn't have to eat boring breakfast at home. And he can help his family by bringing food home. When he thinks of this, he feels happy and proud.",
+                "After he walks the whole morning, he still has not found anything to take home. He is very tired, hungry, and thirsty. Finally, he sees a mango tree. He wants to pick mangoes. He jumps and jumps, but he can't reach them. He tries to climb up the tree, but he can't.",
+                "He goes home and takes a ladder with him. He puts the ladder against the tree. He climbs up the ladder. When he reaches out for a mango, he hears a noise above his head. He looks up and gets a great shock. It is a snake. The snake is hissing at him.",
+                "\"Get away, little chick,\" the snake says, \"or I will eat you up.\"",
+                "The chick is so frightened that he falls from the ladder. He gets hurt and cries out.",
+                "At that time, his friend, the bird, is passing by him coming back from school. He says to the chick, \"Why didn't you come to school? Oh, you've got hurt! What's happened?\"",
+                "The chick doesn't say anything. He goes home with tears in his eyes.",
+                "\"It is not fun at all looking for food,\" says the chick later to the old turtle.",
+                "\"I thought you liked danger.\"",
+                "\"But I am scared of snakes,\" the chick says."
+              ],
+              "questions": [
+                {
+                  "q": "Where does the chick go first to look for food?",
+                  "options": [
+                    "A. To the beach.",
+                    "B. To the woods.",
+                    "C. To his school.",
+                    "D. To Mr. Rat's house."
+                  ],
+                  "answer": "B. To the woods.",
+                  "hint": "找找看文章裡的 \"First, he goes to...\"，小雞第一個去的地方是哪裡呢？"
+                },
+                {
+                  "q": "How does the chick try to pick the mangoes?",
+                  "options": [
+                    "A. He asks the bird for help.",
+                    "B. He shakes the tree.",
+                    "C. He takes a ladder from home and climbs up.",
+                    "D. He throws stones at the tree."
+                  ],
+                  "answer": "C. He takes a ladder from home and climbs up.",
+                  "hint": "小雞跳也跳不到、爬也爬不上去，後來他回家拿了什麼工具（ladder）幫忙呢？"
+                },
+                {
+                  "q": "Why does the chick fall from the ladder and get hurt?",
+                  "options": [
+                    "A. The ladder is broken.",
+                    "B. He is too sleepy.",
+                    "C. A snake hisses at him and he is very frightened.",
+                    "D. A mango hits his head."
+                  ],
+                  "answer": "C. A snake hisses at him and he is very frightened.",
+                  "hint": "看看小雞伸手拿芒果時，頭頂上出現了哪一隻可怕的動物？"
+                }
+              ]
+            },
+            {
+              "title": "Part 3: Like Mr. Dog（p.13–14）",
+              "sentencePairs": [
+                {
+                  "en": "\"Do you know anyone else who has a more interesting life than you do?\" the old turtle asks.",
+                  "zh": "「你還認識其他生活比你更有趣的人嗎？」老烏龜問。"
+                },
+                {
+                  "en": "\"Sure!\" says the chick. \"Mr. Dog.\"",
+                  "zh": "「當然！」小雞說，「狗先生。」"
+                },
+                {
+                  "en": "\"What is so interesting about his life?\" asks the old turtle.",
+                  "zh": "「他的生活有什麼有趣的？」老烏龜問。"
+                },
+                {
+                  "en": "\"He stands at the door of his house all day.\"",
+                  "zh": "「他整天都站在他家門口。」"
+                },
+                {
+                  "en": "\"He can sleep, eat, and play there.\"",
+                  "zh": "「他可以在那裡睡覺、吃東西和玩耍。」"
+                },
+                {
+                  "en": "\"When there is a stranger coming near, he will bark at him or her. That's cool.\"",
+                  "zh": "「當有陌生人靠近時，他就會對著他吠叫。那真酷。」"
+                },
+                {
+                  "en": "\"Then try to live like Mr. Dog,\" says the old turtle. \"That would be fun and cool.\"",
+                  "zh": "「那就試著像狗先生一樣生活吧，」老烏龜說，「那可能會好玩又酷喔。」"
+                },
+                {
+                  "en": "The chick decides to stay at home.",
+                  "zh": "小雞決定待在家裡。"
+                },
+                {
+                  "en": "He stays at the door, looking out for strangers.",
+                  "zh": "他待在門口，提防著陌生人。"
+                },
+                {
+                  "en": "At first, he sits on a chair.",
+                  "zh": "一開始，他坐在一張椅子上。"
+                },
+                {
+                  "en": "He finds life like this to be very easy.",
+                  "zh": "他發現像這樣的生活非常容易。"
+                },
+                {
+                  "en": "A dog does nothing at all! he thinks. How easy a dog's life is!",
+                  "zh": "狗完全沒做事耶！他心想。當狗的生活真是太輕鬆了！"
+                },
+                {
+                  "en": "A mailman comes.",
+                  "zh": "一位郵差來了。"
+                },
+                {
+                  "en": "Of course, the chick doesn't bark at him.",
+                  "zh": "當然，小雞沒有對他吠叫。"
+                },
+                {
+                  "en": "He takes the mail and says thank-you.",
+                  "zh": "他拿了郵件並說了謝謝。"
+                },
+                {
+                  "en": "He is happy. He finds it fun staying at the door.",
+                  "zh": "他很開心。他覺得待在門口很有趣。"
+                }
+              ],
+              "paragraphs": [
+                "\"Do you know anyone else who has a more interesting life than you do?\" the old turtle asks.",
+                "\"Sure!\" says the chick. \"Mr. Dog.\"",
+                "\"What is so interesting about his life?\" asks the old turtle.",
+                "\"He stands at the door of his house all day. He can sleep, eat, and play there. When there is a stranger coming near, he will bark at him or her. That's cool.\"",
+                "\"Then try to live like Mr. Dog,\" says the old turtle. \"That would be fun and cool.\"",
+                "The chick decides to stay at home. He stays at the door, looking out for strangers.",
+                "At first, he sits on a chair. He finds life like this to be very easy. A dog does nothing at all! he thinks. How easy a dog's life is!",
+                "A mailman comes. Of course, the chick doesn't bark at him. He takes the mail and says thank-you. He is happy. He finds it fun staying at the door."
+              ],
+              "questions": [
+                {
+                  "q": "What does the chick think a dog does when a stranger (陌生人) comes near?",
+                  "options": [
+                    "A. The dog runs away.",
+                    "B. The dog barks at the stranger.",
+                    "C. The dog gives the stranger food.",
+                    "D. The dog goes to sleep."
+                  ],
+                  "answer": "B. The dog barks at the stranger.",
+                  "hint": "看看小雞跟烏龜形容狗先生時，有陌生人靠近狗會做什麼動作（bark）？"
+                },
+                {
+                  "q": "What does the chick do when the mailman (郵差) comes?",
+                  "options": [
+                    "A. He barks loudly at him.",
+                    "B. He hides behind the chair.",
+                    "C. He takes the mail and says thank-you.",
+                    "D. He gives the mailman a snack."
+                  ],
+                  "answer": "C. He takes the mail and says thank-you.",
+                  "hint": "看看文章最後一段，郵差來的時候小雞有沒有對他叫？他做了什麼事呢？"
+                },
+                {
+                  "q": "How does the chick feel about staying at the door at the end of page 14?",
+                  "options": [
+                    "A. Easy and fun.",
+                    "B. Boring and sad.",
+                    "C. Scary and dangerous.",
+                    "D. Tired and hungry."
+                  ],
+                  "answer": "A. Easy and fun.",
+                  "hint": "再看一次最後兩段，小雞覺得像這樣待在門口感覺怎麼樣呢（easy、fun）？"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
