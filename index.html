@@ -1116,6 +1116,48 @@
       margin-bottom: 16px;
     }
 
+    .dh-house-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dh-house-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wood-light);
+      background: #fff;
+      color: var(--wood-deep);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .dh-house-chip.active {
+      background: linear-gradient(180deg, #F8CB5C 0%, #E7A92E 100%);
+      border-color: #C48917;
+      color: #5C3A00;
+      box-shadow: 0 2px 6px rgba(196, 137, 23, 0.28);
+    }
+
+    .dh-shop-thumb.house-thumb {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid var(--wood-light);
+    }
+
+    .dh-tray-thumb.house-thumb {
+      width: 100%;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--wood-light);
+    }
+
     .dh-stage-topbar {
       display: flex;
       align-items: center;
@@ -1538,6 +1580,78 @@
       display: block;
     }
 
+    .gacha-pity-banner {
+      display: inline-block;
+      margin: 6px auto 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: #FFF6DC;
+      border: 1.5px solid #F4B942;
+      color: #7A4E00;
+    }
+
+    .gacha-pity-banner.ready {
+      background: linear-gradient(135deg, #FFE484 0%, #FFB8D0 100%);
+      border-color: #D96C82;
+      color: #6B2335;
+      box-shadow: 0 3px 10px rgba(217, 108, 130, 0.25);
+    }
+
+    .gacha-pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--wood-light);
+    }
+
+    .gacha-pool-chip {
+      background: #fff;
+      border: 1.5px solid var(--wood-light);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gacha-pool-chip.owned {
+      background: #F4FBF6;
+      border-color: var(--green-mint);
+    }
+
+    .gacha-pool-chip.locked img {
+      filter: brightness(0.28) opacity(0.35);
+    }
+
+    .gacha-pool-thumb {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .shop-exclusive-note {
+      background: #FFF6DC;
+      border: 1.5px dashed #E8B954;
+      color: #7A4E00;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .gacha-odds-row {
       display: flex;
       justify-content: center;
@@ -1609,99 +1723,68 @@
     // =========================================================================
     const DH_CATEGORIES = [
       { id: "all", label: "✨ 全部" },
+      { id: "house", label: "🏡 房子場景" },
       { id: "character", label: "🐰 森林夥伴" },
       { id: "furniture", label: "🛋️ 經典家具" },
-      { id: "vehicle", label: "🚗 車子與小物" }
+      { id: "decor", label: "🍰 居家小物" },
+      { id: "vehicle", label: "🚗 車子與隱藏版" }
     ];
 
-    const GACHA_COST = 35;
-    const GACHA_DUP_REFUND = 15;
+    const SHOP_CATEGORIES = [
+      { id: "all", label: "✨ 全部商品" },
+      { id: "house", label: "🏡 房子場景" },
+      { id: "furniture", label: "🛋️ 經典家具" },
+      { id: "decor", label: "🍰 居家小物" }
+    ];
+
+    const GACHA_COST = 50;
+    const GACHA_DUP_REFUND = 20;
+    const GACHA_PITY_LIMIT = 2; // 連續重複 2 次後，第 3 抽保底必出新品
     const GACHA_MACHINE_IMG = "assets/dollhouse/gacha_machine.png";
 
     const DOLLHOUSE_CATALOG = [
-      // --- 🏡 預設主舞台（雙層紅屋頂森林木屋）---
+      // =====================================================================
+      // 🛍️ 星星商店專屬：房子場景（3）+ 經典家具（9）+ 居家小物（2）= 14 項
+      // =====================================================================
       {
         id: "house_villa",
+        source: "shop",
         category: "house",
         rarity: "N",
         name: "雙層紅屋頂森林木屋",
         img: "assets/dollhouse/house_villa.jpg",
         icon: "🏡",
         price: 0,
+        isOutdoor: false,
         desc: "實木地板、雕花樓梯與暖陽拱窗的雙層立體木屋（預設擁有）"
       },
-      // --- 🐰 森林夥伴（R 稀有，點了會跳躍並說英文打招呼）---
       {
-        id: "char_bunny",
-        category: "character",
+        id: "house_garden",
+        source: "shop",
+        category: "house",
         rarity: "R",
-        name: "小白兔凱西",
-        img: "assets/dollhouse/char_bunny.png",
-        icon: "🐰",
-        price: 65,
-        baseW: 11.5,
-        interact: "animal",
-        greetings: [
-          "Hi! Welcome to our forest dollhouse!",
-          "You are doing great with English!",
-          "I love my pink floral dress!"
-        ],
-        desc: "穿著粉色碎花洋裝與蕾絲領子的絨毛小白兔"
+        name: "陽光森林野餐花園",
+        img: "assets/dollhouse/house_garden.jpg",
+        icon: "🌻",
+        price: 150,
+        isOutdoor: true,
+        desc: "綠意盎然的陽光草坪與木造露台，最適合停放露營車、野餐車與腳踏車！"
       },
       {
-        id: "char_bear",
-        category: "character",
+        id: "house_treehouse",
+        source: "shop",
+        category: "house",
         rarity: "R",
-        name: "蜂蜜小棕熊",
-        img: "assets/dollhouse/char_bear.png",
-        icon: "🐻",
-        price: 65,
-        baseW: 12,
-        interact: "animal",
-        greetings: [
-          "Hello friend! Would you like some honey?",
-          "Great job earning stars today!",
-          "Let's play together in the forest!"
-        ],
-        desc: "穿著牛仔吊帶褲與格紋襯衫的溫柔小棕熊"
+        name: "雙層秘密大樹屋",
+        img: "assets/dollhouse/house_treehouse.jpg",
+        icon: "🌳",
+        price: 200,
+        isOutdoor: false,
+        desc: "藏在大樹樹幹裡的雙層秘密基地，配有原木爬梯與圓形樹洞窗！"
       },
-      {
-        id: "char_cat",
-        category: "character",
-        rarity: "R",
-        name: "奶油小橘貓",
-        img: "assets/dollhouse/char_cat.png",
-        icon: "🐱",
-        price: 70,
-        baseW: 11,
-        interact: "animal",
-        greetings: [
-          "Meow! Is it time for afternoon tea?",
-          "Nice to see you again!",
-          "Look at my yellow gingham dress!"
-        ],
-        desc: "戴著蕾絲小圍裙的奶油色小橘貓"
-      },
-      {
-        id: "char_squirrel",
-        category: "character",
-        rarity: "R",
-        name: "栗子小松鼠",
-        img: "assets/dollhouse/char_squirrel.png",
-        icon: "🐿️",
-        price: 70,
-        baseW: 11.5,
-        interact: "animal",
-        greetings: [
-          "Hi there! I found some acorns!",
-          "Let's read a fun English story!",
-          "Wow, our house looks so cozy!"
-        ],
-        desc: "有著毛茸茸大尾巴、穿森林綠針織背心的小松鼠"
-      },
-      // --- 🛋️ 經典家具（N / R）---
       {
         id: "furn_sofa",
+        source: "shop",
         category: "furniture",
         rarity: "N",
         name: "雕花奶油沙發",
@@ -1714,6 +1797,7 @@
       },
       {
         id: "furn_piano",
+        source: "shop",
         category: "furniture",
         rarity: "R",
         name: "古典木質小鋼琴",
@@ -1726,6 +1810,7 @@
       },
       {
         id: "furn_bed",
+        source: "shop",
         category: "furniture",
         rarity: "N",
         name: "蕾絲公主木床",
@@ -1738,6 +1823,7 @@
       },
       {
         id: "furn_table",
+        source: "shop",
         category: "furniture",
         rarity: "N",
         name: "原木餐桌椅組",
@@ -1750,6 +1836,7 @@
       },
       {
         id: "furn_bathtub",
+        source: "shop",
         category: "furniture",
         rarity: "N",
         name: "貓腳泡泡浴缸",
@@ -1762,6 +1849,7 @@
       },
       {
         id: "furn_fireplace",
+        source: "shop",
         category: "furniture",
         rarity: "N",
         name: "暖暖紅磚小壁爐",
@@ -1773,10 +1861,49 @@
         isLight: true,
         desc: "夜晚模式會透出溫暖火光的復古壁爐與時鐘"
       },
-      // --- 🚗 車子與夢幻小物（N / R / SSR）---
+      {
+        id: "furn_kitchen",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "鄉村原木小廚房",
+        img: "assets/dollhouse/furn_kitchen.png",
+        icon: "🍳",
+        price: 80,
+        baseW: 20,
+        interact: "cook",
+        desc: "附小銅鍋、茶壺與復古烤爐的溫馨鄉村廚房"
+      },
+      {
+        id: "furn_bookshelf",
+        source: "shop",
+        category: "furniture",
+        rarity: "N",
+        name: "雕花繪本大書櫃",
+        img: "assets/dollhouse/furn_bookshelf.png",
+        icon: "📚",
+        price: 55,
+        baseW: 13.5,
+        interact: "book",
+        desc: "裝滿彩色英文繪本與常春藤盆栽的雕花木書櫃"
+      },
+      {
+        id: "furn_vanity",
+        source: "shop",
+        category: "furniture",
+        rarity: "N",
+        name: "歐風星光梳妝台",
+        img: "assets/dollhouse/furn_vanity.png",
+        icon: "🪞",
+        price: 65,
+        baseW: 17,
+        interact: "vanity",
+        desc: "附橢圓鏡、小香水瓶與粉紅絨布圓凳的夢幻梳妝台"
+      },
       {
         id: "dec_teaset",
-        category: "vehicle",
+        source: "shop",
+        category: "decor",
         rarity: "N",
         name: "草莓下午茶桌",
         img: "assets/dollhouse/dec_teaset.png",
@@ -1788,7 +1915,8 @@
       },
       {
         id: "dec_lamp",
-        category: "vehicle",
+        source: "shop",
+        category: "decor",
         rarity: "N",
         name: "復古碎花落地燈",
         img: "assets/dollhouse/dec_lamp.png",
@@ -1799,34 +1927,205 @@
         isLight: true,
         desc: "夜晚點燈模式會散發柔和暖黃光暈的百褶燈"
       },
+
+      // =====================================================================
+      // 🎰 森林扭蛋限定：7 位森林夥伴 + 2 款車具 + 2 款 SSR 隱藏版 = 11 項
+      // N (5項 55%) / R (4項 35%) / SSR (2項 10%)
+      // =====================================================================
+      {
+        id: "char_bunny",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "小白兔凱西",
+        img: "assets/dollhouse/char_bunny.png",
+        icon: "🐰",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi! Welcome to our forest dollhouse!",
+          "You are doing great with English!",
+          "I love my pink floral dress!"
+        ],
+        desc: "穿著粉色碎花洋裝與蕾絲領子的絨毛小白兔"
+      },
+      {
+        id: "char_bear",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "蜂蜜小棕熊",
+        img: "assets/dollhouse/char_bear.png",
+        icon: "🐻",
+        price: 0,
+        baseW: 12,
+        interact: "animal",
+        greetings: [
+          "Hello friend! Would you like some honey?",
+          "Great job earning stars today!",
+          "Let's play together in the forest!"
+        ],
+        desc: "穿著牛仔吊帶褲與格紋襯衫的溫柔小棕熊"
+      },
+      {
+        id: "char_squirrel",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "栗子小松鼠",
+        img: "assets/dollhouse/char_squirrel.png",
+        icon: "🐿️",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi there! I found some acorns!",
+          "Let's read a fun English story!",
+          "Wow, our house looks so cozy!"
+        ],
+        desc: "有著毛茸茸大尾巴、穿森林綠針織背心的小松鼠"
+      },
+      {
+        id: "char_shiba",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "奶油小柴犬",
+        img: "assets/dollhouse/char_shiba.png",
+        icon: "🐶",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Woof! Welcome back, best friend!",
+          "Let's go on a picnic adventure!",
+          "You earned so many shiny stars!"
+        ],
+        desc: "穿著米白毛衣與紅格領巾的元氣奶油小柴犬"
+      },
+      {
+        id: "veh_bike",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "N",
+        name: "野花籃復古腳踏車",
+        img: "assets/dollhouse/veh_bike.png",
+        icon: "🚲",
+        price: 0,
+        baseW: 17,
+        interact: "bike",
+        desc: "車籃裝滿粉嫩野花的鵝黃色復古腳踏車（點了會叮噹響）"
+      },
+      {
+        id: "char_cat",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "奶油小橘貓",
+        img: "assets/dollhouse/char_cat.png",
+        icon: "🐱",
+        price: 0,
+        baseW: 11,
+        interact: "animal",
+        greetings: [
+          "Meow! Is it time for afternoon tea?",
+          "Nice to see you again!",
+          "Look at my yellow gingham dress!"
+        ],
+        desc: "戴著蕾絲小圍裙的奶油色小橘貓"
+      },
+      {
+        id: "char_fox",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "聰明小狐狸",
+        img: "assets/dollhouse/char_fox.png",
+        icon: "🦊",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hello! What a lovely day in the woods!",
+          "You are so smart at English!",
+          "Let's explore the treehouse together!"
+        ],
+        desc: "穿著薄荷綠針織外套與格紋裙的毛茸茸小狐狸"
+      },
+      {
+        id: "char_deer",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "森林梅花鹿",
+        img: "assets/dollhouse/char_deer.png",
+        icon: "🦌",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi there! Do you like my lavender dress?",
+          "Keep up the awesome reading!",
+          "The garden flowers smell so sweet!"
+        ],
+        desc: "穿著薰衣草紫碎花蕾絲洋裝的溫柔小梅花鹿"
+      },
       {
         id: "veh_car",
+        source: "gacha",
         category: "vehicle",
         rarity: "R",
         name: "薄荷綠敞篷野餐車",
         img: "assets/dollhouse/veh_car.png",
         icon: "🚗",
-        price: 120,
+        price: 0,
         baseW: 24,
         interact: "car",
         desc: "後座載著藤編野餐籃的復古敞篷車（點了會按喇叭）"
       },
       {
         id: "dec_rockinghorse",
+        source: "gacha",
         category: "vehicle",
         rarity: "SSR",
         name: "金絲帶雕花搖搖木馬",
         img: "assets/dollhouse/dec_rockinghorse.png",
         icon: "🎠",
-        price: 180,
+        price: 0,
         baseW: 16,
         interact: "rock",
         desc: "【隱藏版 SSR】奶油金雕花與粉紅絨布馬鞍的夢幻搖搖木馬！"
+      },
+      {
+        id: "veh_camper",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "粉紅奶油復古露營車",
+        img: "assets/dollhouse/veh_camper.png",
+        icon: "🚐",
+        price: 0,
+        baseW: 28,
+        interact: "camper",
+        desc: "【隱藏版 SSR】附條紋遮陽棚、蕾絲窗簾與車頂行李的夢幻露營車！"
       }
     ];
 
     function getCatalogItem(id) {
       return DOLLHOUSE_CATALOG.find(item => item.id === id) || null;
+    }
+
+    function getHouseItems() {
+      return DOLLHOUSE_CATALOG.filter(item => item.category === "house");
+    }
+
+    function getShopItems() {
+      return DOLLHOUSE_CATALOG.filter(item => item.source === "shop");
+    }
+
+    function getGachaItems() {
+      return DOLLHOUSE_CATALOG.filter(item => item.source === "gacha");
     }
 
     function getCollectibleItems() {
@@ -1904,8 +2203,30 @@
       return {
         activeHouse: "house_villa",
         ownedItems: ["house_villa"],
-        placedItems: [] // [{ uid, itemId, x, y, scale, flip, z }]
+        placedByHouse: {
+          house_villa: []
+        },
+        gachaDupStreak: 0
       };
+    }
+
+    function getActivePlacedItems(dh) {
+      const hid = dh.activeHouse || "house_villa";
+      if (!dh.placedByHouse || typeof dh.placedByHouse !== "object") {
+        dh.placedByHouse = {};
+      }
+      if (!Array.isArray(dh.placedByHouse[hid])) {
+        dh.placedByHouse[hid] = [];
+      }
+      return dh.placedByHouse[hid];
+    }
+
+    function setActivePlacedItems(dh, list) {
+      const hid = dh.activeHouse || "house_villa";
+      if (!dh.placedByHouse || typeof dh.placedByHouse !== "object") {
+        dh.placedByHouse = {};
+      }
+      dh.placedByHouse[hid] = list;
     }
 
     function getDefaultUserData() {
@@ -1965,18 +2286,33 @@
           const dh = raw.dollhouse && typeof raw.dollhouse === "object" ? raw.dollhouse : getDefaultDollhouse();
           const owned = Array.isArray(dh.ownedItems) ? [...dh.ownedItems] : ["house_villa"];
           if (!owned.includes("house_villa")) owned.unshift("house_villa");
-          const validPlaced = Array.isArray(dh.placedItems)
-            ? dh.placedItems.filter(p => p && getCatalogItem(p.itemId))
-            : [];
+          const activeH = (dh.activeHouse && getCatalogItem(dh.activeHouse) && getCatalogItem(dh.activeHouse).category === "house" && owned.includes(dh.activeHouse))
+            ? dh.activeHouse
+            : "house_villa";
+          const placedByHouse = {};
+          if (dh.placedByHouse && typeof dh.placedByHouse === "object") {
+            Object.keys(dh.placedByHouse).forEach(k => {
+              if (Array.isArray(dh.placedByHouse[k])) {
+                placedByHouse[k] = dh.placedByHouse[k].filter(p => p && getCatalogItem(p.itemId));
+              }
+            });
+          } else if (Array.isArray(dh.placedItems)) {
+            // 無縫移轉第一彈的擺設紀錄至雙層木屋
+            placedByHouse[activeH] = dh.placedItems.filter(p => p && getCatalogItem(p.itemId));
+          }
+          if (!Array.isArray(placedByHouse[activeH])) {
+            placedByHouse[activeH] = [];
+          }
           return {
             totalStars: total,
             availableStars: available,
             units: raw.units && typeof raw.units === "object" ? raw.units : {},
             questionStars: raw.questionStars && typeof raw.questionStars === "object" ? raw.questionStars : {},
             dollhouse: {
-              activeHouse: "house_villa",
+              activeHouse: activeH,
               ownedItems: owned,
-              placedItems: validPlaced
+              placedByHouse: placedByHouse,
+              gachaDupStreak: Math.max(0, Number(dh.gachaDupStreak) || 0)
             }
           };
         }
@@ -2208,6 +2544,27 @@
           gain.connect(ctx.destination);
           osc.start(t);
           osc.stop(t + 0.15);
+        });
+      } catch (e) {}
+    }
+
+    function playBikeBellSound() {
+      try {
+        const ctx = getAudioCtx();
+        [0, 0.14].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t = ctx.currentTime + offset;
+          osc.frequency.setValueAtTime(1567.98, t);
+          osc.frequency.exponentialRampToValueAtTime(1760, t + 0.05);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.26);
         });
       } catch (e) {}
     }
@@ -3095,9 +3452,25 @@
     // =========================================================================
     // 🏡 森林娃娃屋 & 星星商店（拖曳佈置 + 商店購買 + 自動存檔）
     // =========================================================================
+    function calcDepthFactor(y, isOutdoor) {
+      if (isOutdoor) {
+        // 戶外花園：越靠近後方圍欄（y 較小）越小，越靠前景（y 較大）越大
+        const prog = Math.max(0, Math.min(1, (y - 36) / 56));
+        return 0.72 + prog * 0.42;
+      }
+      // 雙層木屋／樹屋：各樓層各自微調前後景深
+      const floorProgress = y < 48
+        ? Math.max(0, Math.min(1, (y - 16) / 30))
+        : Math.max(0, Math.min(1, (y - 52) / 40));
+      return 0.88 + floorProgress * 0.22;
+    }
+
     function renderDollhouse(root) {
       const userData = loadUserData();
       const dh = userData.dollhouse;
+      const activeHouse = getCatalogItem(dh.activeHouse) || getCatalogItem("house_villa");
+      const activePlaced = getActivePlacedItems(dh);
+      const ownedHouses = getHouseItems().filter(h => dh.ownedItems.includes(h.id));
       const collectibles = getCollectibleItems();
       const ownedCollectibles = collectibles.filter(it => dh.ownedItems.includes(it.id));
       const availText = formatAvailableStars(getAvailableStars());
@@ -3113,13 +3486,11 @@
       let bodyHtml = "";
 
       if (state.dhTab === "room") {
-        const placedHtml = dh.placedItems.map(p => {
+        const placedHtml = activePlaced.map(p => {
           const item = getCatalogItem(p.itemId);
           if (!item) return "";
           const isSelected = state.dhSelectedUid === p.uid;
-          // 2.5D 景深自動縮放（每個樓層內，靠牆稍小、靠前稍大）
-          const floorProgress = p.y < 48 ? Math.max(0, Math.min(1, (p.y - 16) / 30)) : Math.max(0, Math.min(1, (p.y - 52) / 40));
-          const depthFactor = 0.88 + floorProgress * 0.22;
+          const depthFactor = calcDepthFactor(p.y, !!activeHouse.isOutdoor);
           const baseW = item.baseW || 15;
           const finalW = (baseW * (p.scale || 1) * depthFactor).toFixed(2);
           const autoZ = Math.round(p.y * 10) + (p.zOffset || 0);
@@ -3139,7 +3510,7 @@
           `;
         }).join("");
 
-        const selectedObj = dh.placedItems.find(p => p.uid === state.dhSelectedUid);
+        const selectedObj = activePlaced.find(p => p.uid === state.dhSelectedUid);
         const selectedItem = selectedObj ? getCatalogItem(selectedObj.itemId) : null;
 
         const controlBarHtml = selectedObj && selectedItem ? `
@@ -3159,25 +3530,43 @@
         ` : `
           <div class="dh-control-bar">
             <div style="color:var(--text-muted); font-size:0.9rem; font-weight:700;">
-              💡 用手指拖曳家具就能擺在樓上或樓下！輕點小動物會說英文、點鋼琴會彈奏、點壁爐與檯燈會在夜晚發光喔！
+              💡 用手指拖曳即可自由擺設！每間房子的擺設都會分開自動存檔，輕點小動物或家具還有驚喜互動喔！
             </div>
-            ${dh.placedItems.length > 0 ? `<button class="dh-mini-btn danger" onclick="clearAllPlacedItems()">🧹 全部收進倉庫</button>` : ""}
+            ${activePlaced.length > 0 ? `<button class="dh-mini-btn danger" onclick="clearAllPlacedItems()">🧹 清空這間場景</button>` : ""}
           </div>
         `;
 
-        const ownedTray = collectibles.filter(item =>
+        const houseSwitcherHtml = ownedHouses.map(h => `
+          <button class="dh-house-chip ${h.id === activeHouse.id ? "active" : ""}" onclick="switchActiveHouse('${h.id}')">
+            ${h.icon} ${escapeHtml(h.name)}
+          </button>
+        `).join("");
+
+        const ownedTray = DOLLHOUSE_CATALOG.filter(item =>
           dh.ownedItems.includes(item.id) &&
           (state.dhCategory === "all" || item.category === state.dhCategory)
         );
 
-        const trayHtml = ownedTray.length > 0 ? ownedTray.map(item => `
-          <button class="dh-tray-item" onclick="placeItemIntoRoom('${item.id}')">
-            <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
-            <img class="dh-tray-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
-            <div style="font-weight:800; font-size:0.84rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
-            <div style="font-size:0.75rem; font-weight:700; color:var(--green-deep);">＋ 放進木屋</div>
-          </button>
-        `).join("") : `
+        const trayHtml = ownedTray.length > 0 ? ownedTray.map(item => {
+          if (item.category === "house") {
+            const isCurr = item.id === activeHouse.id;
+            return `
+              <button class="dh-tray-item" onclick="switchActiveHouse('${item.id}')" style="${isCurr ? "border-color:var(--gold); background:var(--gold-soft);" : ""}">
+                <img class="dh-tray-thumb house-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+                <div style="font-weight:800; font-size:0.82rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
+                <div style="font-size:0.75rem; font-weight:800; color:${isCurr ? "#8A5A00" : "var(--green-deep)"};">${isCurr ? "✓ 使用中" : "🏡 切換場景"}</div>
+              </button>
+            `;
+          }
+          return `
+            <button class="dh-tray-item" onclick="placeItemIntoRoom('${item.id}')">
+              <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
+              <img class="dh-tray-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+              <div style="font-weight:800; font-size:0.84rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--green-deep);">＋ 放進場景</div>
+            </button>
+          `;
+        }).join("") : `
           <div style="grid-column:1/-1; text-align:center; padding:22px; color:var(--text-muted); font-weight:700;">
             這個分類還沒有收藏喔！快去「🎰 森林扭蛋」抽盲盒，或去「🛍️ 星星商店」挑選吧！
           </div>
@@ -3186,15 +3575,16 @@
         bodyHtml = `
           <section class="dh-stage-card">
             <div class="dh-stage-topbar">
-              <div style="font-weight:800; color:var(--wood-deep); font-size:1.05rem;">
-                🏡 雙層紅屋頂森林木屋（已擺放 ${dh.placedItems.length} 件）
+              <div class="dh-house-switcher">
+                ${houseSwitcherHtml}
+                <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">（已擺 ${activePlaced.length} 件）</span>
               </div>
               <button class="dh-mini-btn ${state.dhNightMode ? "" : "night-btn"}" onclick="toggleDhNightMode()">
                 ${state.dhNightMode ? "☀️ 切換白天陽光" : "🌙 切換夜晚點燈"}
               </button>
             </div>
             <div class="dh-stage-wrap ${state.dhNightMode ? "night-mode" : ""}" id="dhStage" onclick="handleStageBgClick(event)">
-              <img class="dh-house-bg" src="assets/dollhouse/house_villa.jpg" alt="雙層紅屋頂森林木屋" draggable="false" />
+              <img class="dh-house-bg" src="${activeHouse.img}" alt="${escapeAttr(activeHouse.name)}" draggable="false" />
               <div class="dh-night-overlay"></div>
               ${placedHtml}
             </div>
@@ -3203,77 +3593,127 @@
 
           <section class="dh-stage-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <h3 style="margin:0; font-size:1.08rem; color:var(--wood-deep);">📦 我的收藏盒（${ownedCollectibles.length} / ${collectibles.length} 件）</h3>
+              <h3 style="margin:0; font-size:1.08rem; color:var(--wood-deep);">📦 我的收藏盒（場景 ${ownedHouses.length}/${getHouseItems().length} · 物品 ${ownedCollectibles.length}/${collectibles.length}）</h3>
             </div>
             <div class="dh-cat-pills">${catPillsHtml}</div>
             <div class="dh-tray-grid">${trayHtml}</div>
           </section>
         `;
       } else if (state.dhTab === "gacha") {
-        const canSpin = !state.gachaSpinning && (isAdminUser() || userData.availableStars >= GACHA_COST);
+        const gachaPool = getGachaItems();
+        const ownedGacha = gachaPool.filter(it => dh.ownedItems.includes(it.id));
+        const allGachaOwned = ownedGacha.length >= gachaPool.length;
+        const dupStreak = dh.gachaDupStreak || 0;
+        const pityReady = !allGachaOwned && dupStreak >= GACHA_PITY_LIMIT;
+        const canSpin = !allGachaOwned && !state.gachaSpinning && (isAdminUser() || userData.availableStars >= GACHA_COST);
         const res = state.gachaResult;
+
+        const pityBannerHtml = allGachaOwned
+          ? `<div class="gacha-pity-banner ready">🏆 恭喜全圖鑑制霸！全部 ${gachaPool.length} 款扭蛋限定角色與車子都收集齊囉！</div>`
+          : (pityReady
+              ? `<div class="gacha-pity-banner ready">🌟 保底發動中！下一次轉蛋保證必出「全新未擁有」收藏！</div>`
+              : `<div class="gacha-pity-banner">✨ 連抽保底進度：已連續重複 ${dupStreak} / ${GACHA_PITY_LIMIT} 次（連續重複 2 次後，第 3 抽必出新品！）</div>`
+            );
 
         const resultHtml = res ? `
           <div class="gacha-result-card">
             <span class="rarity-badge rarity-${res.item.rarity}" style="font-size:0.84rem; padding:4px 10px;">${res.item.rarity}</span>
             <div style="font-weight:900; font-size:1.12rem; color:${res.isNew ? "var(--green-deep)" : "#8A5A00"}; margin-bottom:4px;">
-              ${res.isNew ? "🎉 恭喜轉出全新微縮收藏！" : `💛 重複收藏！${isAdminUser() ? "（測試模式）" : `已退還 ${res.refund} ⭐`}`}
+              ${res.isNew
+                ? (res.pityUsed ? "🌟 保底觸發！恭喜轉出全新收藏！" : "🎉 恭喜轉出全新微縮收藏！")
+                : `💛 重複收藏！${isAdminUser() ? "（測試模式）" : `已退還 ${res.refund} ⭐`}`
+              }
             </div>
             <img class="gacha-result-img" src="${res.item.img}" alt="${escapeAttr(res.item.name)}" />
             <div style="font-weight:900; font-size:1.18rem; color:var(--wood-deep);">${escapeHtml(res.item.name)}</div>
             <div style="font-size:0.86rem; color:var(--text-muted); margin:4px 0 12px;">${escapeHtml(res.item.desc)}</div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn btn-primary" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="placeAndGoRoom('${res.item.id}')">🏡 立刻放進木屋</button>
-              <button class="btn btn-gold" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="spinForestGacha()" ${canSpin ? "" : "disabled"}>🎰 再轉一次</button>
+              <button class="btn btn-primary" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="placeAndGoRoom('${res.item.id}')">🏡 立刻放進場景</button>
+              ${!allGachaOwned ? `<button class="btn btn-gold" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="spinForestGacha()" ${canSpin ? "" : "disabled"}>🎰 再轉一次</button>` : ""}
             </div>
           </div>
         ` : "";
 
+        const poolPreviewHtml = gachaPool.map(it => {
+          const isOwned = dh.ownedItems.includes(it.id);
+          return `
+            <div class="gacha-pool-chip ${isOwned ? "owned" : "locked"}" title="${escapeAttr(it.name)}">
+              <span class="rarity-badge rarity-${it.rarity}" style="top:4px; right:4px; font-size:0.65rem; padding:1px 5px;">${it.rarity}</span>
+              <img class="gacha-pool-thumb" src="${it.img}" alt="${escapeAttr(it.name)}" />
+              <div style="font-size:0.74rem; font-weight:800; color:${isOwned ? "var(--wood-deep)" : "var(--text-muted)"}; line-height:1.2;">
+                ${isOwned ? escapeHtml(it.name) : "？？？"}
+              </div>
+              <div style="font-size:0.68rem; font-weight:800; color:${isOwned ? "var(--green-deep)" : "#A68A72"};">
+                ${isOwned ? "✓ 已收集" : "未獲得"}
+              </div>
+            </div>
+          `;
+        }).join("");
+
         bodyHtml = `
           <section class="gacha-panel">
-            <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機</h2>
+            <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機（限定盲盒）</h2>
             <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">
-              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，有機會轉出小動物、古典鋼琴與隱藏版 SSR 搖搖木馬！抽到重複會自動退還 ${GACHA_DUP_REFUND} ⭐。
+              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>7 位森林夥伴、復古車具與 2 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
             </p>
             <div class="gacha-odds-row">
-              <span class="rarity-badge rarity-N" style="position:static;">N 經典家具 62%</span>
-              <span class="rarity-badge rarity-R" style="position:static;">R 角色 / 野餐車 30%</span>
-              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 隱藏版 8%</span>
+              <span class="rarity-badge rarity-N" style="position:static;">N 森林夥伴 / 腳踏車 55%</span>
+              <span class="rarity-badge rarity-R" style="position:static;">R 稀有夥伴 / 野餐車 35%</span>
+              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 搖搖木馬 / 露營車 10%</span>
             </div>
-            <div style="font-weight:800; color:var(--green-deep); font-size:0.94rem; margin-bottom:6px;">
-              📖 圖鑑進度：已收集 ${ownedCollectibles.length} / ${collectibles.length} 件
+            <div style="font-weight:800; color:var(--green-deep); font-size:0.95rem; margin-bottom:4px;">
+              📖 扭蛋限定圖鑑：已收集 ${ownedGacha.length} / ${gachaPool.length} 件
             </div>
+            ${pityBannerHtml}
             <div class="gacha-stage">
               <img class="gacha-machine-img ${state.gachaSpinning ? "shaking" : ""}" src="${GACHA_MACHINE_IMG}" alt="森林樹樁扭蛋機" />
               ${state.gachaSpinning ? `<div class="gacha-capsule-pop">🔮✨</div>` : ""}
             </div>
             <button class="btn btn-pink" style="font-size:1.08rem; padding:12px 28px;" onclick="spinForestGacha()" ${canSpin ? "" : "disabled"}>
-              ${state.gachaSpinning ? "✨ 扭蛋滾出來囉..." : (isAdminUser() ? "🪙 轉動森林扭蛋（免費測試）" : `🪙 投入 ${GACHA_COST} ⭐ 轉動扭蛋！`)}
+              ${allGachaOwned
+                ? "🏆 已全部收集完成！"
+                : (state.gachaSpinning
+                    ? "✨ 扭蛋滾出來囉..."
+                    : (isAdminUser() ? "🪙 轉動森林扭蛋（免費測試）" : `🪙 投入 ${GACHA_COST} ⭐ 轉動扭蛋！`)
+                  )
+              }
             </button>
-            ${!isAdminUser() && userData.availableStars < GACHA_COST ? `
+            ${!allGachaOwned && !isAdminUser() && userData.availableStars < GACHA_COST ? `
               <div style="margin-top:8px; color:#A63B50; font-weight:700; font-size:0.9rem;">
                 還差 ${formatStars(GACHA_COST - userData.availableStars)} ⭐ 就能轉一次囉，去闖關賺星星吧！
               </div>
             ` : ""}
             ${resultHtml}
+            <div style="margin-top:18px; text-align:left;">
+              <div style="font-weight:800; font-size:0.94rem; color:var(--wood-deep);">🎁 本機台限定清單（共 ${gachaPool.length} 款）</div>
+              <div class="gacha-pool-grid">${poolPreviewHtml}</div>
+            </div>
           </section>
         `;
       } else {
-        const shopItems = collectibles.filter(item =>
+        const shopCatPillsHtml = SHOP_CATEGORIES.map(c => `
+          <button class="dh-cat-pill ${state.dhCategory === c.id ? "active" : ""}" onclick="setDhCategory('${c.id}')">${c.label}</button>
+        `).join("");
+
+        const shopItems = getShopItems().filter(item =>
           state.dhCategory === "all" || item.category === state.dhCategory
         );
 
         const shopHtml = shopItems.map(item => {
           const isOwned = dh.ownedItems.includes(item.id);
           const canAfford = isAdminUser() || userData.availableStars >= item.price;
+          const isHouse = item.category === "house";
           return `
             <div class="dh-shop-card ${isOwned ? "owned" : ""}">
-              <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
-              <img class="dh-shop-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+              <span class="rarity-badge rarity-${item.rarity}">${isHouse ? "場景" : "直購"}</span>
+              <img class="dh-shop-thumb ${isHouse ? "house-thumb" : ""}" src="${item.img}" alt="${escapeAttr(item.name)}" />
               <div style="font-weight:800; font-size:1rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
               <div style="font-size:0.82rem; color:var(--text-muted); min-height:2.4em;">${escapeHtml(item.desc)}</div>
               ${isOwned ? `
-                <button class="btn btn-wood" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.88rem;" onclick="placeAndGoRoom('${item.id}')">✅ 已擁有 · 放進木屋</button>
+                ${isHouse
+                  ? `<button class="btn btn-wood" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.88rem;" onclick="switchActiveHouseAndGo('${item.id}')">✅ 已擁有 · 切換場景</button>`
+                  : `<button class="btn btn-wood" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.88rem;" onclick="placeAndGoRoom('${item.id}')">✅ 已擁有 · 放進場景</button>`
+                }
               ` : `
                 <button class="btn ${canAfford ? "btn-gold" : "btn-wood"}" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.9rem;"
                         onclick="buyDollhouseItem('${item.id}')" ${canAfford ? "" : "disabled"}>
@@ -3286,11 +3726,15 @@
 
         bodyHtml = `
           <section class="dh-stage-card">
-            <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--wood-deep);">🛍️ 森林微縮直購商店</h3>
-            <p style="margin:0 0 12px; color:var(--text-muted); font-size:0.9rem;">
-              喜歡哪一件也可以直接存星星買回家！（想試手氣省星星的話，可以去「🎰 森林扭蛋」只要 ${GACHA_COST} ⭐ 喔！）
+            <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--wood-deep);">🛍️ 森林家具與建築商店</h3>
+            <p style="margin:0 0 10px; color:var(--text-muted); font-size:0.9rem;">
+              這裡專賣「房子場景、經典家具與居家小物」，存夠星星就能直接帶回家佈置！
             </p>
-            <div class="dh-cat-pills">${catPillsHtml}</div>
+            <div class="shop-exclusive-note">
+              <span>🐰 想要 7 位森林動物夥伴、野餐車與 SSR 露營車嗎？它們是「森林扭蛋」限定喔！</span>
+              <button class="dh-mini-btn" onclick="switchDhTab('gacha')">🎰 前往扭蛋機 →</button>
+            </div>
+            <div class="dh-cat-pills">${shopCatPillsHtml}</div>
             <div class="dh-shop-grid">${shopHtml}</div>
           </section>
         `;
@@ -3317,6 +3761,7 @@
 
     function switchDhTab(tab) {
       state.dhTab = tab;
+      state.dhCategory = "all";
       state.dhToast = "";
       render();
     }
@@ -3332,9 +3777,38 @@
       render();
     }
 
+    function switchActiveHouse(houseId) {
+      const item = getCatalogItem(houseId);
+      if (!item || item.category !== "house") return;
+      const userData = loadUserData();
+      if (!userData.dollhouse.ownedItems.includes(houseId)) return;
+      userData.dollhouse.activeHouse = houseId;
+      saveUserData(userData);
+      state.dhSelectedUid = null;
+      state.dhToast = `🏡 已切換成「${item.name}」！這間場景的擺設會獨立保存喔！`;
+      state.dhToastType = "good";
+      playSuccessSound();
+      render();
+    }
+
+    function switchActiveHouseAndGo(houseId) {
+      state.dhTab = "room";
+      switchActiveHouse(houseId);
+    }
+
     function spinForestGacha() {
       if (state.gachaSpinning) return;
+      const gachaPool = getGachaItems();
       const userData = loadUserData();
+      const unownedBefore = gachaPool.filter(it => !userData.dollhouse.ownedItems.includes(it.id));
+
+      if (unownedBefore.length === 0) {
+        state.dhToast = "🏆 妳已經把全部 11 款扭蛋限定收藏都集滿囉！不用再花星星抽了！";
+        state.dhToastType = "good";
+        render();
+        return;
+      }
+
       if (!isAdminUser() && userData.availableStars < GACHA_COST) {
         playGentleWrongSound();
         state.dhToast = `星星還不夠喔！轉一次需要 ${GACHA_COST} ⭐。`;
@@ -3355,22 +3829,37 @@
       render();
 
       setTimeout(() => {
+        const latestData = loadUserData();
+        const unownedPool = gachaPool.filter(it => !latestData.dollhouse.ownedItems.includes(it.id));
+        const dupStreak = latestData.dollhouse.gachaDupStreak || 0;
+        const pityTriggered = dupStreak >= GACHA_PITY_LIMIT && unownedPool.length > 0;
+
+        // 機率：SSR 10% / R 35% / N 55%
         const roll = Math.random();
         let targetRarity = "N";
-        if (roll < 0.08) targetRarity = "SSR";
-        else if (roll < 0.38) targetRarity = "R";
+        if (roll < 0.10) targetRarity = "SSR";
+        else if (roll < 0.45) targetRarity = "R";
 
-        const pool = getCollectibleItems().filter(it => it.rarity === targetRarity);
-        const chosen = pool[Math.floor(Math.random() * pool.length)] || getCollectibleItems()[0];
+        let chosen = null;
+        if (pityTriggered) {
+          const unownedByRarity = unownedPool.filter(it => it.rarity === targetRarity);
+          const pickFrom = unownedByRarity.length > 0 ? unownedByRarity : unownedPool;
+          chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+        } else {
+          const poolByRarity = gachaPool.filter(it => it.rarity === targetRarity);
+          const pickFrom = poolByRarity.length > 0 ? poolByRarity : gachaPool;
+          chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+        }
 
-        const latestData = loadUserData();
         const isNew = !latestData.dollhouse.ownedItems.includes(chosen.id);
         let refund = 0;
 
         if (isNew) {
           latestData.dollhouse.ownedItems.push(chosen.id);
+          latestData.dollhouse.gachaDupStreak = 0;
           playFanfareSound();
         } else {
+          latestData.dollhouse.gachaDupStreak = dupStreak + 1;
           refund = GACHA_DUP_REFUND;
           if (!isAdminUser()) {
             latestData.availableStars = roundStars(latestData.availableStars + refund);
@@ -3380,14 +3869,14 @@
         saveUserData(latestData);
 
         state.gachaSpinning = false;
-        state.gachaResult = { item: chosen, isNew, refund };
+        state.gachaResult = { item: chosen, isNew, refund, pityUsed: pityTriggered && isNew };
         render();
       }, 1100);
     }
 
     function buyDollhouseItem(itemId) {
       const item = getCatalogItem(itemId);
-      if (!item) return;
+      if (!item || item.source !== "shop") return;
       const userData = loadUserData();
       const dh = userData.dollhouse;
       if (dh.ownedItems.includes(itemId)) return;
@@ -3403,11 +3892,16 @@
         userData.availableStars = roundStars(userData.availableStars - item.price);
       }
       dh.ownedItems.push(itemId);
+      if (item.category === "house") {
+        dh.activeHouse = itemId;
+      }
       saveUserData(userData);
       playFanfareSound();
-      state.dhToast = isAdminUser()
-        ? `🎉 測試領取「${item.name}」成功！可以放進森林木屋佈置囉！`
-        : `🎉 買到「${item.name}」囉！快放進森林木屋佈置吧！`;
+      state.dhToast = item.category === "house"
+        ? `🎉 解鎖全新場景「${item.name}」囉！點上方「🏡 佈置木屋」就能馬上佈置！`
+        : (isAdminUser()
+            ? `🎉 測試領取「${item.name}」成功！可以放進場景佈置囉！`
+            : `🎉 買到「${item.name}」囉！快放進場景佈置吧！`);
       state.dhToastType = "good";
       render();
     }
@@ -3424,16 +3918,25 @@
       const dh = userData.dollhouse;
       if (!dh.ownedItems.includes(itemId)) return;
 
+      const activeHouse = getCatalogItem(dh.activeHouse) || getCatalogItem("house_villa");
+      const activePlaced = getActivePlacedItems(dh);
       const uid = "p_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-      // 預設隨機放在一樓或二樓地板附近
-      const isUpstairs = Math.random() < 0.4;
-      const x = isUpstairs ? Math.round(24 + Math.random() * 34) : Math.round(22 + Math.random() * 44);
-      const y = isUpstairs ? Math.round(41 + Math.random() * 4) : Math.round(78 + Math.random() * 12);
 
-      dh.placedItems.push({ uid, itemId, x, y, scale: 1, flip: false, zOffset: 0 });
+      let x, y;
+      if (activeHouse.isOutdoor) {
+        x = Math.round(30 + Math.random() * 44);
+        y = Math.round(62 + Math.random() * 24);
+      } else {
+        const isUpstairs = Math.random() < 0.4;
+        x = isUpstairs ? Math.round(24 + Math.random() * 34) : Math.round(22 + Math.random() * 44);
+        y = isUpstairs ? Math.round(41 + Math.random() * 4) : Math.round(78 + Math.random() * 12);
+      }
+
+      activePlaced.push({ uid, itemId, x, y, scale: 1, flip: false, zOffset: 0 });
+      setActivePlacedItems(dh, activePlaced);
       saveUserData(userData);
       state.dhSelectedUid = uid;
-      state.dhToast = `✨ 已把「${item.name}」放進木屋！可以直接拖曳擺放或輕點互動喔！`;
+      state.dhToast = `✨ 已把「${item.name}」放進「${activeHouse.name}」！可以直接拖曳擺放或輕點互動喔！`;
       state.dhToastType = "good";
       playSuccessSound();
       render();
@@ -3452,7 +3955,8 @@
       if (!state.dhSelectedUid) return;
       const userData = loadUserData();
       const dh = userData.dollhouse;
-      const target = dh.placedItems.find(p => p.uid === state.dhSelectedUid);
+      const activePlaced = getActivePlacedItems(dh);
+      const target = activePlaced.find(p => p.uid === state.dhSelectedUid);
       if (!target) return;
 
       if (action === "scale") {
@@ -3468,16 +3972,18 @@
 
     function removePlacedItem(uid) {
       const userData = loadUserData();
-      userData.dollhouse.placedItems = userData.dollhouse.placedItems.filter(p => p.uid !== uid);
+      const dh = userData.dollhouse;
+      const filtered = getActivePlacedItems(dh).filter(p => p.uid !== uid);
+      setActivePlacedItems(dh, filtered);
       if (state.dhSelectedUid === uid) state.dhSelectedUid = null;
       saveUserData(userData);
       render();
     }
 
     function clearAllPlacedItems() {
-      if (!confirm("確定要把木屋裡所有擺設先收進收藏盒嗎？（不會刪除已買的物品喔！）")) return;
+      if (!confirm("確定要把這間場景裡的所有擺設先收進收藏盒嗎？（不會刪除已買的物品，也不影響其他場景喔！）")) return;
       const userData = loadUserData();
-      userData.dollhouse.placedItems = [];
+      setActivePlacedItems(userData.dollhouse, []);
       state.dhSelectedUid = null;
       saveUserData(userData);
       render();
@@ -3500,7 +4006,7 @@
 
     function triggerToyInteraction(uid) {
       const userData = loadUserData();
-      const placed = userData.dollhouse.placedItems.find(p => p.uid === uid);
+      const placed = getActivePlacedItems(userData.dollhouse).find(p => p.uid === uid);
       if (!placed) return;
       const item = getCatalogItem(placed.itemId);
       if (!item) return;
@@ -3509,13 +4015,28 @@
         const list = item.greetings || ["Hello!"];
         const msg = list[Math.floor(Math.random() * list.length)];
         spawnItemFxBubble(uid, "❤️ " + msg, "anim-jump");
-        speakText(msg, "en-US");
+        speakText(msg, 0.9);
       } else if (item.interact === "piano") {
         spawnItemFxBubble(uid, "🎵 Do Re Mi ♪ ✨", "anim-wiggle");
         playPianoMelody();
       } else if (item.interact === "car") {
         spawnItemFxBubble(uid, "🚗 Beep Beep! Picnic time!", "anim-wiggle");
         playHornSound();
+      } else if (item.interact === "bike") {
+        spawnItemFxBubble(uid, "🔔 Ding-ding! Let's ride!", "anim-wiggle");
+        playBikeBellSound();
+      } else if (item.interact === "camper") {
+        spawnItemFxBubble(uid, "🚐 Let's go camping! ✨", "anim-wiggle");
+        playHornSound();
+      } else if (item.interact === "cook") {
+        spawnItemFxBubble(uid, "🍳 烤出香噴噴的鬆餅囉！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "book") {
+        spawnItemFxBubble(uid, "📖 一起讀英文繪本吧！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "vanity") {
+        spawnItemFxBubble(uid, "✨ 照鏡子變漂亮囉！", "anim-jump");
+        playSuccessSound();
       } else if (item.interact === "rock") {
         spawnItemFxBubble(uid, "✨ 夢幻搖搖木馬 ♪", "anim-rock");
         playFanfareSound();
@@ -3546,7 +4067,9 @@
       let moved = false;
 
       const userData = loadUserData();
-      const target = userData.dollhouse.placedItems.find(p => p.uid === uid);
+      const activeHouse = getCatalogItem(userData.dollhouse.activeHouse) || getCatalogItem("house_villa");
+      const activePlaced = getActivePlacedItems(userData.dollhouse);
+      const target = activePlaced.find(p => p.uid === uid);
       if (!target) return;
       const item = getCatalogItem(target.itemId);
 
@@ -3564,9 +4087,7 @@
         curY = Math.max(20, Math.min(96, Number(ny.toFixed(1))));
         el.style.left = curX + "%";
         el.style.top = curY + "%";
-        // 即時更新 2.5D 景深縮放與 z-index
-        const floorProgress = curY < 48 ? Math.max(0, Math.min(1, (curY - 16) / 30)) : Math.max(0, Math.min(1, (curY - 52) / 40));
-        const depthFactor = 0.88 + floorProgress * 0.22;
+        const depthFactor = calcDepthFactor(curY, !!activeHouse.isOutdoor);
         const baseW = (item && item.baseW) || 15;
         el.style.width = (baseW * (target.scale || 1) * depthFactor).toFixed(2) + "%";
         el.style.zIndex = String(Math.round(curY * 10) + (target.zOffset || 0));
@@ -3578,17 +4099,15 @@
         window.removeEventListener("pointercancel", onUp);
 
         const latestData = loadUserData();
-        const latestTarget = latestData.dollhouse.placedItems.find(p => p.uid === uid);
+        const latestTarget = getActivePlacedItems(latestData.dollhouse).find(p => p.uid === uid);
         if (latestTarget && moved) {
           latestTarget.x = curX;
           latestTarget.y = curY;
           saveUserData(latestData);
         }
-        const wasSelected = state.dhSelectedUid === uid;
         state.dhSelectedUid = uid;
         render();
         if (!moved) {
-          // 輕點觸發活玩具互動！
           setTimeout(() => triggerToyInteraction(uid), 30);
         }
       };
