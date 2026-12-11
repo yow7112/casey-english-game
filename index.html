@@ -1066,16 +1066,16 @@
     /* ===================================================================== */
     /* 🏡 森林娃娃屋 & 星星商店樣式                                          */
     /* ===================================================================== */
-    .dh-tabs {
+    .dh-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .dh-tab-group {
+    .dh-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -1084,74 +1084,101 @@
     .dh-tab-btn {
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 800;
+      border: 2px solid var(--wood-light);
       background: var(--cream);
       color: var(--wood-deep);
-      border: 2px solid var(--wood-light);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
     .dh-tab-btn.active {
-      background: linear-gradient(180deg, #F3A1B2 0%, #E07B91 100%);
+      background: linear-gradient(180deg, #6FA981 0%, #4A7C59 100%);
       color: #fff;
-      border-color: #D96C82;
-      box-shadow: 0 3px 0 #BA5B70;
+      border-color: #3E6B4C;
+      box-shadow: 0 4px 10px rgba(74, 124, 89, 0.25);
     }
 
-    .dh-wallet-box {
-      display: inline-flex;
+    .dh-tab-btn.gacha-tab.active {
+      background: linear-gradient(180deg, #F6B8C8 0%, #D96C82 100%);
+      border-color: #C2586D;
+      box-shadow: 0 4px 10px rgba(217, 108, 130, 0.28);
+    }
+
+    /* 2.5D 立體實景娃娃屋舞台 */
+    .dh-stage-card {
+      background: var(--cream);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+
+    .dh-stage-topbar {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
-      background: var(--gold-soft);
-      border: 2px solid #F6D277;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 800;
-      color: #7A4B00;
-      font-size: 0.96rem;
+      margin-bottom: 10px;
     }
 
     .dh-stage-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 300px;
-      max-height: 540px;
-      border-radius: var(--radius-lg);
-      border: 4px solid var(--wood);
-      box-shadow: var(--shadow-soft);
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
       overflow: hidden;
+      border: 3px solid #B58458;
+      background: #E8D7BE;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
-      margin-bottom: 14px;
-      background: #FFF9EE;
+      box-shadow: inset 0 0 24px rgba(60, 35, 15, 0.18), 0 10px 26px rgba(93, 58, 36, 0.16);
     }
 
-    .dh-scene-svg {
+    .dh-house-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      object-fit: cover;
       display: block;
+      pointer-events: none;
+      transition: filter 0.6s ease;
+    }
+
+    .dh-stage-wrap.night-mode .dh-house-bg {
+      filter: brightness(0.56) saturate(1.12) contrast(1.06) hue-rotate(-8deg);
+    }
+
+    .dh-night-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 200, 110, 0.16) 0%, rgba(20, 28, 62, 0.42) 85%);
+      z-index: 4;
+    }
+
+    .dh-stage-wrap.night-mode .dh-night-overlay {
+      opacity: 1;
     }
 
     .dh-placed-item {
       position: absolute;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -82%);
       cursor: grab;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      padding: 4px;
-      border-radius: 14px;
-      border: 2px solid transparent;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: filter 0.18s ease;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
 
@@ -1159,52 +1186,133 @@
       cursor: grabbing;
     }
 
-    .dh-placed-item.selected {
-      border: 2px dashed #D96C82;
-      background: rgba(255, 255, 255, 0.52);
-      box-shadow: 0 4px 14px rgba(217, 108, 130, 0.28);
-    }
-
-    .dh-item-visual {
-      font-size: 3.1rem;
-      line-height: 1;
-      display: inline-block;
-      filter: drop-shadow(0 3px 4px rgba(74, 55, 40, 0.22));
+    .dh-placed-item .dh-contact-shadow {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 14%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(45, 24, 8, 0.42) 0%, rgba(45, 24, 8, 0.14) 55%, transparent 75%);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .dh-item-label-float {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--wood-deep);
-      background: rgba(255, 253, 247, 0.9);
-      padding: 1px 6px;
-      border-radius: 999px;
-      margin-top: 2px;
-      white-space: nowrap;
-      pointer-events: none;
-      display: none;
-    }
-
-    .dh-placed-item.selected .dh-item-label-float {
+    .dh-placed-item .dh-item-visual {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
       display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 7px rgba(48, 28, 12, 0.28));
+      transition: transform 0.2s ease, filter 0.3s ease;
     }
 
-    .dh-toolbar {
+    .dh-stage-wrap.night-mode .dh-placed-item .dh-item-visual {
+      filter: brightness(0.84) drop-shadow(0 6px 10px rgba(10, 12, 28, 0.52));
+    }
+
+    .dh-stage-wrap.night-mode .dh-placed-item.is-light-source::before {
+      content: "";
+      position: absolute;
+      inset: -38%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 115, 0.62) 0%, rgba(255, 178, 70, 0.22) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+      animation: warmPulse 2.4s ease-in-out infinite;
+    }
+
+    .dh-stage-wrap.night-mode .dh-placed-item.is-light-source .dh-item-visual {
+      filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 200, 95, 0.65));
+    }
+
+    @keyframes warmPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .dh-placed-item.selected {
+      outline: 2.5px dashed #F4B942;
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+
+    .dh-placed-item.anim-jump .dh-item-visual {
+      animation: toyJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dh-placed-item.anim-rock .dh-item-visual {
+      animation: toyRock 0.9s ease-in-out;
+    }
+
+    .dh-placed-item.anim-wiggle .dh-item-visual {
+      animation: toyWiggle 0.55s ease-in-out;
+    }
+
+    @keyframes toyJump {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-18px) scale(1.06); }
+      75% { transform: translateY(2px) scale(0.96); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toyRock {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      60% { transform: rotate(10deg); }
+      85% { transform: rotate(-4deg); }
+    }
+
+    @keyframes toyWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-2deg); }
+      55% { transform: translateX(6px) rotate(2deg); }
+      80% { transform: translateX(-3px); }
+    }
+
+    .dh-fx-bubble {
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      transform: translateX(-50%);
+      background: rgba(255, 253, 247, 0.96);
+      border: 2px solid var(--pink);
+      color: var(--wood-deep);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(93, 58, 36, 0.18);
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatBubble 1.9s ease forwards;
+    }
+
+    @keyframes floatBubble {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(0.95); }
+    }
+
+    .dh-control-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
-      background: #FFF8EC;
-      border: 2px solid var(--wood-light);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      min-height: 58px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #FFF9EE;
+      border: 1.5px solid var(--wood-light);
     }
 
-    .dh-toolbar-controls {
+    .dh-ctrl-group {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1212,191 +1320,251 @@
     }
 
     .dh-mini-btn {
-      min-height: 38px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      background: #FFFFFF;
+      border: 1.5px solid var(--wood-light);
+      background: #fff;
       color: var(--wood-deep);
-      border: 2px solid var(--wood-light);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
-    .dh-mini-btn.danger {
-      background: var(--pink-soft);
-      color: #B43D56;
-      border-color: var(--pink);
-    }
+    .dh-mini-btn:hover { background: var(--cream-warm); }
+    .dh-mini-btn.danger { background: #FFF0F3; border-color: var(--pink); color: #A63B50; }
+    .dh-mini-btn.night-btn { background: #2D3862; border-color: #212A4B; color: #FFE8A3; }
 
+    /* 物品欄與商店卡片 */
     .dh-cat-pills {
       display: flex;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .dh-cat-pill {
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      border: 1.5px solid var(--wood-light);
+      background: #fff;
+      color: var(--wood-deep);
       font-weight: 800;
-      background: #FFFFFF;
-      color: var(--wood-dark);
-      border: 2px solid var(--wood-light);
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
     .dh-cat-pill.active {
-      background: var(--green-deep);
-      color: #FFFFFF;
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #7A4E00;
+    }
+
+    .dh-tray-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+
+    .dh-tray-item {
+      background: #fff;
+      border: 2px solid var(--wood-light);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .dh-tray-item:hover {
+      transform: translateY(-2px);
       border-color: var(--green-deep);
     }
 
-    .dh-grid {
+    .dh-tray-thumb {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 4px rgba(93, 58, 36, 0.18));
+    }
+
+    .dh-shop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 12px;
     }
 
-    .dh-item-card {
-      background: #FFFFFF;
+    .dh-shop-card {
+      background: #fff;
       border: 2px solid var(--wood-light);
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-      text-align: center;
+      border-radius: 18px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 3px 10px rgba(140, 90, 60, 0.08);
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      position: relative;
     }
 
-    .dh-item-card.owned {
+    .dh-shop-card.owned {
+      background: #F4FBF6;
       border-color: var(--green-mint);
-      background: #FAFEFB;
     }
 
-    .dh-item-card.equipped {
-      border-color: var(--pink-deep);
-      background: #FFF7F9;
+    .dh-shop-thumb {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(93, 58, 36, 0.2));
     }
 
-    .dh-card-icon {
-      font-size: 2.5rem;
-      line-height: 1.1;
-    }
-
-    .dh-card-name {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--wood-deep);
-      margin: 0;
-    }
-
-    .dh-card-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .dh-price-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #8A5A00;
-      background: var(--gold-soft);
-      border: 1px solid #F6D277;
-      padding: 2px 10px;
+    .rarity-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      margin: 0 auto;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
     }
 
-    .dh-card-btn {
-      width: 100%;
-      min-height: 38px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
+    .rarity-N { background: #EAF4EE; color: #3D6B4B; border: 1px solid #B5D9C3; }
+    .rarity-R { background: #EEF4FF; color: #3458A8; border: 1px solid #B7CEFF; }
+    .rarity-SSR {
+      background: linear-gradient(135deg, #FFE484 0%, #FFB8D0 100%);
+      color: #6B3200;
+      border: 1px solid #E8A63C;
+      box-shadow: 0 2px 8px rgba(244, 185, 66, 0.35);
     }
 
     .dh-toast {
       margin-bottom: 12px;
       padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 700;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.94rem;
       background: var(--green-soft);
-      border: 2px solid var(--green-mint);
-      color: #245437;
-      display: none;
-    }
-
-    .dh-toast.show {
-      display: block;
+      border: 1.5px solid var(--green-mint);
+      color: var(--green-deep);
     }
 
     .dh-toast.warn {
-      background: var(--pink-soft);
-      border-color: var(--pink);
-      color: #8E3046;
+      background: #FFF6DC;
+      border-color: var(--gold);
+      color: #7A4E00;
     }
 
-    /* Floating Star Toast */
-    .star-burst {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.5);
-      pointer-events: none;
-      font-size: 3rem;
-      font-weight: 900;
-      color: #E69A00;
-      text-shadow: 0 4px 16px rgba(255, 215, 0, 0.65);
-      opacity: 0;
-      z-index: 999;
-      white-space: nowrap;
+    /* ================= 森林樹樁扭蛋機樣式 ================= */
+    .gacha-panel {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FAF1DF 100%);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
     }
 
-    .star-burst.animate {
-      animation: starPop 0.9s ease forwards;
+    .gacha-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 14px;
+      max-width: 340px;
     }
 
-    @keyframes starPop {
-      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
-      35% { opacity: 1; transform: translate(-50%, -55%) scale(1.2); }
-      100% { opacity: 0; transform: translate(-50%, -95%) scale(1); }
+    .gacha-machine-img {
+      width: 250px;
+      max-width: 78vw;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(74, 48, 25, 0.24));
+      transition: transform 0.2s ease;
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+    .gacha-machine-img.shaking {
+      animation: gachaShake 0.16s ease-in-out infinite;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(244, 185, 66, 0.55)); }
-      50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(244, 185, 66, 0.95)); }
+    @keyframes gachaShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-6px, -3px) rotate(-3deg); }
+      50% { transform: translate(6px, 2px) rotate(3deg); }
+      75% { transform: translate(-4px, 3px) rotate(-2deg); }
     }
 
-    @media (max-width: 540px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-      .brand-title {
-        font-size: 1.1rem;
-      }
-      .prompt-big {
-        font-size: 1.25rem;
-      }
-      .card {
-        padding: 16px 14px;
-      }
-      .dh-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .dh-item-visual {
-        font-size: 2.5rem;
-      }
+    .gacha-capsule-pop {
+      font-size: 3.4rem;
+      margin-top: -18px;
+      animation: capsuleDrop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes capsuleDrop {
+      0% { opacity: 0; transform: translateY(-40px) scale(0.4) rotate(-90deg); }
+      70% { opacity: 1; transform: translateY(6px) scale(1.15) rotate(12deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .gacha-result-card {
+      margin: 14px auto 0;
+      max-width: 380px;
+      background: #fff;
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 28px rgba(140, 90, 60, 0.2);
+      position: relative;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .gacha-result-img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(93, 58, 36, 0.22));
+      margin: 6px auto;
+      display: block;
+    }
+
+    .gacha-odds-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-deep);
+      cursor: pointer;
+      margin: 2px 0 4px;
+      user-select: none;
+    }
+
+    .remember-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green-deep);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -1441,265 +1609,229 @@
     // =========================================================================
     const DH_CATEGORIES = [
       { id: "all", label: "✨ 全部" },
-      { id: "house", label: "🏡 房子背景" },
-      { id: "character", label: "🐰 娃娃人物" },
-      { id: "furniture", label: "🛋️ 屋內家具" },
-      { id: "vehicle", label: "🚗 車子戶外" },
-      { id: "decor", label: "🌱 可愛小物" }
+      { id: "character", label: "🐰 森林夥伴" },
+      { id: "furniture", label: "🛋️ 經典家具" },
+      { id: "vehicle", label: "🚗 車子與小物" }
     ];
 
+    const GACHA_COST = 35;
+    const GACHA_DUP_REFUND = 15;
+    const GACHA_MACHINE_IMG = "assets/dollhouse/gacha_machine.png";
+
     const DOLLHOUSE_CATALOG = [
-      // --- 🏡 房子與背景（1 免費預設 + 5 夢想大屋，160~300 ⭐）---
-      { id: "house_cottage", category: "house", name: "溫馨森林小木屋", icon: "🏡", price: 0, desc: "奶油木牆與溫暖窗景（預設擁有）" },
-      { id: "house_meadow", category: "house", name: "陽光野餐大草坪", icon: "🌻", price: 160, desc: "藍天白雲與野花草地，適合擺車子與野餐！" },
-      { id: "house_villa", category: "house", name: "雙層紅屋頂別墅", icon: "🏠", price: 200, desc: "挑高雙層閣樓，可以同時佈置樓上樓下！" },
-      { id: "house_treehouse", category: "house", name: "樹屋秘密基地", icon: "🌳", price: 240, desc: "藏在大樹梢的夢幻木造樹屋" },
-      { id: "house_beach", category: "house", name: "海邊度假小屋", icon: "🏖️", price: 260, desc: "看得到海浪與椰子樹的涼爽假期屋" },
-      { id: "house_castle", category: "house", name: "星空玻璃花房", icon: "🏰", price: 300, desc: "夜晚會發光的森林星空花房城堡" },
-
-      // --- 🐰 娃娃人物（10 款，50~80 ⭐）---
-      { id: "char_bunny", category: "character", name: "小白兔凱西", icon: "🐰", price: 50, desc: "最愛聽英文故事的小白兔" },
-      { id: "char_bear", category: "character", name: "蜂蜜小棕熊", icon: "🐻", price: 55, desc: "愛吃鬆餅的溫柔熊哥哥" },
-      { id: "char_squirrel", category: "character", name: "栗子小松鼠", icon: "🐿️", price: 55, desc: "活潑愛收集橡果的小松鼠" },
-      { id: "char_fox", category: "character", name: "聰明小狐狸", icon: "🦊", price: 60, desc: "森林裡最會解謎的小狐狸" },
-      { id: "char_cat", category: "character", name: "奶油小橘貓", icon: "🐱", price: 60, desc: "喜歡在窗邊曬太陽打呼嚕" },
-      { id: "char_dog", category: "character", name: "柴犬小店長", icon: "🐶", price: 65, desc: "總是笑咪咪迎接好朋友" },
-      { id: "char_deer", category: "character", name: "森林梅花鹿", icon: "🦌", price: 70, desc: "優雅溫柔的森林小公主" },
-      { id: "char_hedgehog", category: "character", name: "小刺蝟園丁", icon: "🦔", price: 65, desc: "最會照顧盆栽與小花" },
-      { id: "char_owl", category: "character", name: "貓頭鷹老師", icon: "🦉", price: 75, desc: "博學多聞的英文故事大師" },
-      { id: "char_unicorn", category: "character", name: "彩虹小獨角獸", icon: "🦄", price: 80, desc: "帶著星星魔法的夢幻夥伴" },
-
-      // --- 🛋️ 屋內家具（12 款，45~85 ⭐）---
-      { id: "furn_bed", category: "furniture", name: "雲朵公主床", icon: "🛏️", price: 65, desc: "軟綿綿的蕾絲小床" },
-      { id: "furn_sofa", category: "furniture", name: "奶油小沙發", icon: "🛋️", price: 60, desc: "坐起來超舒服的客廳沙發" },
-      { id: "furn_chair", category: "furniture", name: "原木小椅子", icon: "🪑", price: 45, desc: "手工打造的森林木椅" },
-      { id: "furn_piano", category: "furniture", name: "魔法小鋼琴", icon: "🎹", price: 85, desc: "能彈出森林圓舞曲的鋼琴" },
-      { id: "furn_bookshelf", category: "furniture", name: "繪本小書櫃", icon: "📚", price: 55, desc: "裝滿英文繪本與故事書" },
-      { id: "furn_bathtub", category: "furniture", name: "香香泡泡浴缸", icon: "🛁", price: 75, desc: "洗完會有草莓泡泡香" },
-      { id: "furn_tv", category: "furniture", name: "復古小電視", icon: "📺", price: 65, desc: "週末一起看卡通的小電視" },
-      { id: "furn_mirror", category: "furniture", name: "星光梳妝鏡", icon: "🪞", price: 55, desc: "每天整理蝴蝶結必備" },
-      { id: "furn_window", category: "furniture", name: "碎花小窗戶", icon: "🪟", price: 50, desc: "打開就能聞到森林微風" },
-      { id: "furn_door", category: "furniture", name: "秘密木頭門", icon: "🚪", price: 50, desc: "通往後花園的小木門" },
-      { id: "furn_fireplace", category: "furniture", name: "暖暖小壁爐", icon: "🔥", price: 80, desc: "冬天讓整間屋子暖呼呼" },
-      { id: "furn_kitchen", category: "furniture", name: "點心烘焙爐", icon: "🧁", price: 70, desc: "每天烤出香噴噴的杯子蛋糕" },
-
-      // --- 🚗 車子與戶外（8 款，85~220 ⭐）---
-      { id: "veh_bike", category: "vehicle", name: "小黃腳踏車", icon: "🚲", price: 85, desc: "迎著風去森林兜風吧！" },
-      { id: "veh_scooter", category: "vehicle", name: "粉色滑板車", icon: "🛴", price: 90, desc: "輕巧好滑的公園好夥伴" },
-      { id: "veh_vespa", category: "vehicle", name: "薄荷小機車", icon: "🛵", price: 110, desc: "載著野餐籃出發去探險" },
-      { id: "veh_redcar", category: "vehicle", name: "可愛紅汽車", icon: "🚗", price: 150, desc: "全家人一起出遊的紅色小車" },
-      { id: "veh_suv", category: "vehicle", name: "森林休旅車", icon: "🚙", price: 170, desc: "後車廂超大，露營裝備全裝下！" },
-      { id: "veh_bus", category: "vehicle", name: "快樂校車", icon: "🚌", price: 185, desc: "載著所有小動物去郊遊" },
-      { id: "veh_tent", category: "vehicle", name: "森林露營帳篷", icon: "⛺", price: 130, desc: "晚上在草地上看星星睡覺" },
-      { id: "veh_balloon", category: "vehicle", name: "夢幻熱氣球", icon: "🎈", price: 220, desc: "飛上天空俯瞰整片森林！" },
-
-      // --- 🌱 可愛小物與點心（12 款，15~30 ⭐）---
-      { id: "dec_plant", category: "decor", name: "綠意小盆栽", icon: "🪴", price: 15, desc: "讓房間充滿生氣的小綠葉" },
-      { id: "dec_tulip", category: "decor", name: "粉紅鬱金香", icon: "🌷", price: 15, desc: "春天盛開的可愛花朵" },
-      { id: "dec_sunflower", category: "decor", name: "元氣向日葵", icon: "🌻", price: 18, desc: "永遠面向陽光的笑臉花" },
-      { id: "dec_cake", category: "decor", name: "草莓鮮奶油蛋糕", icon: "🍰", price: 20, desc: "下午茶必備的夢幻甜點" },
-      { id: "dec_tea", category: "decor", name: "花茶小茶壺", icon: "🫖", price: 20, desc: "邀請好朋友一起喝午茶" },
-      { id: "dec_teddy", category: "decor", name: "泰迪熊玩偶", icon: "🧸", price: 25, desc: "抱著睡覺最安心的娃娃" },
-      { id: "dec_frame", category: "decor", name: "森林風景畫", icon: "🖼️", price: 22, desc: "掛在牆上的可愛小畫框" },
-      { id: "dec_clock", category: "decor", name: "布穀鳥時鐘", icon: "🕰️", price: 25, desc: "整點會有小鳥探頭報時" },
-      { id: "dec_lamp", category: "decor", name: "星光小夜燈", icon: "🏮", price: 22, desc: "溫柔不刺眼的睡前夜燈" },
-      { id: "dec_gift", category: "decor", name: "驚喜禮物盒", icon: "🎁", price: 20, desc: "裡面裝滿了小驚喜！" },
-      { id: "dec_rainbow", category: "decor", name: "幸運小彩虹", icon: "🌈", price: 28, desc: "掛在天空或牆壁都超夢幻" },
-      { id: "dec_guitar", category: "decor", name: "木頭烏克麗麗", icon: "🎸", price: 30, desc: "在草地上彈唱英文歌" }
+      // --- 🏡 預設主舞台（雙層紅屋頂森林木屋）---
+      {
+        id: "house_villa",
+        category: "house",
+        rarity: "N",
+        name: "雙層紅屋頂森林木屋",
+        img: "assets/dollhouse/house_villa.jpg",
+        icon: "🏡",
+        price: 0,
+        desc: "實木地板、雕花樓梯與暖陽拱窗的雙層立體木屋（預設擁有）"
+      },
+      // --- 🐰 森林夥伴（R 稀有，點了會跳躍並說英文打招呼）---
+      {
+        id: "char_bunny",
+        category: "character",
+        rarity: "R",
+        name: "小白兔凱西",
+        img: "assets/dollhouse/char_bunny.png",
+        icon: "🐰",
+        price: 65,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi! Welcome to our forest dollhouse!",
+          "You are doing great with English!",
+          "I love my pink floral dress!"
+        ],
+        desc: "穿著粉色碎花洋裝與蕾絲領子的絨毛小白兔"
+      },
+      {
+        id: "char_bear",
+        category: "character",
+        rarity: "R",
+        name: "蜂蜜小棕熊",
+        img: "assets/dollhouse/char_bear.png",
+        icon: "🐻",
+        price: 65,
+        baseW: 12,
+        interact: "animal",
+        greetings: [
+          "Hello friend! Would you like some honey?",
+          "Great job earning stars today!",
+          "Let's play together in the forest!"
+        ],
+        desc: "穿著牛仔吊帶褲與格紋襯衫的溫柔小棕熊"
+      },
+      {
+        id: "char_cat",
+        category: "character",
+        rarity: "R",
+        name: "奶油小橘貓",
+        img: "assets/dollhouse/char_cat.png",
+        icon: "🐱",
+        price: 70,
+        baseW: 11,
+        interact: "animal",
+        greetings: [
+          "Meow! Is it time for afternoon tea?",
+          "Nice to see you again!",
+          "Look at my yellow gingham dress!"
+        ],
+        desc: "戴著蕾絲小圍裙的奶油色小橘貓"
+      },
+      {
+        id: "char_squirrel",
+        category: "character",
+        rarity: "R",
+        name: "栗子小松鼠",
+        img: "assets/dollhouse/char_squirrel.png",
+        icon: "🐿️",
+        price: 70,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi there! I found some acorns!",
+          "Let's read a fun English story!",
+          "Wow, our house looks so cozy!"
+        ],
+        desc: "有著毛茸茸大尾巴、穿森林綠針織背心的小松鼠"
+      },
+      // --- 🛋️ 經典家具（N / R）---
+      {
+        id: "furn_sofa",
+        category: "furniture",
+        rarity: "N",
+        name: "雕花奶油沙發",
+        img: "assets/dollhouse/furn_sofa.png",
+        icon: "🛋️",
+        price: 55,
+        baseW: 19,
+        interact: "bounce",
+        desc: "復古木雕扶手配奶油軟墊與碎花抱枕"
+      },
+      {
+        id: "furn_piano",
+        category: "furniture",
+        rarity: "R",
+        name: "古典木質小鋼琴",
+        img: "assets/dollhouse/furn_piano.png",
+        icon: "🎹",
+        price: 75,
+        baseW: 18,
+        interact: "piano",
+        desc: "點一下就會彈出輕快森林旋律的直立式小鋼琴！"
+      },
+      {
+        id: "furn_bed",
+        category: "furniture",
+        rarity: "N",
+        name: "蕾絲公主木床",
+        img: "assets/dollhouse/furn_bed.png",
+        icon: "🛏️",
+        price: 60,
+        baseW: 20,
+        interact: "bounce",
+        desc: "粉嫩碎花棉被與蕾絲枕頭的雕花原木床"
+      },
+      {
+        id: "furn_table",
+        category: "furniture",
+        rarity: "N",
+        name: "原木餐桌椅組",
+        img: "assets/dollhouse/furn_table.png",
+        icon: "🪑",
+        price: 55,
+        baseW: 20,
+        interact: "bounce",
+        desc: "鋪上蕾絲桌墊的圓形木餐桌與兩張雕花椅"
+      },
+      {
+        id: "furn_bathtub",
+        category: "furniture",
+        rarity: "N",
+        name: "貓腳泡泡浴缸",
+        img: "assets/dollhouse/furn_bathtub.png",
+        icon: "🛁",
+        price: 55,
+        baseW: 17,
+        interact: "bubbles",
+        desc: "附黃色小鴨與粉色毛巾的復古陶瓷浴缸（點了會冒泡泡）"
+      },
+      {
+        id: "furn_fireplace",
+        category: "furniture",
+        rarity: "N",
+        name: "暖暖紅磚小壁爐",
+        img: "assets/dollhouse/furn_fireplace.png",
+        icon: "🔥",
+        price: 65,
+        baseW: 17,
+        interact: "light",
+        isLight: true,
+        desc: "夜晚模式會透出溫暖火光的復古壁爐與時鐘"
+      },
+      // --- 🚗 車子與夢幻小物（N / R / SSR）---
+      {
+        id: "dec_teaset",
+        category: "vehicle",
+        rarity: "N",
+        name: "草莓下午茶桌",
+        img: "assets/dollhouse/dec_teaset.png",
+        icon: "🍰",
+        price: 35,
+        baseW: 13.5,
+        interact: "tea",
+        desc: "碎花瓷茶壺與草莓鮮奶油蛋糕的午茶小桌"
+      },
+      {
+        id: "dec_lamp",
+        category: "vehicle",
+        rarity: "N",
+        name: "復古碎花落地燈",
+        img: "assets/dollhouse/dec_lamp.png",
+        icon: "💡",
+        price: 35,
+        baseW: 10,
+        interact: "light",
+        isLight: true,
+        desc: "夜晚點燈模式會散發柔和暖黃光暈的百褶燈"
+      },
+      {
+        id: "veh_car",
+        category: "vehicle",
+        rarity: "R",
+        name: "薄荷綠敞篷野餐車",
+        img: "assets/dollhouse/veh_car.png",
+        icon: "🚗",
+        price: 120,
+        baseW: 24,
+        interact: "car",
+        desc: "後座載著藤編野餐籃的復古敞篷車（點了會按喇叭）"
+      },
+      {
+        id: "dec_rockinghorse",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "金絲帶雕花搖搖木馬",
+        img: "assets/dollhouse/dec_rockinghorse.png",
+        icon: "🎠",
+        price: 180,
+        baseW: 16,
+        interact: "rock",
+        desc: "【隱藏版 SSR】奶油金雕花與粉紅絨布馬鞍的夢幻搖搖木馬！"
+      }
     ];
 
     function getCatalogItem(id) {
       return DOLLHOUSE_CATALOG.find(item => item.id === id) || null;
     }
 
-    // 6 種背景場景 SVG（單一 HTML 內建，免外部圖檔，清晰可愛）
-    function getSceneSvg(houseId) {
-      if (houseId === "house_meadow") {
-        return `
-          <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#CBEFFF"/>
-                <stop offset="100%" stop-color="#F2FAFF"/>
-              </linearGradient>
-              <linearGradient id="grassM" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#A8DFA3"/>
-                <stop offset="100%" stop-color="#7AC479"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="310" fill="url(#skyM)"/>
-            <circle cx="690" cy="80" r="42" fill="#FFE27A"/>
-            <g fill="#FFFFFF" opacity="0.9">
-              <ellipse cx="160" cy="85" rx="52" ry="22"/>
-              <ellipse cx="195" cy="75" rx="38" ry="20"/>
-              <ellipse cx="450" cy="110" rx="60" ry="24"/>
-              <ellipse cx="490" cy="100" rx="40" ry="18"/>
-            </g>
-            <ellipse cx="180" cy="315" rx="280" ry="85" fill="#9BD797"/>
-            <ellipse cx="640" cy="325" rx="290" ry="95" fill="#8CD089"/>
-            <rect y="295" width="800" height="205" fill="url(#grassM)"/>
-            <path d="M 330 500 Q 400 390 460 295 L 515 295 Q 465 390 440 500 Z" fill="#F5DFC0" opacity="0.85"/>
-            <g fill="#FFF7A8">
-              <circle cx="110" cy="360" r="6"/><circle cx="240" cy="420" r="5"/>
-              <circle cx="610" cy="380" r="6"/><circle cx="720" cy="440" r="5"/>
-            </g>
-            <g fill="#F8B4C6">
-              <circle cx="145" cy="410" r="5"/><circle cx="560" cy="445" r="6"/><circle cx="680" cy="350" r="5"/>
-            </g>
-          </svg>`;
-      }
-      if (houseId === "house_villa") {
-        return `
-          <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <rect width="800" height="500" fill="#FFF7E9"/>
-            <!-- 紅屋頂三角閣樓 -->
-            <polygon points="0,0 800,0 800,72 0,72" fill="#D96B6B"/>
-            <polygon points="0,72 800,72 800,84 0,84" fill="#B54D4D"/>
-            <!-- 二樓牆面 -->
-            <rect x="24" y="84" width="752" height="170" fill="#FFFDF7"/>
-            <rect x="24" y="244" width="752" height="14" fill="#D4A373"/>
-            <!-- 一樓牆面與木地板 -->
-            <rect x="24" y="258" width="752" height="150" fill="#FDF3E3"/>
-            <rect x="24" y="408" width="752" height="72" fill="#E6C39A"/>
-            <!-- 外框木柱與隔間 -->
-            <rect x="0" y="72" width="24" height="428" fill="#B57B4C"/>
-            <rect x="776" y="72" width="24" height="428" fill="#B57B4C"/>
-            <rect x="0" y="480" width="800" height="20" fill="#8C5A3C"/>
-            <rect x="394" y="84" width="12" height="160" fill="#DFB68C"/>
-            <!-- 二樓雙圓窗 -->
-            <circle cx="210" cy="155" r="36" fill="#D8F1FF" stroke="#D4A373" stroke-width="6"/>
-            <line x1="210" y1="119" x2="210" y2="191" stroke="#D4A373" stroke-width="4"/>
-            <line x1="174" y1="155" x2="246" y2="155" stroke="#D4A373" stroke-width="4"/>
-            <circle cx="590" cy="155" r="36" fill="#D8F1FF" stroke="#D4A373" stroke-width="6"/>
-            <line x1="590" y1="119" x2="590" y2="191" stroke="#D4A373" stroke-width="4"/>
-            <line x1="554" y1="155" x2="626" y2="155" stroke="#D4A373" stroke-width="4"/>
-            <!-- 一樓大窗 -->
-            <rect x="320" y="285" width="160" height="86" rx="10" fill="#D8F1FF" stroke="#D4A373" stroke-width="6"/>
-            <line x1="400" y1="285" x2="400" y2="371" stroke="#D4A373" stroke-width="4"/>
-            <line x1="320" y1="328" x2="480" y2="328" stroke="#D4A373" stroke-width="4"/>
-          </svg>`;
-      }
-      if (houseId === "house_treehouse") {
-        return `
-          <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <rect width="800" height="500" fill="#D7F2E3"/>
-            <!-- 樹冠背景 -->
-            <circle cx="110" cy="95" r="120" fill="#77B988" opacity="0.75"/>
-            <circle cx="690" cy="85" r="130" fill="#6BAE7D" opacity="0.75"/>
-            <circle cx="400" cy="50" r="140" fill="#88C898" opacity="0.7"/>
-            <!-- 樹幹支柱 -->
-            <rect x="320" y="340" width="160" height="160" fill="#8C5A3C"/>
-            <!-- 木造樹屋平台與牆壁 -->
-            <rect x="85" y="130" width="630" height="235" rx="18" fill="#F9EBD4" stroke="#9C6644" stroke-width="10"/>
-            <rect x="65" y="355" width="670" height="26" rx="8" fill="#B57B4C"/>
-            <!-- 樹屋屋頂 -->
-            <polygon points="55,140 400,45 745,140" fill="#7D4E32"/>
-            <!-- 樹屋觀景窗 -->
-            <rect x="165" y="185" width="120" height="90" rx="14" fill="#D8F3FF" stroke="#B57B4C" stroke-width="6"/>
-            <rect x="515" y="185" width="120" height="90" rx="14" fill="#D8F3FF" stroke="#B57B4C" stroke-width="6"/>
-            <!-- 繩梯裝飾 -->
-            <line x1="650" y1="381" x2="650" y2="500" stroke="#C6925E" stroke-width="5"/>
-            <line x1="695" y1="381" x2="695" y2="500" stroke="#C6925E" stroke-width="5"/>
-            <line x1="650" y1="410" x2="695" y2="410" stroke="#A67240" stroke-width="5"/>
-            <line x1="650" y1="445" x2="695" y2="445" stroke="#A67240" stroke-width="5"/>
-            <line x1="650" y1="480" x2="695" y2="480" stroke="#A67240" stroke-width="5"/>
-          </svg>`;
-      }
-      if (houseId === "house_beach") {
-        return `
-          <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8FD9FB"/>
-                <stop offset="100%" stop-color="#E3F7FF"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="260" fill="url(#skyB)"/>
-            <circle cx="140" cy="85" r="40" fill="#FFE066"/>
-            <!-- 大海 -->
-            <rect y="235" width="800" height="115" fill="#4EB6E5"/>
-            <path d="M0 295 Q100 280 200 295 T400 295 T600 295 T800 295 L800 355 L0 355 Z" fill="#77CCF0"/>
-            <!-- 沙灘與木棧道 -->
-            <rect y="335" width="800" height="165" fill="#FCE5B3"/>
-            <rect x="60" y="390" width="680" height="90" rx="14" fill="#E8C294" stroke="#C99A66" stroke-width="4"/>
-            <line x1="60" y1="420" x2="740" y2="420" stroke="#D4AA78" stroke-width="2"/>
-            <line x1="60" y1="450" x2="740" y2="450" stroke="#D4AA78" stroke-width="2"/>
-            <!-- 太陽傘剪影裝飾 -->
-            <path d="M620 265 Q685 215 750 265 Z" fill="#F48B9E"/>
-            <line x1="685" y1="265" x2="685" y2="390" stroke="#A67240" stroke-width="6"/>
-          </svg>`;
-      }
-      if (houseId === "house_castle") {
-        return `
-          <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="nightC" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#27325B"/>
-                <stop offset="65%" stop-color="#4A528A"/>
-                <stop offset="100%" stop-color="#7B6FA8"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="360" fill="url(#nightC)"/>
-            <!-- 月亮與星星 -->
-            <circle cx="675" cy="82" r="34" fill="#FFF2A6"/>
-            <circle cx="690" cy="74" r="30" fill="#2E3A66"/>
-            <g fill="#FFF9C4">
-              <circle cx="120" cy="68" r="3"/><circle cx="230" cy="95" r="2.5"/>
-              <circle cx="340" cy="52" r="3.5"/><circle cx="480" cy="82" r="2.5"/>
-              <circle cx="570" cy="55" r="3"/><circle cx="170" cy="140" r="2"/>
-            </g>
-            <!-- 玻璃花房圓拱框 -->
-            <path d="M55 360 L55 190 Q400 35 745 190 L745 360 Z" fill="rgba(255,250,240,0.16)" stroke="#F6D78B" stroke-width="6"/>
-            <line x1="230" y1="125" x2="230" y2="360" stroke="#F6D78B" stroke-width="3" opacity="0.6"/>
-            <line x1="400" y1="100" x2="400" y2="360" stroke="#F6D78B" stroke-width="3" opacity="0.6"/>
-            <line x1="570" y1="125" x2="570" y2="360" stroke="#F6D78B" stroke-width="3" opacity="0.6"/>
-            <!-- 溫暖花房地板 -->
-            <rect y="355" width="800" height="145" fill="#F4DFC8"/>
-            <ellipse cx="400" cy="430" rx="230" ry="42" fill="#F4B6C2" opacity="0.55"/>
-          </svg>`;
-      }
-      // 預設：house_cottage（溫馨森林小木屋）
-      return `
-        <svg class="dh-scene-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-          <!-- 奶油牆壁 -->
-          <rect width="800" height="335" fill="#FFF8EB"/>
-          <!-- 壁紙淡淡直條紋 -->
-          <g fill="#F6E9D3" opacity="0.55">
-            <rect x="40" y="0" width="24" height="335"/><rect x="140" y="0" width="24" height="335"/>
-            <rect x="240" y="0" width="24" height="335"/><rect x="340" y="0" width="24" height="335"/>
-            <rect x="440" y="0" width="24" height="335"/><rect x="540" y="0" width="24" height="335"/>
-            <rect x="640" y="0" width="24" height="335"/><rect x="740" y="0" width="24" height="335"/>
-          </g>
-          <!-- 護牆板與溫暖木地板 -->
-          <rect y="270" width="800" height="65" fill="#F2DFC2"/>
-          <rect y="266" width="800" height="8" fill="#D4A373"/>
-          <rect y="335" width="800" height="165" fill="#E3BC8E"/>
-          <g stroke="#CFA372" stroke-width="2">
-            <line x1="0" y1="375" x2="800" y2="375"/><line x1="0" y1="418" x2="800" y2="418"/>
-            <line x1="0" y1="462" x2="800" y2="462"/>
-          </g>
-          <!-- 森林窗戶 -->
-          <rect x="295" y="65" width="210" height="145" rx="16" fill="#CBEFFF" stroke="#B57B4C" stroke-width="10"/>
-          <circle cx="345" cy="185" r="40" fill="#88C898"/>
-          <circle cx="445" cy="180" r="48" fill="#74B48C"/>
-          <line x1="400" y1="65" x2="400" y2="210" stroke="#B57B4C" stroke-width="6"/>
-          <line x1="295" y1="138" x2="505" y2="138" stroke="#B57B4C" stroke-width="6"/>
-          <!-- 粉嫩圓地毯 -->
-          <ellipse cx="400" cy="422" rx="195" ry="44" fill="#F8D2DC" stroke="#F0AEBE" stroke-width="4"/>
-          <!-- 上方暖色串燈 -->
-          <path d="M0 32 Q200 72 400 32 T800 32" fill="none" stroke="#8C5A3C" stroke-width="3"/>
-          <g fill="#FFE074">
-            <circle cx="100" cy="48" r="7"/><circle cx="200" cy="52" r="7"/>
-            <circle cx="300" cy="48" r="7"/><circle cx="500" cy="48" r="7"/>
-            <circle cx="600" cy="52" r="7"/><circle cx="700" cy="48" r="7"/>
-          </g>
-        </svg>`;
+    function getCollectibleItems() {
+      return DOLLHOUSE_CATALOG.filter(item => item.category !== "house");
     }
-
-    // =========================================================================
-    // ===== 課程資料由外部 lessons.json 動態載入（資料與程式分離）=====
-    // =========================================================================
-    let WEEKS = [];
 
     function getAllUnits() {
       const all = [];
@@ -1757,6 +1889,7 @@
     // =========================================================================
     const CURRENT_USER_KEY = "forest_dollhouse_current_user_v2";
     const USER_DATA_PREFIX = "forest_dollhouse_user_data_v2_";
+    const REMEMBER_CRED_KEY = "forest_dollhouse_remember_cred_v1";
 
     function roundStars(val) {
       return Math.round((Number(val) || 0) * 10) / 10;
@@ -1769,8 +1902,8 @@
 
     function getDefaultDollhouse() {
       return {
-        activeHouse: "house_cottage",
-        ownedItems: ["house_cottage"],
+        activeHouse: "house_villa",
+        ownedItems: ["house_villa"],
         placedItems: [] // [{ uid, itemId, x, y, scale, flip, z }]
       };
     }
@@ -1785,14 +1918,40 @@
       };
     }
 
+    function getRememberedCred() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(REMEMBER_CRED_KEY));
+        if (raw && typeof raw === "object" && raw.username) return raw;
+      } catch (e) {}
+      return null;
+    }
+
+    function clearRememberedCred() {
+      try {
+        localStorage.removeItem(REMEMBER_CRED_KEY);
+      } catch (e) {}
+      render();
+    }
+
     function getCurrentAccount() {
       try {
         const uname = localStorage.getItem(CURRENT_USER_KEY);
-        if (!uname) return null;
-        return ACCOUNTS.find(a => a.username === uname) || null;
-      } catch (e) {
-        return null;
-      }
+        if (uname) {
+          const found = ACCOUNTS.find(a => a.username === uname);
+          if (found) return found;
+        }
+        const saved = getRememberedCred();
+        if (saved && saved.autoLogin) {
+          const matched = ACCOUNTS.find(
+            a => a.username.toLowerCase() === String(saved.username).toLowerCase() && a.password === saved.password
+          );
+          if (matched) {
+            localStorage.setItem(CURRENT_USER_KEY, matched.username);
+            return matched;
+          }
+        }
+      } catch (e) {}
+      return null;
     }
 
     function loadUserData(username) {
@@ -1804,17 +1963,20 @@
           const total = roundStars(raw.totalStars);
           const available = typeof raw.availableStars === "number" ? roundStars(raw.availableStars) : total;
           const dh = raw.dollhouse && typeof raw.dollhouse === "object" ? raw.dollhouse : getDefaultDollhouse();
-          const owned = Array.isArray(dh.ownedItems) ? [...dh.ownedItems] : ["house_cottage"];
-          if (!owned.includes("house_cottage")) owned.unshift("house_cottage");
+          const owned = Array.isArray(dh.ownedItems) ? [...dh.ownedItems] : ["house_villa"];
+          if (!owned.includes("house_villa")) owned.unshift("house_villa");
+          const validPlaced = Array.isArray(dh.placedItems)
+            ? dh.placedItems.filter(p => p && getCatalogItem(p.itemId))
+            : [];
           return {
             totalStars: total,
             availableStars: available,
             units: raw.units && typeof raw.units === "object" ? raw.units : {},
             questionStars: raw.questionStars && typeof raw.questionStars === "object" ? raw.questionStars : {},
             dollhouse: {
-              activeHouse: dh.activeHouse || "house_cottage",
+              activeHouse: "house_villa",
               ownedItems: owned,
-              placedItems: Array.isArray(dh.placedItems) ? dh.placedItems : []
+              placedItems: validPlaced
             }
           };
         }
@@ -1880,6 +2042,7 @@
       event.preventDefault();
       const unameInput = document.getElementById("loginUsername");
       const pwdInput = document.getElementById("loginPassword");
+      const rememberCheck = document.getElementById("loginRemember");
       const errBox = document.getElementById("loginError");
       const uname = (unameInput.value || "").trim().toLowerCase();
       const pwd = (pwdInput.value || "").trim();
@@ -1895,6 +2058,15 @@
       state.user = matched;
       try {
         localStorage.setItem(CURRENT_USER_KEY, matched.username);
+        if (rememberCheck && rememberCheck.checked) {
+          localStorage.setItem(REMEMBER_CRED_KEY, JSON.stringify({
+            username: matched.username,
+            password: matched.password,
+            autoLogin: true
+          }));
+        } else {
+          localStorage.removeItem(REMEMBER_CRED_KEY);
+        }
       } catch (e) {}
       playSuccessSound();
       state.view = "menu";
@@ -1909,6 +2081,11 @@
       state.view = "login";
       try {
         localStorage.removeItem(CURRENT_USER_KEY);
+        const saved = getRememberedCred();
+        if (saved) {
+          saved.autoLogin = false;
+          localStorage.setItem(REMEMBER_CRED_KEY, JSON.stringify(saved));
+        }
       } catch (e) {}
       render();
     }
@@ -1991,6 +2168,69 @@
         osc.start(now + times[i]);
         osc.stop(now + times[i] + 0.38);
       });
+    }
+
+    function playPianoMelody() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = ctx.currentTime + i * 0.13;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function playHornSound() {
+      try {
+        const ctx = getAudioCtx();
+        [0, 0.18].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          const t = ctx.currentTime + offset;
+          osc.frequency.setValueAtTime(440, t);
+          osc.frequency.setValueAtTime(554.37, t + 0.03);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.15);
+        });
+      } catch (e) {}
+    }
+
+    function playGachaSpinSound() {
+      try {
+        const ctx = getAudioCtx();
+        const clicks = [260, 320, 290, 360, 310, 400, 350, 480];
+        clicks.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t = ctx.currentTime + i * 0.12;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.1, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.1);
+        });
+      } catch (e) {}
     }
 
     function showStarBurst(label) {
@@ -2410,11 +2650,14 @@
       readingItems: [],
       storyCollapsed: false,
       // Dollhouse 狀態
-      dhTab: "room", // room | shop
+      dhTab: "room", // room | gacha | shop
       dhCategory: "all",
       dhSelectedUid: null,
+      dhNightMode: false,
       dhToast: "",
-      dhToastType: "good"
+      dhToastType: "good",
+      gachaSpinning: false,
+      gachaResult: null // { item, isNew, refund }
     };
 
     function shuffle(arr) {
@@ -2696,24 +2939,36 @@
     }
 
     function renderLogin(root) {
+      const saved = getRememberedCred();
+      const defaultU = saved ? saved.username : "";
+      const defaultP = saved ? saved.password : "";
       root.innerHTML = `
         <section class="login-card">
           <div style="font-size:3rem; margin-bottom:6px;">🏡✨</div>
           <h2 style="margin:0 0 6px; font-size:1.45rem; color:var(--wood-deep);">森林娃娃屋登入</h2>
           <p style="margin:0; color:var(--text-muted); font-size:0.95rem;">
-            登入自己的帳號，系統會自動保存妳的星星 ⭐、過關進度與娃娃屋佈置喔！
+            登入自己的帳號，系統會自動保存妳的星星 ⭐、過關進度與娃娃屋收藏喔！
           </p>
           <form class="login-form" onsubmit="handleLoginSubmit(event)">
             <label class="login-label">
               <span>👤 帳號</span>
-              <input class="login-input" id="loginUsername" type="text" autocomplete="username" autocapitalize="none" placeholder="請輸入帳號" required />
+              <input class="login-input" id="loginUsername" type="text" autocomplete="username" autocapitalize="none" placeholder="請輸入帳號" value="${escapeAttr(defaultU)}" required />
             </label>
             <label class="login-label">
               <span>🔑 密碼</span>
-              <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="請輸入密碼" required />
+              <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="請輸入密碼" value="${escapeAttr(defaultP)}" required />
+            </label>
+            <label class="remember-row">
+              <input type="checkbox" id="loginRemember" checked />
+              <span>記住我的帳號密碼（下次打開自動登入）</span>
             </label>
             <button class="btn btn-primary" type="submit" style="width:100%; margin-top:4px;">🐰 進入森林娃娃屋</button>
           </form>
+          ${saved ? `
+            <div style="margin-top:10px;">
+              <button type="button" class="dh-mini-btn" onclick="clearRememberedCred()">🧹 清除已記住的帳號（${escapeHtml(saved.username)}）</button>
+            </div>
+          ` : ""}
           <div class="feedback-box" id="loginError"></div>
         </section>
       `;
@@ -2820,7 +3075,8 @@
           </p>
           <div class="dollhouse-banner-cta">
             <button class="btn btn-pink" onclick="openDollhouse('room')">🏡 佈置我的娃娃屋</button>
-            <button class="btn btn-gold" onclick="openDollhouse('shop')">🛍️ 逛逛星星商店</button>
+            <button class="btn btn-gold" onclick="openDollhouse('gacha')">🎰 森林扭蛋機</button>
+            <button class="btn btn-wood" onclick="openDollhouse('shop')">🛍️ 星星商店</button>
           </div>
         </section>
         <section class="week-bar">
@@ -2842,173 +3098,291 @@
     function renderDollhouse(root) {
       const userData = loadUserData();
       const dh = userData.dollhouse;
-      const activeHouseObj = getCatalogItem(dh.activeHouse) || DOLLHOUSE_CATALOG[0];
-
-      const catPillsHtml = DH_CATEGORIES.map(c => `
-        <button class="dh-cat-pill ${state.dhCategory === c.id ? "active" : ""}" onclick="setDhCategory('${c.id}')">
-          ${c.label}
-        </button>
-      `).join("");
+      const collectibles = getCollectibleItems();
+      const ownedCollectibles = collectibles.filter(it => dh.ownedItems.includes(it.id));
+      const availText = formatAvailableStars(getAvailableStars());
 
       const toastHtml = state.dhToast
-        ? `<div class="dh-toast show ${state.dhToastType === "warn" ? "warn" : ""}">${escapeHtml(state.dhToast)}</div>`
+        ? `<div class="dh-toast ${state.dhToastType === "warn" ? "warn" : ""}">${escapeHtml(state.dhToast)}</div>`
         : "";
+
+      const catPillsHtml = DH_CATEGORIES.map(c => `
+        <button class="dh-cat-pill ${state.dhCategory === c.id ? "active" : ""}" onclick="setDhCategory('${c.id}')">${c.label}</button>
+      `).join("");
 
       let bodyHtml = "";
 
       if (state.dhTab === "room") {
-        // 場景中已擺放的物件
         const placedHtml = dh.placedItems.map(p => {
           const item = getCatalogItem(p.itemId);
           if (!item) return "";
-          const isSel = state.dhSelectedUid === p.uid;
+          const isSelected = state.dhSelectedUid === p.uid;
+          // 2.5D 景深自動縮放（每個樓層內，靠牆稍小、靠前稍大）
+          const floorProgress = p.y < 48 ? Math.max(0, Math.min(1, (p.y - 16) / 30)) : Math.max(0, Math.min(1, (p.y - 52) / 40));
+          const depthFactor = 0.88 + floorProgress * 0.22;
+          const baseW = item.baseW || 15;
+          const finalW = (baseW * (p.scale || 1) * depthFactor).toFixed(2);
+          const autoZ = Math.round(p.y * 10) + (p.zOffset || 0);
           const flipX = p.flip ? -1 : 1;
-          const scale = p.scale || 1;
+          const lightCls = item.isLight ? "is-light-source" : "";
+
           return `
-            <div
-              class="dh-placed-item ${isSel ? "selected" : ""}"
-              data-uid="${escapeAttr(p.uid)}"
-              style="left:${p.x}%; top:${p.y}%; z-index:${p.z || 10};"
-              onpointerdown="startDragPlacedItem(event, '${escapeJs(p.uid)}')"
-            >
-              <span class="dh-item-visual" style="transform: scale(${scale}) scaleX(${flipX});">${item.icon}</span>
-              <span class="dh-item-label-float">${escapeHtml(item.name)}</span>
+            <div class="dh-placed-item ${isSelected ? "selected" : ""} ${lightCls}"
+                 id="dh-item-${p.uid}"
+                 data-uid="${p.uid}"
+                 style="left:${p.x}%; top:${p.y}%; width:${finalW}%; z-index:${autoZ};"
+                 onpointerdown="startDragPlacedItem(event, '${p.uid}')">
+              <div class="dh-contact-shadow"></div>
+              <img class="dh-item-visual" src="${item.img}" alt="${escapeAttr(item.name)}"
+                   style="transform: scaleX(${flipX});" draggable="false" />
             </div>
           `;
         }).join("");
 
-        const selectedPlaced = dh.placedItems.find(p => p.uid === state.dhSelectedUid);
-        const selectedCatalog = selectedPlaced ? getCatalogItem(selectedPlaced.itemId) : null;
+        const selectedObj = dh.placedItems.find(p => p.uid === state.dhSelectedUid);
+        const selectedItem = selectedObj ? getCatalogItem(selectedObj.itemId) : null;
 
-        const toolbarHtml = selectedPlaced && selectedCatalog
-          ? `
-            <div style="font-weight:800; color:var(--wood-deep); font-size:0.94rem;">
-              已選取：${selectedCatalog.icon} ${escapeHtml(selectedCatalog.name)}（可直接拖曳移動）
+        const controlBarHtml = selectedObj && selectedItem ? `
+          <div class="dh-control-bar">
+            <div style="font-weight:800; color:var(--wood-deep);">
+              ✨ 已選取：${escapeHtml(selectedItem.name)}
             </div>
-            <div class="dh-toolbar-controls">
-              <button class="dh-mini-btn" onclick="adjustPlacedItem('bigger')">➕ 放大</button>
-              <button class="dh-mini-btn" onclick="adjustPlacedItem('smaller')">➖ 縮小</button>
-              <button class="dh-mini-btn" onclick="adjustPlacedItem('flip')">↔️ 翻轉</button>
-              <button class="dh-mini-btn" onclick="adjustPlacedItem('front')">⬆️ 移到上層</button>
-              <button class="dh-mini-btn danger" onclick="removePlacedItem('${escapeJs(selectedPlaced.uid)}')">📦 收起來</button>
+            <div class="dh-ctrl-group">
+              <button class="dh-mini-btn" onclick="triggerToyInteraction('${selectedObj.uid}')">🎵 互動玩一下</button>
+              <button class="dh-mini-btn" onclick="adjustPlacedItem('scale', 0.14)">🔍 放大</button>
+              <button class="dh-mini-btn" onclick="adjustPlacedItem('scale', -0.14)">🔎 縮小</button>
+              <button class="dh-mini-btn" onclick="adjustPlacedItem('flip', 1)">↔️ 翻轉</button>
+              <button class="dh-mini-btn" onclick="adjustPlacedItem('front', 1)">⬆️ 移到最前</button>
+              <button class="dh-mini-btn danger" onclick="removePlacedItem('${selectedObj.uid}')">📦 收起來</button>
             </div>
-          `
-          : `
-            <div style="color:var(--text-muted); font-weight:700; font-size:0.92rem;">
-              💡 目前場景：<strong>${activeHouseObj.icon} ${escapeHtml(activeHouseObj.name)}</strong> — 點下方物品放入屋內，用手指就能自由拖曳擺放喔！
+          </div>
+        ` : `
+          <div class="dh-control-bar">
+            <div style="color:var(--text-muted); font-size:0.9rem; font-weight:700;">
+              💡 用手指拖曳家具就能擺在樓上或樓下！輕點小動物會說英文、點鋼琴會彈奏、點壁爐與檯燈會在夜晚發光喔！
             </div>
-            <div class="dh-toolbar-controls">
-              ${dh.placedItems.length > 0 ? `<button class="dh-mini-btn danger" onclick="clearAllPlacedItems()">🧹 清空重擺</button>` : ""}
-            </div>
-          `;
+            ${dh.placedItems.length > 0 ? `<button class="dh-mini-btn danger" onclick="clearAllPlacedItems()">🧹 全部收進倉庫</button>` : ""}
+          </div>
+        `;
 
-        // 我的物品欄（只顯示已擁有的）
-        const ownedCatalog = DOLLHOUSE_CATALOG.filter(item =>
+        const ownedTray = collectibles.filter(item =>
           dh.ownedItems.includes(item.id) &&
           (state.dhCategory === "all" || item.category === state.dhCategory)
         );
 
-        const invGridHtml = ownedCatalog.length > 0
-          ? ownedCatalog.map(item => {
-              if (item.category === "house") {
-                const isEquipped = dh.activeHouse === item.id;
-                return `
-                  <div class="dh-item-card owned ${isEquipped ? "equipped" : ""}">
-                    <div class="dh-card-icon">${item.icon}</div>
-                    <p class="dh-card-name">${escapeHtml(item.name)}</p>
-                    <p class="dh-card-desc">${escapeHtml(item.desc)}</p>
-                    <button class="dh-card-btn ${isEquipped ? "btn-soft" : "btn-primary"}" onclick="equipHouse('${escapeJs(item.id)}')" ${isEquipped ? "disabled" : ""}>
-                      ${isEquipped ? "✓ 使用中" : "🏡 切換這間屋"}
-                    </button>
-                  </div>
-                `;
-              } else {
-                const placedCount = dh.placedItems.filter(p => p.itemId === item.id).length;
-                return `
-                  <div class="dh-item-card owned ${placedCount > 0 ? "equipped" : ""}">
-                    <div class="dh-card-icon">${item.icon}</div>
-                    <p class="dh-card-name">${escapeHtml(item.name)}</p>
-                    <p class="dh-card-desc">${placedCount > 0 ? `已擺放 ${placedCount} 個` : escapeHtml(item.desc)}</p>
-                    <button class="dh-card-btn btn-primary" onclick="placeItemIntoRoom('${escapeJs(item.id)}')">
-                      ${placedCount > 0 ? "➕ 再放一個" : "✨ 放進娃娃屋"}
-                    </button>
-                  </div>
-                `;
-              }
-            }).join("")
-          : `<p style="color:var(--text-muted); text-align:center; padding:18px 0;">這個分類還沒有收藏喔！快去「🛍️ 星星商店」逛逛吧～</p>`;
+        const trayHtml = ownedTray.length > 0 ? ownedTray.map(item => `
+          <button class="dh-tray-item" onclick="placeItemIntoRoom('${item.id}')">
+            <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
+            <img class="dh-tray-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+            <div style="font-weight:800; font-size:0.84rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--green-deep);">＋ 放進木屋</div>
+          </button>
+        `).join("") : `
+          <div style="grid-column:1/-1; text-align:center; padding:22px; color:var(--text-muted); font-weight:700;">
+            這個分類還沒有收藏喔！快去「🎰 森林扭蛋」抽盲盒，或去「🛍️ 星星商店」挑選吧！
+          </div>
+        `;
 
         bodyHtml = `
-          <div class="dh-stage-wrap" id="dhStage" onclick="handleStageBgClick(event)">
-            ${getSceneSvg(dh.activeHouse)}
-            ${placedHtml}
+          <section class="dh-stage-card">
+            <div class="dh-stage-topbar">
+              <div style="font-weight:800; color:var(--wood-deep); font-size:1.05rem;">
+                🏡 雙層紅屋頂森林木屋（已擺放 ${dh.placedItems.length} 件）
+              </div>
+              <button class="dh-mini-btn ${state.dhNightMode ? "" : "night-btn"}" onclick="toggleDhNightMode()">
+                ${state.dhNightMode ? "☀️ 切換白天陽光" : "🌙 切換夜晚點燈"}
+              </button>
+            </div>
+            <div class="dh-stage-wrap ${state.dhNightMode ? "night-mode" : ""}" id="dhStage" onclick="handleStageBgClick(event)">
+              <img class="dh-house-bg" src="assets/dollhouse/house_villa.jpg" alt="雙層紅屋頂森林木屋" draggable="false" />
+              <div class="dh-night-overlay"></div>
+              ${placedHtml}
+            </div>
+            ${controlBarHtml}
+          </section>
+
+          <section class="dh-stage-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:1.08rem; color:var(--wood-deep);">📦 我的收藏盒（${ownedCollectibles.length} / ${collectibles.length} 件）</h3>
+            </div>
+            <div class="dh-cat-pills">${catPillsHtml}</div>
+            <div class="dh-tray-grid">${trayHtml}</div>
+          </section>
+        `;
+      } else if (state.dhTab === "gacha") {
+        const canSpin = !state.gachaSpinning && (isAdminUser() || userData.availableStars >= GACHA_COST);
+        const res = state.gachaResult;
+
+        const resultHtml = res ? `
+          <div class="gacha-result-card">
+            <span class="rarity-badge rarity-${res.item.rarity}" style="font-size:0.84rem; padding:4px 10px;">${res.item.rarity}</span>
+            <div style="font-weight:900; font-size:1.12rem; color:${res.isNew ? "var(--green-deep)" : "#8A5A00"}; margin-bottom:4px;">
+              ${res.isNew ? "🎉 恭喜轉出全新微縮收藏！" : `💛 重複收藏！${isAdminUser() ? "（測試模式）" : `已退還 ${res.refund} ⭐`}`}
+            </div>
+            <img class="gacha-result-img" src="${res.item.img}" alt="${escapeAttr(res.item.name)}" />
+            <div style="font-weight:900; font-size:1.18rem; color:var(--wood-deep);">${escapeHtml(res.item.name)}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); margin:4px 0 12px;">${escapeHtml(res.item.desc)}</div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="placeAndGoRoom('${res.item.id}')">🏡 立刻放進木屋</button>
+              <button class="btn btn-gold" style="min-height:42px; padding:8px 18px; font-size:0.94rem;" onclick="spinForestGacha()" ${canSpin ? "" : "disabled"}>🎰 再轉一次</button>
+            </div>
           </div>
-          <div class="dh-toolbar">${toolbarHtml}</div>
-          <h3 style="margin:6px 0 10px; font-size:1.1rem; color:var(--wood-deep);">📦 我的收藏物品欄（共 ${dh.ownedItems.length} 件）</h3>
-          <div class="dh-cat-pills">${catPillsHtml}</div>
-          <div class="dh-grid">${invGridHtml}</div>
+        ` : "";
+
+        bodyHtml = `
+          <section class="gacha-panel">
+            <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機</h2>
+            <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">
+              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，有機會轉出小動物、古典鋼琴與隱藏版 SSR 搖搖木馬！抽到重複會自動退還 ${GACHA_DUP_REFUND} ⭐。
+            </p>
+            <div class="gacha-odds-row">
+              <span class="rarity-badge rarity-N" style="position:static;">N 經典家具 62%</span>
+              <span class="rarity-badge rarity-R" style="position:static;">R 角色 / 野餐車 30%</span>
+              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 隱藏版 8%</span>
+            </div>
+            <div style="font-weight:800; color:var(--green-deep); font-size:0.94rem; margin-bottom:6px;">
+              📖 圖鑑進度：已收集 ${ownedCollectibles.length} / ${collectibles.length} 件
+            </div>
+            <div class="gacha-stage">
+              <img class="gacha-machine-img ${state.gachaSpinning ? "shaking" : ""}" src="${GACHA_MACHINE_IMG}" alt="森林樹樁扭蛋機" />
+              ${state.gachaSpinning ? `<div class="gacha-capsule-pop">🔮✨</div>` : ""}
+            </div>
+            <button class="btn btn-pink" style="font-size:1.08rem; padding:12px 28px;" onclick="spinForestGacha()" ${canSpin ? "" : "disabled"}>
+              ${state.gachaSpinning ? "✨ 扭蛋滾出來囉..." : (isAdminUser() ? "🪙 轉動森林扭蛋（免費測試）" : `🪙 投入 ${GACHA_COST} ⭐ 轉動扭蛋！`)}
+            </button>
+            ${!isAdminUser() && userData.availableStars < GACHA_COST ? `
+              <div style="margin-top:8px; color:#A63B50; font-weight:700; font-size:0.9rem;">
+                還差 ${formatStars(GACHA_COST - userData.availableStars)} ⭐ 就能轉一次囉，去闖關賺星星吧！
+              </div>
+            ` : ""}
+            ${resultHtml}
+          </section>
         `;
       } else {
-        // 🛍️ 星星商店
-        const shopItems = DOLLHOUSE_CATALOG.filter(item =>
+        const shopItems = collectibles.filter(item =>
           state.dhCategory === "all" || item.category === state.dhCategory
         );
 
-        const shopGridHtml = shopItems.map(item => {
+        const shopHtml = shopItems.map(item => {
           const isOwned = dh.ownedItems.includes(item.id);
           const canAfford = isAdminUser() || userData.availableStars >= item.price;
           return `
-            <div class="dh-item-card ${isOwned ? "owned" : ""}">
-              <div class="dh-card-icon">${item.icon}</div>
-              <p class="dh-card-name">${escapeHtml(item.name)}</p>
-              <p class="dh-card-desc">${escapeHtml(item.desc)}</p>
-              <div class="dh-price-tag">${item.price === 0 ? "🎁 免費贈送" : `⭐ ${item.price} 顆星`}</div>
-              ${
-                isOwned
-                  ? `<button class="dh-card-btn btn-soft" onclick="switchDhTab('room')">✓ 已擁有（去佈置）</button>`
-                  : `<button class="dh-card-btn ${canAfford ? "btn-gold" : "btn-soft"}" onclick="buyDollhouseItem('${escapeJs(item.id)}')" ${canAfford ? "" : "disabled"}>
-                      ${canAfford ? "🛍️ 星星兌換" : `還差 ${formatStars(item.price - userData.availableStars)} ⭐`}
-                    </button>`
-              }
+            <div class="dh-shop-card ${isOwned ? "owned" : ""}">
+              <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
+              <img class="dh-shop-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+              <div style="font-weight:800; font-size:1rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted); min-height:2.4em;">${escapeHtml(item.desc)}</div>
+              ${isOwned ? `
+                <button class="btn btn-wood" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.88rem;" onclick="placeAndGoRoom('${item.id}')">✅ 已擁有 · 放進木屋</button>
+              ` : `
+                <button class="btn ${canAfford ? "btn-gold" : "btn-wood"}" style="width:100%; min-height:40px; padding:7px 10px; font-size:0.9rem;"
+                        onclick="buyDollhouseItem('${item.id}')" ${canAfford ? "" : "disabled"}>
+                  ${isAdminUser() ? `⭐ ${item.price} 直接領取` : (canAfford ? `⭐ ${item.price} 直接購買` : `⭐ ${item.price}（星星不足）`)}
+                </button>
+              `}
             </div>
           `;
         }).join("");
 
         bodyHtml = `
-          <div class="dh-cat-pills">${catPillsHtml}</div>
-          <div class="dh-grid">${shopGridHtml}</div>
+          <section class="dh-stage-card">
+            <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--wood-deep);">🛍️ 森林微縮直購商店</h3>
+            <p style="margin:0 0 12px; color:var(--text-muted); font-size:0.9rem;">
+              喜歡哪一件也可以直接存星星買回家！（想試手氣省星星的話，可以去「🎰 森林扭蛋」只要 ${GACHA_COST} ⭐ 喔！）
+            </p>
+            <div class="dh-cat-pills">${catPillsHtml}</div>
+            <div class="dh-shop-grid">${shopHtml}</div>
+          </section>
         `;
       }
 
       root.innerHTML = `
-        <section class="card">
+        <div class="dh-header-bar">
           <div class="dh-tabs">
-            <div class="dh-tab-group">
-              <button class="dh-tab-btn ${state.dhTab === "room" ? "active" : ""}" onclick="switchDhTab('room')">🎨 佈置娃娃屋</button>
-              <button class="dh-tab-btn ${state.dhTab === "shop" ? "active" : ""}" onclick="switchDhTab('shop')">🛍️ 星星商店</button>
-            </div>
-            <div class="dh-wallet-box">
-              <span>💰 可用星星：<strong>${formatAvailableStars(userData.availableStars)} ⭐</strong></span>
-              <span style="opacity:0.45;">|</span>
-              <span>🏆 總累積：${formatStars(userData.totalStars)} ⭐</span>
-            </div>
+            <button class="dh-tab-btn ${state.dhTab === "room" ? "active" : ""}" onclick="switchDhTab('room')">🏡 佈置木屋</button>
+            <button class="dh-tab-btn gacha-tab ${state.dhTab === "gacha" ? "active" : ""}" onclick="switchDhTab('gacha')">🎰 森林扭蛋</button>
+            <button class="dh-tab-btn ${state.dhTab === "shop" ? "active" : ""}" onclick="switchDhTab('shop')">🛍️ 星星商店</button>
           </div>
-          ${toastHtml}
-          ${bodyHtml}
-        </section>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill-badge" style="background:var(--gold-soft); border-color:var(--gold); color:#7A4E00;">
+              💰 可用：${availText} ⭐${isAdminUser() ? "（測試模式）" : ""}
+            </span>
+            <button class="btn btn-wood" style="min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="returnToMenu()">← 回學習選單</button>
+          </div>
+        </div>
+        ${toastHtml}
+        ${bodyHtml}
       `;
     }
 
     function switchDhTab(tab) {
       state.dhTab = tab;
-      state.dhSelectedUid = null;
       state.dhToast = "";
       render();
     }
 
-    function setDhCategory(catId) {
-      state.dhCategory = catId;
+    function setDhCategory(cat) {
+      state.dhCategory = cat;
       render();
+    }
+
+    function toggleDhNightMode() {
+      state.dhNightMode = !state.dhNightMode;
+      playSuccessSound();
+      render();
+    }
+
+    function spinForestGacha() {
+      if (state.gachaSpinning) return;
+      const userData = loadUserData();
+      if (!isAdminUser() && userData.availableStars < GACHA_COST) {
+        playGentleWrongSound();
+        state.dhToast = `星星還不夠喔！轉一次需要 ${GACHA_COST} ⭐。`;
+        state.dhToastType = "warn";
+        render();
+        return;
+      }
+
+      if (!isAdminUser()) {
+        userData.availableStars = roundStars(userData.availableStars - GACHA_COST);
+        saveUserData(userData);
+      }
+
+      state.gachaSpinning = true;
+      state.gachaResult = null;
+      state.dhToast = "";
+      playGachaSpinSound();
+      render();
+
+      setTimeout(() => {
+        const roll = Math.random();
+        let targetRarity = "N";
+        if (roll < 0.08) targetRarity = "SSR";
+        else if (roll < 0.38) targetRarity = "R";
+
+        const pool = getCollectibleItems().filter(it => it.rarity === targetRarity);
+        const chosen = pool[Math.floor(Math.random() * pool.length)] || getCollectibleItems()[0];
+
+        const latestData = loadUserData();
+        const isNew = !latestData.dollhouse.ownedItems.includes(chosen.id);
+        let refund = 0;
+
+        if (isNew) {
+          latestData.dollhouse.ownedItems.push(chosen.id);
+          playFanfareSound();
+        } else {
+          refund = GACHA_DUP_REFUND;
+          if (!isAdminUser()) {
+            latestData.availableStars = roundStars(latestData.availableStars + refund);
+          }
+          playSuccessSound();
+        }
+        saveUserData(latestData);
+
+        state.gachaSpinning = false;
+        state.gachaResult = { item: chosen, isNew, refund };
+        render();
+      }, 1100);
     }
 
     function buyDollhouseItem(itemId) {
@@ -3021,7 +3395,7 @@
       if (!isAdminUser()) {
         if (userData.availableStars < item.price) {
           playGentleWrongSound();
-          state.dhToast = `🐰 星星還差一點點喔！繼續闖關就能換到「${item.name}」了！`;
+          state.dhToast = "星星還不夠喔，再去闖關多賺一點星星吧！";
           state.dhToastType = "warn";
           render();
           return;
@@ -3029,52 +3403,44 @@
         userData.availableStars = roundStars(userData.availableStars - item.price);
       }
       dh.ownedItems.push(itemId);
-      if (item.category === "house") {
-        dh.activeHouse = itemId;
-      }
       saveUserData(userData);
       playFanfareSound();
-      showStarBurst(`🎉 獲得 ${item.icon}`);
-      state.dhToast = `🎉 兌換成功！「${item.icon} ${item.name}」已經放進妳的收藏囉，點上方「🎨 佈置娃娃屋」就可以擺出來玩！`;
+      state.dhToast = isAdminUser()
+        ? `🎉 測試領取「${item.name}」成功！可以放進森林木屋佈置囉！`
+        : `🎉 買到「${item.name}」囉！快放進森林木屋佈置吧！`;
       state.dhToastType = "good";
       render();
     }
 
-    function equipHouse(houseId) {
-      const userData = loadUserData();
-      if (!userData.dollhouse.ownedItems.includes(houseId)) return;
-      userData.dollhouse.activeHouse = houseId;
-      saveUserData(userData);
-      playSuccessSound();
-      const item = getCatalogItem(houseId);
-      state.dhToast = `🏡 已切換成「${item ? item.name : ""}」！`;
-      state.dhToastType = "good";
-      render();
+    function placeAndGoRoom(itemId) {
+      state.dhTab = "room";
+      placeItemIntoRoom(itemId);
     }
 
     function placeItemIntoRoom(itemId) {
       const item = getCatalogItem(itemId);
-      if (!item) return;
+      if (!item || item.category === "house") return;
       const userData = loadUserData();
       const dh = userData.dollhouse;
       if (!dh.ownedItems.includes(itemId)) return;
 
-      const maxZ = dh.placedItems.reduce((m, p) => Math.max(m, p.z || 10), 10);
       const uid = "p_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-      // 隨機微調初始落點，避免全部疊在同一格
-      const x = Math.round(35 + Math.random() * 30);
-      const y = Math.round(52 + Math.random() * 24);
-      dh.placedItems.push({ uid, itemId, x, y, scale: 1, flip: false, z: maxZ + 1 });
+      // 預設隨機放在一樓或二樓地板附近
+      const isUpstairs = Math.random() < 0.4;
+      const x = isUpstairs ? Math.round(24 + Math.random() * 34) : Math.round(22 + Math.random() * 44);
+      const y = isUpstairs ? Math.round(41 + Math.random() * 4) : Math.round(78 + Math.random() * 12);
+
+      dh.placedItems.push({ uid, itemId, x, y, scale: 1, flip: false, zOffset: 0 });
       saveUserData(userData);
       state.dhSelectedUid = uid;
-      state.dhToast = `✨ 已放入「${item.icon} ${item.name}」，用手指拖曳就能調整位置喔！`;
+      state.dhToast = `✨ 已把「${item.name}」放進木屋！可以直接拖曳擺放或輕點互動喔！`;
       state.dhToastType = "good";
       playSuccessSound();
       render();
     }
 
     function handleStageBgClick(event) {
-      if (event.target.id === "dhStage") {
+      if (event.target.id === "dhStage" || event.target.classList.contains("dh-house-bg")) {
         if (state.dhSelectedUid) {
           state.dhSelectedUid = null;
           render();
@@ -3082,22 +3448,19 @@
       }
     }
 
-    function adjustPlacedItem(action) {
+    function adjustPlacedItem(action, val) {
       if (!state.dhSelectedUid) return;
       const userData = loadUserData();
       const dh = userData.dollhouse;
       const target = dh.placedItems.find(p => p.uid === state.dhSelectedUid);
       if (!target) return;
 
-      if (action === "bigger") {
-        target.scale = Math.min(2.0, roundStars((target.scale || 1) + 0.2));
-      } else if (action === "smaller") {
-        target.scale = Math.max(0.6, roundStars((target.scale || 1) - 0.2));
+      if (action === "scale") {
+        target.scale = Math.max(0.6, Math.min(1.8, Number(((target.scale || 1) + val).toFixed(2))));
       } else if (action === "flip") {
         target.flip = !target.flip;
       } else if (action === "front") {
-        const maxZ = dh.placedItems.reduce((m, p) => Math.max(m, p.z || 10), 10);
-        target.z = maxZ + 1;
+        target.zOffset = (target.zOffset || 0) + 200;
       }
       saveUserData(userData);
       render();
@@ -3106,72 +3469,128 @@
     function removePlacedItem(uid) {
       const userData = loadUserData();
       userData.dollhouse.placedItems = userData.dollhouse.placedItems.filter(p => p.uid !== uid);
-      saveUserData(userData);
       if (state.dhSelectedUid === uid) state.dhSelectedUid = null;
-      state.dhToast = "📦 已收進物品欄，隨時可以再擺出來！";
-      state.dhToastType = "good";
+      saveUserData(userData);
       render();
     }
 
     function clearAllPlacedItems() {
-      if (!confirm("確定要把場景裡的所有擺設都先收進物品欄嗎？（不會失去任何已買的物品喔！）")) return;
+      if (!confirm("確定要把木屋裡所有擺設先收進收藏盒嗎？（不會刪除已買的物品喔！）")) return;
       const userData = loadUserData();
       userData.dollhouse.placedItems = [];
-      saveUserData(userData);
       state.dhSelectedUid = null;
-      state.dhToast = "🧹 已經清空場景，可以重新自由佈置囉！";
-      state.dhToastType = "good";
+      saveUserData(userData);
       render();
     }
 
-    // 拖曳擺設（Pointer Events：iPad 觸控、手機、滑鼠全相容）
-    let dragCtx = null;
+    function spawnItemFxBubble(uid, text, animClass) {
+      const el = document.getElementById("dh-item-" + uid);
+      if (!el) return;
+      if (animClass) {
+        el.classList.remove("anim-jump", "anim-rock", "anim-wiggle");
+        void el.offsetWidth;
+        el.classList.add(animClass);
+      }
+      const bubble = document.createElement("div");
+      bubble.className = "dh-fx-bubble";
+      bubble.textContent = text;
+      el.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 1950);
+    }
+
+    function triggerToyInteraction(uid) {
+      const userData = loadUserData();
+      const placed = userData.dollhouse.placedItems.find(p => p.uid === uid);
+      if (!placed) return;
+      const item = getCatalogItem(placed.itemId);
+      if (!item) return;
+
+      if (item.interact === "animal") {
+        const list = item.greetings || ["Hello!"];
+        const msg = list[Math.floor(Math.random() * list.length)];
+        spawnItemFxBubble(uid, "❤️ " + msg, "anim-jump");
+        speakText(msg, "en-US");
+      } else if (item.interact === "piano") {
+        spawnItemFxBubble(uid, "🎵 Do Re Mi ♪ ✨", "anim-wiggle");
+        playPianoMelody();
+      } else if (item.interact === "car") {
+        spawnItemFxBubble(uid, "🚗 Beep Beep! Picnic time!", "anim-wiggle");
+        playHornSound();
+      } else if (item.interact === "rock") {
+        spawnItemFxBubble(uid, "✨ 夢幻搖搖木馬 ♪", "anim-rock");
+        playFanfareSound();
+      } else if (item.interact === "bubbles") {
+        spawnItemFxBubble(uid, "🫧 泡泡香香浴 ✨", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "tea") {
+        spawnItemFxBubble(uid, "🍓 草莓下午茶時間 ☕", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "light") {
+        spawnItemFxBubble(uid, state.dhNightMode ? "✨ 暖暖燈光照亮木屋！" : "💡 試試切換夜晚點燈喔！", "anim-wiggle");
+        playSuccessSound();
+      } else {
+        spawnItemFxBubble(uid, "✨ 好溫馨！", "anim-jump");
+        playSuccessSound();
+      }
+    }
 
     function startDragPlacedItem(event, uid) {
+      event.preventDefault();
       event.stopPropagation();
+      const stage = document.getElementById("dhStage");
       const el = event.currentTarget;
-      const stageEl = document.getElementById("dhStage");
-      if (!stageEl || !el) return;
+      if (!stage || !el) return;
 
-      if (state.dhSelectedUid !== uid) {
-        state.dhSelectedUid = uid;
-        document.querySelectorAll(".dh-placed-item.selected").forEach(node => node.classList.remove("selected"));
-        el.classList.add("selected");
-      }
+      const startClientX = event.clientX;
+      const startClientY = event.clientY;
+      let moved = false;
 
-      const rect = stageEl.getBoundingClientRect();
-      dragCtx = { uid, el, rect, moved: false };
+      const userData = loadUserData();
+      const target = userData.dollhouse.placedItems.find(p => p.uid === uid);
+      if (!target) return;
+      const item = getCatalogItem(target.itemId);
 
-      if (el.setPointerCapture) {
-        try { el.setPointerCapture(event.pointerId); } catch (e) {}
-      }
+      const rect = stage.getBoundingClientRect();
+      let curX = target.x;
+      let curY = target.y;
 
-      const onMove = (ev) => {
-        if (!dragCtx) return;
-        dragCtx.moved = true;
-        const pctX = Math.max(5, Math.min(95, ((ev.clientX - dragCtx.rect.left) / dragCtx.rect.width) * 100));
-        const pctY = Math.max(8, Math.min(94, ((ev.clientY - dragCtx.rect.top) / dragCtx.rect.height) * 100));
-        dragCtx.el.style.left = pctX.toFixed(1) + "%";
-        dragCtx.el.style.top = pctY.toFixed(1) + "%";
-        dragCtx.lastX = Number(pctX.toFixed(1));
-        dragCtx.lastY = Number(pctY.toFixed(1));
+      const onMove = (e) => {
+        if (Math.hypot(e.clientX - startClientX, e.clientY - startClientY) > 6) {
+          moved = true;
+        }
+        const nx = ((e.clientX - rect.left) / rect.width) * 100;
+        const ny = ((e.clientY - rect.top) / rect.height) * 100;
+        curX = Math.max(8, Math.min(92, Number(nx.toFixed(1))));
+        curY = Math.max(20, Math.min(96, Number(ny.toFixed(1))));
+        el.style.left = curX + "%";
+        el.style.top = curY + "%";
+        // 即時更新 2.5D 景深縮放與 z-index
+        const floorProgress = curY < 48 ? Math.max(0, Math.min(1, (curY - 16) / 30)) : Math.max(0, Math.min(1, (curY - 52) / 40));
+        const depthFactor = 0.88 + floorProgress * 0.22;
+        const baseW = (item && item.baseW) || 15;
+        el.style.width = (baseW * (target.scale || 1) * depthFactor).toFixed(2) + "%";
+        el.style.zIndex = String(Math.round(curY * 10) + (target.zOffset || 0));
       };
 
       const onUp = () => {
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
         window.removeEventListener("pointercancel", onUp);
-        if (dragCtx && dragCtx.moved && typeof dragCtx.lastX === "number") {
-          const userData = loadUserData();
-          const target = userData.dollhouse.placedItems.find(p => p.uid === dragCtx.uid);
-          if (target) {
-            target.x = dragCtx.lastX;
-            target.y = dragCtx.lastY;
-            saveUserData(userData);
-          }
+
+        const latestData = loadUserData();
+        const latestTarget = latestData.dollhouse.placedItems.find(p => p.uid === uid);
+        if (latestTarget && moved) {
+          latestTarget.x = curX;
+          latestTarget.y = curY;
+          saveUserData(latestData);
         }
-        dragCtx = null;
+        const wasSelected = state.dhSelectedUid === uid;
+        state.dhSelectedUid = uid;
         render();
+        if (!moved) {
+          // 輕點觸發活玩具互動！
+          setTimeout(() => triggerToyInteraction(uid), 30);
+        }
       };
 
       window.addEventListener("pointermove", onMove);
@@ -3179,9 +3598,6 @@
       window.addEventListener("pointercancel", onUp);
     }
 
-    // =========================================================================
-    // 關卡外框與各關邏輯
-    // =========================================================================
     function renderStageShell(root) {
       const stage = state.activeStages[state.stageIdx];
       const pct = Math.round(((state.stageIdx) / state.activeStages.length) * 100);
