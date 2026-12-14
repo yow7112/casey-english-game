@@ -1601,24 +1601,25 @@
 
     .gacha-pool-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-      gap: 8px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
       padding-top: 14px;
       border-top: 1.5px dashed var(--wood-light);
     }
 
     .gacha-pool-chip {
       background: #fff;
-      border: 1.5px solid var(--wood-light);
-      border-radius: 14px;
-      padding: 8px 6px;
+      border: 2px solid var(--wood-light);
+      border-radius: 16px;
+      padding: 10px 8px;
       text-align: center;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 5px;
     }
 
     .gacha-pool-chip.owned {
@@ -1626,14 +1627,11 @@
       border-color: var(--green-mint);
     }
 
-    .gacha-pool-chip.locked img {
-      filter: brightness(0.28) opacity(0.35);
-    }
-
     .gacha-pool-thumb {
-      width: 54px;
-      height: 54px;
+      width: 78px;
+      height: 78px;
       object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(93, 58, 36, 0.18));
     }
 
     .shop-exclusive-note {
@@ -2158,6 +2156,100 @@
         desc: "弧形原木支架、薄荷條紋流蘇棉布與碎花抱枕的午睡吊床"
       },
       {
+        id: "furn_tree_playground",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "森林大樹屋溜滑梯與鞦韆",
+        img: "assets/dollhouse/furn_tree_playground.png",
+        icon: "🛝",
+        price: 95,
+        baseW: 24,
+        interact: "playground",
+        desc: "橡實屋頂樹幹瞭望台、木質溜滑梯、繩索輪胎鞦韆與小鳥屋！"
+      },
+      {
+        id: "furn_playground_seesaw",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "原木蹺蹺板與橡實搖搖樂",
+        img: "assets/dollhouse/furn_playground_seesaw.png",
+        icon: "⚖️",
+        price: 75,
+        baseW: 22,
+        interact: "seesaw",
+        desc: "碎花軟墊原木蹺蹺板與可愛彈簧橡實搖搖樂"
+      },
+      {
+        id: "furn_school_desk",
+        source: "shop",
+        category: "furniture",
+        rarity: "N",
+        name: "原木雙人小課桌椅組",
+        img: "assets/dollhouse/furn_school_desk.png",
+        icon: "🎒",
+        price: 65,
+        baseW: 19,
+        interact: "study",
+        desc: "附地球儀、開卷繪本、黃銅手鈴與兩側懸掛小書包的雙人課桌椅"
+      },
+      {
+        id: "furn_toy_corner",
+        source: "shop",
+        category: "furniture",
+        rarity: "N",
+        name: "幼兒園玩具角與積木櫃",
+        img: "assets/dollhouse/furn_toy_corner.png",
+        icon: "🧸",
+        price: 70,
+        baseW: 20,
+        interact: "toycorner",
+        desc: "實木玩具櫃、彩色積木、木頭小火車軌道、泰迪熊與塗鴉黑板"
+      },
+      {
+        id: "furn_christmas_tree",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "夢幻璀璨聖誕樹組",
+        img: "assets/dollhouse/furn_christmas_tree.png",
+        icon: "🎄",
+        price: 90,
+        baseW: 21,
+        interact: "xmastree",
+        isLight: true,
+        desc: "綴滿薑餅人、糖果棒與金星頂飾的聖誕樹，樹下還繞著小火車！"
+      },
+      {
+        id: "furn_winter_fireplace",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "聖誕壁爐與長襪角落",
+        img: "assets/dollhouse/furn_winter_fireplace.png",
+        icon: "🧦",
+        price: 85,
+        baseW: 20,
+        interact: "light",
+        isLight: true,
+        desc: "掛滿針織聖誕襪、松針花環與柴火籃的暖暖紅磚壁爐（夜晚會發光）"
+      },
+      {
+        id: "furn_hot_cocoa_cart",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "聖誕熱可可與薑餅推車",
+        img: "assets/dollhouse/furn_hot_cocoa_cart.png",
+        icon: "☕",
+        price: 85,
+        baseW: 21,
+        interact: "cocoa",
+        isLight: true,
+        desc: "紅白條紋布棚歐式推車，附熱可可壺、薑餅人玻璃櫃與發光小提燈！"
+      },
+      {
         id: "dec_teaset",
         source: "shop",
         category: "decor",
@@ -2183,6 +2275,47 @@
         interact: "light",
         isLight: true,
         desc: "夜晚點燈模式會散發柔和暖黃光暈的百褶燈"
+      },
+      {
+        id: "dec_sandbox_toys",
+        source: "shop",
+        category: "decor",
+        rarity: "N",
+        name: "原木沙坑與玩沙玩具組",
+        img: "assets/dollhouse/dec_sandbox_toys.png",
+        icon: "🏖️",
+        price: 45,
+        baseW: 20,
+        interact: "sandbox",
+        desc: "圓木圍欄、條紋遮陽小傘、迷你沙堡與全套小水桶鏟子玩具"
+      },
+      {
+        id: "dec_snow_snowman",
+        source: "shop",
+        category: "decor",
+        rarity: "N",
+        name: "森林雪人與冬日玩雪組",
+        img: "assets/dollhouse/dec_snow_snowman.png",
+        icon: "⛄",
+        price: 55,
+        baseW: 22,
+        interact: "snowman",
+        isLight: true,
+        desc: "戴高禮帽與紅綠圍巾的可愛雪人、積雪長椅、小雪橇與紅雀"
+      },
+      {
+        id: "dec_christmas_feast",
+        source: "shop",
+        category: "decor",
+        rarity: "R",
+        name: "聖誕大餐派對餐桌",
+        img: "assets/dollhouse/dec_christmas_feast.png",
+        icon: "🦃",
+        price: 80,
+        baseW: 23,
+        interact: "feast",
+        isLight: true,
+        desc: "鋪上冬青刺繡桌巾，擺滿金黃烤火雞、樹幹蛋糕與燭台的派對餐桌"
       },
 
       // =====================================================================
@@ -2688,6 +2821,168 @@
         interact: "telescope",
         isLight: true,
         desc: "【第六彈隱藏版 SSR】紅木三腳架黃銅望遠鏡、星象圖與發光小提燈！"
+      },
+      {
+        id: "char_owl_teacher",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "貓頭鷹校長老師",
+        img: "assets/dollhouse/char_owl_teacher.png",
+        icon: "🦉",
+        price: 0,
+        baseW: 12,
+        interact: "animal",
+        greetings: [
+          "Hoo-hoo! Welcome to Forest Acorn School!",
+          "Let's read an English storybook together!",
+          "You are such a wonderful student!"
+        ],
+        desc: "戴著金絲眼鏡、穿英倫呢絨背心與燈芯絨褲、手捧故事書的貓頭鷹老師"
+      },
+      {
+        id: "char_duckling_twins",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "小黃鴨雙胞胎推車",
+        img: "assets/dollhouse/char_duckling_twins.png",
+        icon: "🐤",
+        price: 0,
+        baseW: 13.5,
+        interact: "animal",
+        greetings: [
+          "Quack, quack! We love our woven stroller!",
+          "Good job earning shiny stars today!",
+          "Let's go to the playground together!"
+        ],
+        desc: "穿著水手領與蕾絲碎花圍兜、並肩坐在藤編雙人推車裡的小黃鴨雙胞胎"
+      },
+      {
+        id: "char_fawn_nursery",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "梅花鹿幼兒園寶寶",
+        img: "assets/dollhouse/char_fawn_nursery.png",
+        icon: "🦌",
+        price: 0,
+        baseW: 11,
+        interact: "animal",
+        greetings: [
+          "Hi! Look at my yellow kindergarten hat!",
+          "I brought my water bottle and blue bag!",
+          "Yay! Time for recess and English games!"
+        ],
+        desc: "戴著鵝黃幼兒帽、背藍色斜背包並拿著小水壺的梅花鹿幼兒園寶寶"
+      },
+      {
+        id: "veh_acorn_schoolbus",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "R",
+        name: "橡實幼兒園校車",
+        img: "assets/dollhouse/veh_acorn_schoolbus.png",
+        icon: "🚌",
+        price: 0,
+        baseW: 24,
+        interact: "bus",
+        desc: "大橡實果蓋車頂、暖黃奶油車身與花朵輪圈的森林幼兒園校車"
+      },
+      {
+        id: "veh_nursery_train",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "橡實遊園小火車",
+        img: "assets/dollhouse/veh_nursery_train.png",
+        icon: "🚂",
+        price: 0,
+        baseW: 28,
+        interact: "train",
+        desc: "【第七彈隱藏版 SSR】橡實蓋火車頭與兩節果殼車廂、花朵輪與彩旗的遊園小火車！"
+      },
+      {
+        id: "char_reindeer_santa",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "聖誕馴鹿爸爸",
+        img: "assets/dollhouse/char_reindeer_santa.png",
+        icon: "🦌",
+        price: 0,
+        baseW: 12.5,
+        interact: "animal",
+        greetings: [
+          "Ho, ho, ho! Merry Christmas, my friend!",
+          "I brought a big bag of presents for you!",
+          "Ring the golden bell for holiday cheer!"
+        ],
+        desc: "穿著金邊紅絲絨聖誕裝、背著禮物布袋與金色搖鈴的聖誕馴鹿爸爸"
+      },
+      {
+        id: "char_husky_winter",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "哈士奇雪橇寶寶",
+        img: "assets/dollhouse/char_husky_winter.png",
+        icon: "🐺",
+        price: 0,
+        baseW: 12.5,
+        interact: "animal",
+        greetings: [
+          "Woof! Let's ride the wooden sled in the snow!",
+          "My red knit hat keeps my ears super warm!",
+          "Happy winter holidays!"
+        ],
+        desc: "戴著紅白雪花針織毛帽與圍巾、坐在復古彎木雪橇上的哈士奇寶寶"
+      },
+      {
+        id: "char_snowrabbit_caroler",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "雪兔聖誕頌歌歌手",
+        img: "assets/dollhouse/char_snowrabbit_caroler.png",
+        icon: "🐰",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "We wish you a Merry Christmas!",
+          "Let's sing festive English carols together!",
+          "Do you like my fluffy red earmuffs?"
+        ],
+        desc: "戴紅絨毛耳罩、穿墨綠毛領斗篷與蘇格蘭格紋裙、手捧樂譜的雪兔歌手"
+      },
+      {
+        id: "veh_santa_sleigh",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "聖誕老人馴鹿雪橇車",
+        img: "assets/dollhouse/veh_santa_sleigh.png",
+        icon: "🛷",
+        price: 0,
+        baseW: 27,
+        interact: "sleigh",
+        isLight: true,
+        desc: "【第八彈隱藏版 SSR】紅金雕花皇家雪橇，載滿禮物盒、泰迪熊與發光提燈！"
+      },
+      {
+        id: "dec_christmas_snowglobe",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "聖誕飄雪發光音樂水晶球",
+        img: "assets/dollhouse/dec_christmas_snowglobe.png",
+        icon: "🔮",
+        price: 0,
+        baseW: 16,
+        interact: "snowglobe",
+        isLight: true,
+        desc: "【第八彈隱藏版 SSR】雕花發條音樂底座、微型雪地小屋與小動物的飄雪水晶球！"
       }
     ];
 
@@ -3312,6 +3607,67 @@
           osc.start(t);
           osc.stop(t + 0.48);
         });
+      } catch (e) {}
+    }
+
+    function playTrainWhistle() {
+      try {
+        const ctx = getAudioCtx();
+        [0, 0.24].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = ctx.currentTime + offset;
+          osc.frequency.setValueAtTime(idx === 0 ? 523.25 : 659.25, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function playJingleBells() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+        const times = [0, 0.14, 0.28, 0.52, 0.66, 0.80, 1.04, 1.18, 1.32, 1.46, 1.60];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t = ctx.currentTime + times[i];
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.2);
+        });
+      } catch (e) {}
+    }
+
+    function playPlaygroundSlide() {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const t = ctx.currentTime;
+        osc.frequency.setValueAtTime(783.99, t);
+        osc.frequency.exponentialRampToValueAtTime(392.0, t + 0.35);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.13, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.4);
       } catch (e) {}
     }
 
@@ -4383,13 +4739,16 @@
         const poolPreviewHtml = gachaPool.map(it => {
           const isOwned = dh.ownedItems.includes(it.id);
           return `
-            <div class="gacha-pool-chip ${isOwned ? "owned" : "locked"}" title="${escapeAttr(it.name)}">
-              <span class="rarity-badge rarity-${it.rarity}" style="top:4px; right:4px; font-size:0.65rem; padding:1px 5px;">${it.rarity}</span>
+            <div class="gacha-pool-chip ${isOwned ? "owned" : ""}" title="${escapeAttr(it.desc)}">
+              <span class="rarity-badge rarity-${it.rarity}" style="top:6px; right:6px; font-size:0.68rem; padding:2px 6px;">${it.rarity}</span>
               <img class="gacha-pool-thumb" src="${it.img}" alt="${escapeAttr(it.name)}" />
-              <div style="font-size:0.74rem; font-weight:800; color:${isOwned ? "var(--wood-deep)" : "var(--text-muted)"}; line-height:1.2;">
-                ${isOwned ? escapeHtml(it.name) : "？？？"}
+              <div style="font-size:0.84rem; font-weight:800; color:var(--wood-deep); line-height:1.25;">
+                ${escapeHtml(it.name)}
               </div>
-              <div style="font-size:0.68rem; font-weight:800; color:${isOwned ? "var(--green-deep)" : "#A68A72"};">
+              <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                ${escapeHtml(it.desc)}
+              </div>
+              <div style="font-size:0.74rem; font-weight:800; padding:2px 8px; border-radius:999px; background:${isOwned ? "var(--green-soft)" : "#FFF6DC"}; color:${isOwned ? "var(--green-deep)" : "#8A5A00"};">
                 ${isOwned ? "✓ 已收集" : "未獲得"}
               </div>
             </div>
@@ -4400,12 +4759,12 @@
           <section class="gacha-panel">
             <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機（限定盲盒）</h2>
             <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">
-              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>19 位森林夥伴、復古車具與 6 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
+              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>25 位森林夥伴、復古車具與 9 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
             </p>
             <div class="gacha-odds-row">
               <span class="rarity-badge rarity-N" style="position:static;">N 森林夥伴 / 腳踏車 55%</span>
               <span class="rarity-badge rarity-R" style="position:static;">R 稀有夥伴 / 野餐車 35%</span>
-              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 6 款夢幻隱藏版（含星空望遠鏡）10%</span>
+              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 9 款夢幻隱藏版（含遊園小火車／聖誕雪橇／水晶球）10%</span>
             </div>
             <div style="font-weight:800; color:var(--green-deep); font-size:0.95rem; margin-bottom:4px;">
               📖 扭蛋限定圖鑑：已收集 ${ownedGacha.length} / ${gachaPool.length} 件
@@ -4477,7 +4836,7 @@
               這裡專賣「房子場景、經典家具與居家小物」，存夠星星就能直接帶回家佈置！
             </p>
             <div class="shop-exclusive-note">
-              <span>🐰 想要 19 位森林夥伴、獨木舟與 6 款 SSR 隱藏版嗎？它們是「森林扭蛋」限定喔！</span>
+              <span>🐰 想要 25 位森林夥伴、遊園小火車與 9 款 SSR 隱藏版嗎？它們是「森林扭蛋」限定喔！</span>
               <button class="dh-mini-btn" onclick="switchDhTab('gacha')">🎰 前往扭蛋機 →</button>
             </div>
             <div class="dh-cat-pills">${shopCatPillsHtml}</div>
@@ -4849,6 +5208,39 @@
       } else if (item.interact === "telescope") {
         spawnItemFxBubble(uid, "🔭 哇！看到閃閃發亮的星座了！✨", "anim-jump");
         playStarryChime();
+      } else if (item.interact === "playground") {
+        spawnItemFxBubble(uid, "🛝 溜滑梯咻～再盪個輪胎鞦韆！", "anim-jump");
+        playPlaygroundSlide();
+      } else if (item.interact === "seesaw") {
+        spawnItemFxBubble(uid, "⚖️ 一上一下蹺蹺板真好玩！", "anim-rock");
+        playSuccessSound();
+      } else if (item.interact === "toycorner") {
+        spawnItemFxBubble(uid, "🧸 一起堆積木、畫黑板學 ABC！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "sandbox") {
+        spawnItemFxBubble(uid, "🏖️ 堆出一座漂亮的沙堡囉！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "train") {
+        spawnItemFxBubble(uid, "🚂 嗚嗚～橡實遊園小火車出發囉！", "anim-wiggle");
+        playTrainWhistle();
+      } else if (item.interact === "xmastree") {
+        spawnItemFxBubble(uid, "🎄 Merry Christmas! 聖誕樹閃閃發光 ✨", "anim-wiggle");
+        playJingleBells();
+      } else if (item.interact === "cocoa") {
+        spawnItemFxBubble(uid, "☕ 來杯暖呼呼的棉花糖熱可可與薑餅！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "snowman") {
+        spawnItemFxBubble(uid, "⛄ 堆雪人、打雪仗好開心！", "anim-wiggle");
+        playSuccessSound();
+      } else if (item.interact === "feast") {
+        spawnItemFxBubble(uid, "🦃 聖誕大餐派對開動囉！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "sleigh") {
+        spawnItemFxBubble(uid, "🛷 叮叮噹！聖誕雪橇送禮物來囉！✨", "anim-wiggle");
+        playJingleBells();
+      } else if (item.interact === "snowglobe") {
+        spawnItemFxBubble(uid, "🔮 飄雪音樂水晶球叮叮噹 ♪ ✨", "anim-rock");
+        playJingleBells();
       } else if (item.interact === "bubbles") {
         spawnItemFxBubble(uid, "🫧 泡泡香香浴 ✨", "anim-jump");
         playSuccessSound();
