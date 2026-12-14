@@ -1767,7 +1767,7 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！</p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端接續版</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -3382,7 +3382,8 @@
                   cleared: !!u.cleared,
                   completedStageIds: Array.isArray(u.completedStageIds) ? u.completedStageIds.filter(x => typeof x === "string") : [],
                   lastStageId: typeof u.lastStageId === "string" ? u.lastStageId : "",
-                  sessionStars: roundStars(u.sessionStars || 0)
+                  sessionStars: roundStars(u.sessionStars || 0),
+                  stageQIdx: (u.stageQIdx && typeof u.stageQIdx === "object") ? u.stageQIdx : {}
                 };
               }
             });
@@ -3558,18 +3559,27 @@
       cloudStatus = "syncing";
       updateCloudStatusUI();
       try {
+        const localData = loadUserData(uname);
+        const localTs = localData && typeof localData.updatedAt === "number" ? localData.updatedAt : 0;
         const docSnap = await cloudDb.collection(FIRESTORE_COLLECTION).doc(uname).get();
         if (docSnap.exists) {
           const { normalized, needsResave } = normalizeUserData(docSnap.data(), uname);
-          writeLocalCacheOnly(normalized, uname);
-          lastLocalWriteAt[uname] = normalized.updatedAt || Date.now();
-          if (needsResave) {
-            await writeUserToCloud(normalized, uname);
+          const cloudTs = typeof normalized.updatedAt === "number" ? normalized.updatedAt : 0;
+          if (localTs > cloudTs) {
+            // 本機有比雲端更新的未同步紀錄（例如剛過關就關閉網頁），保留本機並補寫上雲端
+            lastLocalWriteAt[uname] = localTs;
+            await writeUserToCloud(localData, uname);
           } else {
-            cloudStatus = "synced";
-            cloudErrorMsg = "";
-            lastCloudSyncTimeStr = formatClockNow();
-            updateCloudStatusUI();
+            writeLocalCacheOnly(normalized, uname);
+            lastLocalWriteAt[uname] = cloudTs || Date.now();
+            if (needsResave) {
+              await writeUserToCloud(normalized, uname);
+            } else {
+              cloudStatus = "synced";
+              cloudErrorMsg = "";
+              lastCloudSyncTimeStr = formatClockNow();
+              updateCloudStatusUI();
+            }
           }
         } else {
           // 雲端尚無此帳號資料：將目前帳號預設（含 150 初始星與本機既有紀錄）立即寫入雲端建立存檔
@@ -4724,13 +4734,19 @@
           alreadyMaxed = prevEarned >= 1;
         }
 
-        const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0 };
+        const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0, stageQIdx: {} };
+        if (!cur.stageQIdx || typeof cur.stageQIdx !== "object") cur.stageQIdx = {};
         if (state.sessionStars > cur.bestStars) {
           cur.bestStars = state.sessionStars;
         }
         cur.sessionStars = state.sessionStars;
         cur.completedStageIds = state.activeStages.filter((_, idx) => state.completedStages.has(idx)).map(s => s.id);
-        cur.lastStageId = state.activeStages[state.stageIdx] ? state.activeStages[state.stageIdx].id : "";
+        const curStageObj = state.activeStages[state.stageIdx];
+        if (curStageObj) {
+          cur.lastStageId = curStageObj.id;
+          const nextQ = curStageObj.id === "match" ? (state.matchRound || 0) : (state.qIdx + 1);
+          cur.stageQIdx[curStageObj.id] = nextQ;
+        }
         userData.units[state.unit.id] = cur;
         saveUserData(userData);
       }
@@ -4783,8 +4799,88 @@
       return stages;
     }
 
+    function getStageQuestionTotal(unit, stageId) {
+      if (stageId === "listen" || stageId === "match" || stageId === "spell") {
+        return Array.isArray(unit.words) ? unit.words.length : 0;
+      }
+      if (stageId === "sentence") {
+        return Array.isArray(unit.sentences) ? unit.sentences.length : 0;
+      }
+      if (stageId === "grammar") {
+        return Array.isArray(unit.grammar) ? unit.grammar.length : 0;
+      }
+      if (stageId === "reading") {
+        return Array.isArray(unit.reading)
+          ? unit.reading.reduce((acc, r) => acc + (Array.isArray(r.questions) ? r.questions.length : 0), 0)
+          : 0;
+      }
+      return 0;
+    }
+
+    function getUnitResumeInfo(unit, userData) {
+      const stages = buildActiveStages(unit);
+      const record = (userData.units && userData.units[unit.id]) || {
+        bestStars: 0,
+        cleared: false,
+        completedStageIds: [],
+        lastStageId: "",
+        sessionStars: 0,
+        stageQIdx: {}
+      };
+      let completedIds = Array.isArray(record.completedStageIds) ? [...record.completedStageIds] : [];
+      let lastStageId = typeof record.lastStageId === "string" ? record.lastStageId : "";
+      const stageQIdx = (record.stageQIdx && typeof record.stageQIdx === "object") ? { ...record.stageQIdx } : {};
+
+      // 若是升級前已玩過一半的單元（尚未寫入 completedStageIds，且尚未全破），自動從 questionStars 推算已過關數
+      if (completedIds.length === 0 && !lastStageId && !record.cleared && userData.questionStars) {
+        const qKeys = Object.keys(userData.questionStars);
+        stages.forEach(s => {
+          const totalQ = getStageQuestionTotal(unit, s.id);
+          const prefix = `${unit.id}::${s.id}::`;
+          const answeredQ = qKeys.filter(k => k.startsWith(prefix) && (userData.questionStars[k] || 0) > 0).length;
+          if (totalQ > 0 && answeredQ >= totalQ) {
+            completedIds.push(s.id);
+          } else if (answeredQ > 0 && !lastStageId) {
+            lastStageId = s.id;
+            if (typeof stageQIdx[s.id] !== "number") {
+              stageQIdx[s.id] = answeredQ;
+            }
+          }
+        });
+        if (completedIds.length > 0 && !lastStageId) {
+          const nextUnfinished = stages.find(s => !completedIds.includes(s.id));
+          if (nextUnfinished) lastStageId = nextUnfinished.id;
+        }
+      }
+
+      const savedLastIdx = lastStageId ? stages.findIndex(s => s.id === lastStageId) : -1;
+      let resumeIdx = savedLastIdx;
+      if (resumeIdx < 0 || resumeIdx >= stages.length) {
+        const firstUnfinished = stages.findIndex(s => !completedIds.includes(s.id));
+        resumeIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
+      }
+      const resumeStage = stages[resumeIdx] || stages[0];
+      const savedQInResumeStage = resumeStage && typeof stageQIdx[resumeStage.id] === "number"
+        ? stageQIdx[resumeStage.id]
+        : 0;
+      const hasResume = completedIds.length > 0 || resumeIdx > 0 || savedQInResumeStage > 0;
+
+      return {
+        stages,
+        record,
+        completedIds,
+        resumeIdx,
+        resumeStage,
+        stageQIdx,
+        hasResume
+      };
+    }
+
     function returnToMenu() {
       stopSpeech();
+      if (state.view === "stage" && state.unit) {
+        syncUnitStageCheckpoint({ immediate: true });
+      }
       state.view = "menu";
       state.unit = null;
       state.dhSelectedUid = null;
@@ -4809,12 +4905,18 @@
         cleared: false,
         completedStageIds: [],
         lastStageId: "",
-        sessionStars: 0
+        sessionStars: 0,
+        stageQIdx: {}
       };
+      if (!cur.stageQIdx || typeof cur.stageQIdx !== "object") cur.stageQIdx = {};
       cur.completedStageIds = state.activeStages
         .filter((_, idx) => state.completedStages.has(idx))
         .map(s => s.id);
-      cur.lastStageId = state.activeStages[state.stageIdx] ? state.activeStages[state.stageIdx].id : "";
+      const curStageObj = state.activeStages[state.stageIdx];
+      cur.lastStageId = curStageObj ? curStageObj.id : "";
+      if (curStageObj) {
+        cur.stageQIdx[curStageObj.id] = curStageObj.id === "match" ? (state.matchRound || 0) : (state.qIdx || 0);
+      }
       cur.sessionStars = roundStars(state.sessionStars || 0);
       cur.bestStars = Math.max(roundStars(cur.bestStars || 0), cur.sessionStars);
       userData.units[state.unit.id] = cur;
@@ -4825,39 +4927,42 @@
       stopSpeech();
       const unit = getAllUnits().find(u => u.id === unitId);
       if (!unit) return;
-      const stages = buildActiveStages(unit);
+      const userData = loadUserData();
+      const info = getUnitResumeInfo(unit, userData);
+      const stages = info.stages;
       state.unit = unit;
       state.activeStages = stages;
 
-      const userData = loadUserData();
-      const record = (userData.units && userData.units[unit.id]) || {};
-      const savedCompletedIds = Array.isArray(record.completedStageIds) ? record.completedStageIds : [];
-      const savedLastIdx = record.lastStageId ? stages.findIndex(s => s.id === record.lastStageId) : -1;
-      const hasSavedProgress = savedCompletedIds.length > 0 || savedLastIdx > 0;
-
-      if (resume && hasSavedProgress) {
+      let resumeQ = 0;
+      if (resume && info.hasResume) {
         const restoredSet = new Set();
         stages.forEach((s, idx) => {
-          if (savedCompletedIds.includes(s.id)) restoredSet.add(idx);
+          if (info.completedIds.includes(s.id)) restoredSet.add(idx);
         });
         state.completedStages = restoredSet;
-
-        let targetIdx = savedLastIdx;
-        if (targetIdx < 0 || targetIdx >= stages.length) {
-          const firstUnfinished = stages.findIndex((_, idx) => !restoredSet.has(idx));
-          targetIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
+        state.stageIdx = info.resumeIdx;
+        state.sessionStars = roundStars(info.record.sessionStars || 0);
+        const stg = stages[state.stageIdx];
+        if (stg && typeof info.stageQIdx[stg.id] === "number") {
+          resumeQ = info.stageQIdx[stg.id];
         }
-        state.stageIdx = targetIdx;
-        state.sessionStars = roundStars(record.sessionStars || 0);
       } else {
         state.stageIdx = 0;
         state.completedStages = new Set();
         state.sessionStars = 0;
+        // 重新開始時清除舊的階段進度紀錄
+        const cur = userData.units[unit.id] || { bestStars: 0, cleared: false };
+        cur.completedStageIds = [];
+        cur.lastStageId = stages[0] ? stages[0].id : "";
+        cur.sessionStars = 0;
+        cur.stageQIdx = {};
+        userData.units[unit.id] = cur;
+        saveUserData(userData, undefined, { immediate: true });
       }
 
       state.view = "stage";
-      initCurrentStage();
-      syncUnitStageCheckpoint();
+      initCurrentStage(resumeQ);
+      syncUnitStageCheckpoint({ immediate: true });
       render();
     }
 
@@ -4865,8 +4970,8 @@
       stopSpeech();
       if (idx < 0 || idx >= state.activeStages.length) return;
       state.stageIdx = idx;
-      initCurrentStage();
-      syncUnitStageCheckpoint();
+      initCurrentStage(0);
+      syncUnitStageCheckpoint({ immediate: true });
       render();
     }
 
@@ -4875,7 +4980,7 @@
       state.completedStages.add(state.stageIdx);
       if (state.stageIdx + 1 < state.activeStages.length) {
         state.stageIdx += 1;
-        initCurrentStage();
+        initCurrentStage(0);
         syncUnitStageCheckpoint({ immediate: true });
         render();
       } else {
@@ -4886,6 +4991,7 @@
         cur.completedStageIds = [];
         cur.lastStageId = "";
         cur.sessionStars = 0;
+        cur.stageQIdx = {};
         userData.units[state.unit.id] = cur;
         saveUserData(userData, undefined, { immediate: true });
         state.view = "complete";
@@ -4894,8 +5000,9 @@
       }
     }
 
-    function initCurrentStage() {
+    function initCurrentStage(startQ = 0) {
       const stage = state.activeStages[state.stageIdx];
+      const safeQ = Math.max(0, Number(startQ) || 0);
       state.qIdx = 0;
       state.locked = false;
       state.wrongAttempts = 0;
@@ -4913,14 +5020,16 @@
           });
         }
         state.matchRounds = rounds;
-        state.matchRound = 0;
+        state.matchRound = Math.min(safeQ, Math.max(0, rounds.length - 1));
         state.selectedEn = null;
         state.selectedZh = null;
         state.matchedCount = 0;
         state.matchWrongSet = new Set();
       } else if (stage.id === "spell") {
+        state.qIdx = Math.min(safeQ, Math.max(0, state.unit.words.length - 1));
         setupSpellingQuestion();
       } else if (stage.id === "sentence") {
+        state.qIdx = Math.min(safeQ, Math.max(0, state.unit.sentences.length - 1));
         setupSentenceQuestion();
       } else if (stage.id === "reading") {
         const flat = [];
@@ -4930,7 +5039,12 @@
           });
         });
         state.readingItems = flat;
+        state.qIdx = Math.min(safeQ, Math.max(0, flat.length - 1));
         state.storyCollapsed = false;
+      } else if (stage.id === "listen") {
+        state.qIdx = Math.min(safeQ, Math.max(0, state.unit.words.length - 1));
+      } else if (stage.id === "grammar") {
+        state.qIdx = Math.min(safeQ, Math.max(0, state.unit.grammar.length - 1));
       }
     }
 
@@ -5038,19 +5152,9 @@
       `).join("");
 
       const cardsHtml = weekUnits.map(unit => {
-        const stages = buildActiveStages(unit);
         const maxStars = getUnitMaxStars(unit);
-        const record = prog[unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0 };
-        const completedIds = Array.isArray(record.completedStageIds) ? record.completedStageIds : [];
-        const savedLastIdx = record.lastStageId ? stages.findIndex(s => s.id === record.lastStageId) : -1;
-        const hasResume = completedIds.length > 0 || savedLastIdx > 0;
-
-        let resumeIdx = savedLastIdx;
-        if (resumeIdx < 0 || resumeIdx >= stages.length) {
-          const firstUnfinished = stages.findIndex(s => !completedIds.includes(s.id));
-          resumeIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
-        }
-        const resumeStage = stages[resumeIdx] || stages[0];
+        const info = getUnitResumeInfo(unit, userData);
+        const { stages, record, completedIds, resumeIdx, resumeStage, hasResume } = info;
 
         const tagsHtml = stages.map((s, idx) => {
           if (completedIds.includes(s.id)) {
