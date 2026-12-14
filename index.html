@@ -1783,6 +1783,30 @@
         desc: "藏在大樹樹幹裡的雙層秘密基地，配有原木爬梯與圓形樹洞窗！"
       },
       {
+        id: "house_greenhouse",
+        source: "shop",
+        category: "house",
+        rarity: "R",
+        name: "夢幻森林玻璃花房",
+        img: "assets/dollhouse/house_greenhouse.jpg",
+        icon: "🌿",
+        price: 220,
+        isOutdoor: true,
+        desc: "拱形奶油木框玻璃屋頂、溫潤紅磚地與自然常春藤的陽光花房！"
+      },
+      {
+        id: "house_beach",
+        source: "shop",
+        category: "house",
+        rarity: "R",
+        name: "海邊度假木屋露台",
+        img: "assets/dollhouse/house_beach.jpg",
+        icon: "🏖️",
+        price: 240,
+        isOutdoor: true,
+        desc: "刷白木造露台、藍天碧海與貝殼沙灘，最適合擺放冰淇淋推車！"
+      },
+      {
         id: "furn_sofa",
         source: "shop",
         category: "furniture",
@@ -1899,6 +1923,46 @@
         baseW: 17,
         interact: "vanity",
         desc: "附橢圓鏡、小香水瓶與粉紅絨布圓凳的夢幻梳妝台"
+      },
+      {
+        id: "furn_bunkbed",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "原木雙層上下舖",
+        img: "assets/dollhouse/furn_bunkbed.png",
+        icon: "🛏️",
+        price: 75,
+        baseW: 19,
+        interact: "bounce",
+        desc: "附小木梯、藍格紋與粉紅碎花蕾絲棉被的溫馨雙層床"
+      },
+      {
+        id: "furn_desk",
+        source: "shop",
+        category: "furniture",
+        rarity: "N",
+        name: "復古原木書桌組",
+        img: "assets/dollhouse/furn_desk.png",
+        icon: "📚",
+        price: 70,
+        baseW: 18,
+        interact: "study",
+        isLight: true,
+        desc: "附迷你地球儀、小書本與黃銅檯燈的原木書桌椅（夜晚會發光）"
+      },
+      {
+        id: "furn_swing",
+        source: "shop",
+        category: "furniture",
+        rarity: "R",
+        name: "玫瑰花藤盪鞦韆",
+        img: "assets/dollhouse/furn_swing.png",
+        icon: "🌸",
+        price: 85,
+        baseW: 20,
+        interact: "swing",
+        desc: "纏繞粉紅小玫瑰與常春藤的原木鞦韆，放花園或花房都超夢幻！"
       },
       {
         id: "dec_teaset",
@@ -2098,6 +2162,73 @@
         desc: "【隱藏版 SSR】奶油金雕花與粉紅絨布馬鞍的夢幻搖搖木馬！"
       },
       {
+        id: "char_hedgehog",
+        source: "gacha",
+        category: "character",
+        rarity: "N",
+        name: "小刺蝟園丁",
+        img: "assets/dollhouse/char_hedgehog.png",
+        icon: "🦔",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hello! Let's water the garden flowers!",
+          "You are growing smarter every day!",
+          "Welcome to our cozy greenhouse!"
+        ],
+        desc: "穿著薄荷綠格紋襯衫與園藝吊帶褲的毛茸茸小刺蝟"
+      },
+      {
+        id: "char_panda",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "水手服小熊貓",
+        img: "assets/dollhouse/char_panda.png",
+        icon: "🐼",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Ahoy! Let's play by the sunny beach!",
+          "You earned so many shiny stars!",
+          "Do you like my blue sailor suit?"
+        ],
+        desc: "穿著天空藍水手領蝴蝶結連身裝的圓滾滾小熊貓"
+      },
+      {
+        id: "char_lopbunny",
+        source: "gacha",
+        category: "character",
+        rarity: "R",
+        name: "薄荷綠垂耳兔",
+        img: "assets/dollhouse/char_lopbunny.png",
+        icon: "🐰",
+        price: 0,
+        baseW: 11.5,
+        interact: "animal",
+        greetings: [
+          "Hi friend! What a sweet day!",
+          "Your English is getting better and better!",
+          "Let's have strawberry ice cream together!"
+        ],
+        desc: "戴著薄荷綠蝴蝶結、穿碎花蕾絲洋裝的奶油垂耳兔"
+      },
+      {
+        id: "veh_icecream",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "R",
+        name: "草莓冰淇淋推車",
+        img: "assets/dollhouse/veh_icecream.png",
+        icon: "🍦",
+        price: 0,
+        baseW: 21,
+        interact: "icecream",
+        desc: "粉白條紋布棚與迷你甜筒聖代的冰淇淋推車（點了會播冰淇淋車音樂！）"
+      },
+      {
         id: "veh_camper",
         source: "gacha",
         category: "vehicle",
@@ -2109,6 +2240,19 @@
         baseW: 28,
         interact: "camper",
         desc: "【隱藏版 SSR】附條紋遮陽棚、蕾絲窗簾與車頂行李的夢幻露營車！"
+      },
+      {
+        id: "dec_carousel",
+        source: "gacha",
+        category: "vehicle",
+        rarity: "SSR",
+        name: "粉金星光旋轉木馬音樂盒",
+        img: "assets/dollhouse/dec_carousel.png",
+        icon: "🎠",
+        price: 0,
+        baseW: 17,
+        interact: "carousel",
+        desc: "【第三彈隱藏版 SSR】雕花白馬與復古發條的粉金旋轉木馬音樂盒！"
       }
     ];
 
@@ -2565,6 +2709,48 @@
           gain.connect(ctx.destination);
           osc.start(t);
           osc.stop(t + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function playIceCreamJingle() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [659.25, 783.99, 1046.5, 987.77, 1046.5, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t = ctx.currentTime + i * 0.12;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function playMusicBoxMelody() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [1046.5, 1318.5, 1567.98, 1318.5, 1174.66, 1318.5, 1567.98, 2093.0];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = ctx.currentTime + i * 0.14;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.11, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.38);
         });
       } catch (e) {}
     }
@@ -3654,12 +3840,12 @@
           <section class="gacha-panel">
             <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機（限定盲盒）</h2>
             <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">
-              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>7 位森林夥伴、復古車具與 2 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
+              每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>10 位森林夥伴、復古車具與 3 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
             </p>
             <div class="gacha-odds-row">
               <span class="rarity-badge rarity-N" style="position:static;">N 森林夥伴 / 腳踏車 55%</span>
               <span class="rarity-badge rarity-R" style="position:static;">R 稀有夥伴 / 野餐車 35%</span>
-              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 搖搖木馬 / 露營車 10%</span>
+              <span class="rarity-badge rarity-SSR" style="position:static;">SSR 搖搖木馬 / 露營車 / 旋轉木馬 10%</span>
             </div>
             <div style="font-weight:800; color:var(--green-deep); font-size:0.95rem; margin-bottom:4px;">
               📖 扭蛋限定圖鑑：已收集 ${ownedGacha.length} / ${gachaPool.length} 件
@@ -3731,7 +3917,7 @@
               這裡專賣「房子場景、經典家具與居家小物」，存夠星星就能直接帶回家佈置！
             </p>
             <div class="shop-exclusive-note">
-              <span>🐰 想要 7 位森林動物夥伴、野餐車與 SSR 露營車嗎？它們是「森林扭蛋」限定喔！</span>
+              <span>🐰 想要 10 位森林夥伴、冰淇淋車與 3 款 SSR 隱藏版嗎？它們是「森林扭蛋」限定喔！</span>
               <button class="dh-mini-btn" onclick="switchDhTab('gacha')">🎰 前往扭蛋機 →</button>
             </div>
             <div class="dh-cat-pills">${shopCatPillsHtml}</div>
@@ -3803,7 +3989,7 @@
       const unownedBefore = gachaPool.filter(it => !userData.dollhouse.ownedItems.includes(it.id));
 
       if (unownedBefore.length === 0) {
-        state.dhToast = "🏆 妳已經把全部 11 款扭蛋限定收藏都集滿囉！不用再花星星抽了！";
+        state.dhToast = `🏆 妳已經把全部 ${gachaPool.length} 款扭蛋限定收藏都集滿囉！不用再花星星抽了！`;
         state.dhToastType = "good";
         render();
         return;
@@ -4040,6 +4226,18 @@
       } else if (item.interact === "rock") {
         spawnItemFxBubble(uid, "✨ 夢幻搖搖木馬 ♪", "anim-rock");
         playFanfareSound();
+      } else if (item.interact === "study") {
+        spawnItemFxBubble(uid, "🌍 認真讀英文最棒囉！", "anim-jump");
+        playSuccessSound();
+      } else if (item.interact === "swing") {
+        spawnItemFxBubble(uid, "🌸 微風吹來盪鞦韆～", "anim-rock");
+        playSuccessSound();
+      } else if (item.interact === "icecream") {
+        spawnItemFxBubble(uid, "🍦 草莓冰淇淋來囉！♪", "anim-wiggle");
+        playIceCreamJingle();
+      } else if (item.interact === "carousel") {
+        spawnItemFxBubble(uid, "🎠 星光旋轉木馬音樂盒 ♪ ✨", "anim-rock");
+        playMusicBoxMelody();
       } else if (item.interact === "bubbles") {
         spawnItemFxBubble(uid, "🫧 泡泡香香浴 ✨", "anim-jump");
         playSuccessSound();
