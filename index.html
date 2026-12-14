@@ -1660,6 +1660,32 @@
       font-weight: 700;
     }
 
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #EEF6FF;
+      border: 2px solid #B8D8FF;
+      color: #24568C;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cloud-pill.syncing {
+      background: var(--gold-soft);
+      border-color: #F6D277;
+      color: #8A5A00;
+    }
+
+    .cloud-pill.error {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+      color: #9A2F48;
+    }
+
     .storage-warn-banner {
       background: #FFF0F3;
       border: 2px solid var(--pink-deep);
@@ -1712,6 +1738,8 @@
       cursor: pointer;
     }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -1726,6 +1754,7 @@
       <div class="top-actions">
         <div class="user-pill" id="userPill" style="display:none;"></div>
         <div class="star-pill" id="globalStarPill" style="display:none;">⭐ <span id="globalStars">0</span></div>
+        <button type="button" class="cloud-pill" id="cloudSyncPill" style="display:none;" onclick="manualCloudSync()" title="點擊立即與雲端同步">☁️ 雲端同步</button>
         <button class="btn btn-pink" id="dollhouseNavBtn" style="display:none; min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="openDollhouse('room')">🏡 我的娃娃屋</button>
         <button class="btn btn-wood" id="backMenuBtn" style="display:none; min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="returnToMenu()">🌿 返回選單</button>
         <button class="btn btn-soft" id="logoutBtn" style="display:none; min-height:40px; padding:6px 12px; font-size:0.88rem;" onclick="logoutUser()">🚪 切換帳號</button>
@@ -3099,6 +3128,43 @@
     const USER_DATA_PREFIX = "forest_dollhouse_user_data_v2_";
     const REMEMBER_CRED_KEY = "forest_dollhouse_remember_cred_v1";
     const INITIAL_STARS = 150;
+    const FIRESTORE_COLLECTION = "dollhouse_users";
+
+    // =========================================================================
+    // Firebase Firestore 雲端資料庫初始化
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDP9L1lhRZq1QJV63rYIED3IK-mbxd7OpU",
+      authDomain: "casey-english-game.firebaseapp.com",
+      projectId: "casey-english-game",
+      storageBucket: "casey-english-game.firebasestorage.app",
+      messagingSenderId: "477084488150",
+      appId: "1:477084488150:web:b36ec7163bd0e4acde5477"
+    };
+
+    let cloudDb = null;
+    let cloudStatus = "connecting"; // connecting | synced | syncing | error | offline
+    let cloudErrorMsg = "";
+    let lastCloudSyncTimeStr = "";
+    let cloudUnsubscribe = null;
+    let cloudSaveTimer = null;
+    let pendingCloudPayload = null; // { username, data }
+    const lastLocalWriteAt = {};
+
+    try {
+      if (window.firebase && typeof firebase.initializeApp === "function") {
+        if (!firebase.apps || firebase.apps.length === 0) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        cloudDb = firebase.firestore();
+      } else {
+        cloudStatus = "offline";
+        cloudErrorMsg = "Firebase SDK 未載入（可能目前為離線狀態）";
+      }
+    } catch (e) {
+      cloudStatus = "error";
+      cloudErrorMsg = e && e.message ? e.message : String(e);
+    }
 
     let storageAvailable = true;
     let lastSavedTimeStr = "";
@@ -3117,6 +3183,37 @@
       return storageAvailable;
     }
     checkStorageAvailability();
+
+    function formatClockNow() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function updateCloudStatusUI() {
+      const pill = document.getElementById("cloudSyncPill");
+      if (!pill) return;
+      if (!state || !state.user || state.view === "login") {
+        pill.style.display = "none";
+        return;
+      }
+      pill.style.display = "inline-flex";
+      pill.classList.remove("syncing", "error");
+      if (cloudStatus === "syncing" || cloudStatus === "connecting") {
+        pill.classList.add("syncing");
+        pill.textContent = "☁️ 同步中...";
+      } else if (cloudStatus === "error") {
+        pill.classList.add("error");
+        pill.textContent = "⚠️ 雲端異常";
+      } else if (cloudStatus === "offline") {
+        pill.classList.add("error");
+        pill.textContent = "📴 離線暫存";
+      } else {
+        pill.textContent = lastCloudSyncTimeStr ? `☁️ 已同步 ${lastCloudSyncTimeStr}` : "☁️ 雲端已連線";
+      }
+    }
 
     function roundStars(val) {
       return Math.round((Number(val) || 0) * 10) / 10;
@@ -3170,6 +3267,7 @@
         totalStars: startStars,
         availableStars: startStars,
         starterBonusApplied: true,
+        updatedAt: Date.now(),
         units: {},
         questionStars: {}, // { "unitId::stageId::qKey": 0.5 | 1 }
         dollhouse: getDefaultDollhouse()
@@ -3253,6 +3351,7 @@
         totalStars: total,
         availableStars: available,
         starterBonusApplied: true,
+        updatedAt: typeof raw.updatedAt === "number" ? raw.updatedAt : Date.now(),
         units: raw.units && typeof raw.units === "object" ? raw.units : {},
         questionStars: raw.questionStars && typeof raw.questionStars === "object" ? raw.questionStars : {},
         dollhouse: {
@@ -3266,9 +3365,78 @@
       return { normalized, needsResave };
     }
 
+    function writeLocalCacheOnly(data, uname) {
+      if (!uname || !data) return;
+      memoryUserCache[uname] = data;
+      try {
+        localStorage.setItem(USER_DATA_PREFIX + uname, JSON.stringify(data));
+        storageAvailable = true;
+        lastSavedTimeStr = formatClockNow();
+      } catch (e) {
+        storageAvailable = false;
+      }
+    }
+
+    function formatFirestoreError(err) {
+      const code = err && err.code ? String(err.code) : "";
+      const msg = err && err.message ? String(err.message) : String(err);
+      if (code.includes("permission-denied") || msg.includes("Missing or insufficient permissions")) {
+        return "Firestore 存取權限不足（請到 Firebase Console → Firestore Database → 規則 分頁貼上規則並按「發布」）";
+      }
+      return msg;
+    }
+
+    async function writeUserToCloud(data, uname) {
+      if (!cloudDb || !uname || !data) return false;
+      cloudStatus = "syncing";
+      updateCloudStatusUI();
+      try {
+        const cleanPayload = JSON.parse(JSON.stringify(data));
+        await cloudDb.collection(FIRESTORE_COLLECTION).doc(uname).set(cleanPayload);
+        cloudStatus = "synced";
+        cloudErrorMsg = "";
+        lastCloudSyncTimeStr = formatClockNow();
+        updateCloudStatusUI();
+        return true;
+      } catch (err) {
+        cloudStatus = "error";
+        cloudErrorMsg = formatFirestoreError(err);
+        updateCloudStatusUI();
+        return false;
+      }
+    }
+
+    function scheduleCloudSave(data, uname, immediate = false) {
+      if (!cloudDb || !uname || !data) return;
+      pendingCloudPayload = { username: uname, data: data };
+      if (cloudSaveTimer) {
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = null;
+      }
+      if (immediate) {
+        const toSend = pendingCloudPayload;
+        pendingCloudPayload = null;
+        writeUserToCloud(toSend.data, toSend.username);
+      } else {
+        cloudStatus = "syncing";
+        updateCloudStatusUI();
+        cloudSaveTimer = setTimeout(() => {
+          cloudSaveTimer = null;
+          if (pendingCloudPayload) {
+            const toSend = pendingCloudPayload;
+            pendingCloudPayload = null;
+            writeUserToCloud(toSend.data, toSend.username);
+          }
+        }, 250);
+      }
+    }
+
     function loadUserData(username) {
       const uname = username || (state.user && state.user.username);
       if (!uname) return getDefaultUserData();
+      if (memoryUserCache[uname]) {
+        return memoryUserCache[uname];
+      }
       let raw = null;
       try {
         const str = localStorage.getItem(USER_DATA_PREFIX + uname);
@@ -3276,14 +3444,11 @@
       } catch (e) {
         storageAvailable = false;
       }
-      if (!raw && memoryUserCache[uname]) {
-        raw = memoryUserCache[uname];
-      }
       if (raw && typeof raw === "object") {
         const { normalized, needsResave } = normalizeUserData(raw, uname);
         memoryUserCache[uname] = normalized;
         if (needsResave) {
-          saveUserData(normalized, uname);
+          writeLocalCacheOnly(normalized, uname);
         }
         return normalized;
       }
@@ -3292,26 +3457,152 @@
       return def;
     }
 
-    function saveUserData(data, username) {
+    function saveUserData(data, username, options = {}) {
       const uname = username || (state.user && state.user.username);
       if (!uname || !data) return false;
-      memoryUserCache[uname] = data;
+      const nowTs = Date.now();
+      data.updatedAt = nowTs;
+      lastLocalWriteAt[uname] = nowTs;
+      writeLocalCacheOnly(data, uname);
+      scheduleCloudSave(data, uname, !!options.immediate);
+      return true;
+    }
+
+    function stopCloudListener() {
+      if (typeof cloudUnsubscribe === "function") {
+        try { cloudUnsubscribe(); } catch (e) {}
+      }
+      cloudUnsubscribe = null;
+    }
+
+    function startCloudListener(uname) {
+      stopCloudListener();
+      if (!cloudDb || !uname) return;
       try {
-        localStorage.setItem(USER_DATA_PREFIX + uname, JSON.stringify(data));
-        storageAvailable = true;
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, "0");
-        const mm = String(now.getMinutes()).padStart(2, "0");
-        const ss = String(now.getSeconds()).padStart(2, "0");
-        lastSavedTimeStr = `${hh}:${mm}:${ss}`;
+        cloudUnsubscribe = cloudDb.collection(FIRESTORE_COLLECTION).doc(uname).onSnapshot(
+          (docSnap) => {
+            cloudStatus = "synced";
+            cloudErrorMsg = "";
+            lastCloudSyncTimeStr = formatClockNow();
+            if (!docSnap.exists) {
+              updateCloudStatusUI();
+              return;
+            }
+            if (docSnap.metadata && docSnap.metadata.hasPendingWrites) {
+              updateCloudStatusUI();
+              return;
+            }
+            const cloudRaw = docSnap.data();
+            const cloudTs = typeof cloudRaw.updatedAt === "number" ? cloudRaw.updatedAt : 0;
+            const localTs = lastLocalWriteAt[uname] || 0;
+            if (cloudTs > 0 && cloudTs < localTs) {
+              updateCloudStatusUI();
+              return;
+            }
+            const { normalized } = normalizeUserData(cloudRaw, uname);
+            writeLocalCacheOnly(normalized, uname);
+            updateCloudStatusUI();
+            if (state.user && state.user.username === uname && (state.view === "menu" || state.view === "dollhouse")) {
+              render();
+            } else {
+              updateHeader();
+            }
+          },
+          (err) => {
+            cloudStatus = "error";
+            cloudErrorMsg = formatFirestoreError(err);
+            updateCloudStatusUI();
+          }
+        );
+      } catch (e) {}
+    }
+
+    async function pullUserFromCloud(uname, opts = {}) {
+      if (!cloudDb || !uname) return false;
+      cloudStatus = "syncing";
+      updateCloudStatusUI();
+      try {
+        const docSnap = await cloudDb.collection(FIRESTORE_COLLECTION).doc(uname).get();
+        if (docSnap.exists) {
+          const { normalized, needsResave } = normalizeUserData(docSnap.data(), uname);
+          writeLocalCacheOnly(normalized, uname);
+          lastLocalWriteAt[uname] = normalized.updatedAt || Date.now();
+          if (needsResave) {
+            await writeUserToCloud(normalized, uname);
+          } else {
+            cloudStatus = "synced";
+            cloudErrorMsg = "";
+            lastCloudSyncTimeStr = formatClockNow();
+            updateCloudStatusUI();
+          }
+        } else {
+          // 雲端尚無此帳號資料：將目前帳號預設（含 150 初始星與本機既有紀錄）立即寫入雲端建立存檔
+          const initialLocal = loadUserData(uname);
+          initialLocal.updatedAt = Date.now();
+          lastLocalWriteAt[uname] = initialLocal.updatedAt;
+          writeLocalCacheOnly(initialLocal, uname);
+          await writeUserToCloud(initialLocal, uname);
+        }
+
+        // 若是管理者，順便把所有 5 個帳號的最新雲端紀錄拉下來顯示在後台表
+        if (isAdminUsername(uname)) {
+          await pullAllAccountsFromCloud();
+        }
+
+        if (!opts.skipRender && state.user && state.user.username === uname) {
+          if (state.view === "menu" || state.view === "dollhouse") {
+            render();
+          } else {
+            updateHeader();
+          }
+        }
         return true;
-      } catch (e) {
-        storageAvailable = false;
+      } catch (err) {
+        cloudStatus = "error";
+        cloudErrorMsg = formatFirestoreError(err);
+        updateCloudStatusUI();
+        if (!opts.skipRender && state.user && state.user.username === uname && state.view === "menu") {
+          render();
+        }
         return false;
       }
     }
 
-    // 關閉網頁或切換到背景時再次自動補存，確保萬無一失
+    async function pullAllAccountsFromCloud() {
+      if (!cloudDb) return;
+      await Promise.all(ACCOUNTS.map(async (acc) => {
+        try {
+          const snap = await cloudDb.collection(FIRESTORE_COLLECTION).doc(acc.username).get();
+          if (snap.exists) {
+            const { normalized } = normalizeUserData(snap.data(), acc.username);
+            writeLocalCacheOnly(normalized, acc.username);
+          }
+        } catch (e) {}
+      }));
+    }
+
+    async function manualCloudSync() {
+      if (!state.user) return;
+      const uname = state.user.username;
+      if (pendingCloudPayload) {
+        if (cloudSaveTimer) {
+          clearTimeout(cloudSaveTimer);
+          cloudSaveTimer = null;
+        }
+        const toSend = pendingCloudPayload;
+        pendingCloudPayload = null;
+        await writeUserToCloud(toSend.data, toSend.username);
+      }
+      const ok = await pullUserFromCloud(uname);
+      if (ok) {
+        playSuccessSound();
+        showStarBurst("☁️ 已同步");
+      } else {
+        playGentleWrongSound();
+      }
+    }
+
+    // 關閉網頁或切換到背景時，立刻把暫存送出到雲端與本機
     function flushCurrentUserState() {
       if (!state || !state.user) return;
       const uname = state.user.username;
@@ -3322,6 +3613,15 @@
           localStorage.setItem(USER_DATA_PREFIX + uname, JSON.stringify(latest));
         }
       } catch (e) {}
+      if (cloudSaveTimer) {
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = null;
+      }
+      if (pendingCloudPayload && cloudDb) {
+        const toSend = pendingCloudPayload;
+        pendingCloudPayload = null;
+        writeUserToCloud(toSend.data, toSend.username);
+      }
     }
 
     window.addEventListener("pagehide", flushCurrentUserState);
@@ -3329,6 +3629,8 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
         flushCurrentUserState();
+      } else if (document.visibilityState === "visible" && state && state.user) {
+        pullUserFromCloud(state.user.username);
       }
     });
 
@@ -3345,7 +3647,8 @@
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(b64).then(() => {
-            alert(`✅ 已複製「${state.user.displayName}」的存檔備份碼！\n可貼到 LINE 或記事本保存，換手機／iPad 時按「匯入存檔碼」即可還原星星與娃娃屋喔！`);
+            alert(`✅ 已複製「${state.user.displayName}」的存檔備份碼！
+可貼到 LINE 或記事本保存，或按「匯入／跨裝置還原」同步到雲端。`);
           }).catch(() => {
             prompt("請長按全選複製這段存檔碼：", b64);
           });
@@ -3359,7 +3662,7 @@
 
     function importSaveCode() {
       if (!state.user) return;
-      const input = prompt(`請貼上先前複製的存檔備份碼（將匯入到目前帳號：${state.user.displayName}）：`);
+      const input = prompt(`請貼上先前複製的存檔備份碼（將匯入並同步到雲端帳號：${state.user.displayName}）：`);
       if (!input || !input.trim()) return;
       try {
         const jsonStr = decodeURIComponent(escape(atob(input.trim())));
@@ -3368,9 +3671,9 @@
           throw new Error("格式無效");
         }
         const { normalized } = normalizeUserData(parsed.data, state.user.username);
-        saveUserData(normalized, state.user.username);
+        saveUserData(normalized, state.user.username, { immediate: true });
         playSuccessSound();
-        alert(`🎉 匯入成功！目前可用星星：${formatAvailableStars(getAvailableStars())} ⭐，收藏 ${normalized.dollhouse.ownedItems.length} 件！`);
+        alert(`🎉 匯入並同步雲端成功！目前可用星星：${formatAvailableStars(getAvailableStars())} ⭐，收藏 ${normalized.dollhouse.ownedItems.length} 件！`);
         render();
       } catch (e) {
         playGentleWrongSound();
@@ -3385,7 +3688,7 @@
     function saveProgress(unitsData) {
       const data = loadUserData();
       data.units = unitsData;
-      saveUserData(data);
+      saveUserData(data, undefined, { immediate: true });
     }
 
     function getUnitMaxStars(unit) {
@@ -3424,11 +3727,12 @@
       return formatStars(val);
     }
 
-    function handleLoginSubmit(event) {
+    async function handleLoginSubmit(event) {
       event.preventDefault();
       const unameInput = document.getElementById("loginUsername");
       const pwdInput = document.getElementById("loginPassword");
       const rememberCheck = document.getElementById("loginRemember");
+      const submitBtn = event.target.querySelector("button[type='submit']");
       const errBox = document.getElementById("loginError");
       const uname = (unameInput.value || "").trim().toLowerCase();
       const pwd = (pwdInput.value || "").trim();
@@ -3439,6 +3743,11 @@
         errBox.className = "feedback-box show hint";
         errBox.textContent = "🦊 帳號或密碼不對喔，請再檢查一次再試試看！";
         return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "☁️ 正在讀取雲端紀錄...";
       }
 
       state.user = matched;
@@ -3456,9 +3765,10 @@
       } catch (e) {
         storageAvailable = false;
       }
-      // 登入時立刻初始化並寫入存檔（確保新帳號的 150 顆初始星星馬上落盤保存）
-      const initData = loadUserData(matched.username);
-      saveUserData(initData, matched.username);
+
+      // 先從 Firebase 雲端拉取該帳號在任何裝置上的最新進度
+      await pullUserFromCloud(matched.username, { skipRender: true });
+      startCloudListener(matched.username);
 
       playSuccessSound();
       state.view = "menu";
@@ -3468,6 +3778,7 @@
 
     function logoutUser() {
       flushCurrentUserState();
+      stopCloudListener();
       stopSpeech();
       state.user = null;
       state.unit = null;
@@ -3483,14 +3794,15 @@
       render();
     }
 
-    function adminResetAccount(username) {
+    async function adminResetAccount(username) {
       if (!state.user || state.user.role !== "admin") return;
       const isAdm = isAdminUsername(username);
       const resetMsg = isAdm
-        ? `確定要清除管理者「${username}」在此裝置上的過關進度與娃娃屋佈置嗎？`
-        : `確定要重置帳號「${username}」的過關進度與娃娃屋佈置，並恢復為初始 ${INITIAL_STARS} 顆星星嗎？`;
+        ? `確定要清除管理者「${username}」在雲端與本機上的過關進度與娃娃屋佈置嗎？`
+        : `確定要重置帳號「${username}」在雲端與本機上的過關進度與娃娃屋佈置，並恢復為初始 ${INITIAL_STARS} 顆星星嗎？`;
       if (!confirm(resetMsg)) return;
-      saveUserData(getDefaultUserData(username), username);
+      const resetData = getDefaultUserData(username);
+      saveUserData(resetData, username, { immediate: true });
       render();
     }
 
@@ -4348,6 +4660,7 @@
         backBtn.style.display = "inline-flex";
         dhBtn.style.display = "none";
       }
+  updateCloudStatusUI();
     }
 
     // =========================================================================
@@ -4692,7 +5005,7 @@
 
         adminHtml = `
           <section class="admin-panel">
-            <h3>🛠️ 管理者檢視（此裝置各帳號進度）</h3>
+            <h3>🛠️ 管理者檢視（☁️ 雲端全部帳號即時進度）</h3>
             <table class="admin-table">
               <thead>
                 <tr>
@@ -4710,20 +5023,28 @@
         `;
       }
 
-      const storageWarnHtml = !storageAvailable ? `
+      const storageWarnHtml = cloudStatus === "error" ? `
         <div class="storage-warn-banner">
-          ⚠️ 偵測到目前瀏覽器無法寫入本機存檔（可能正在使用「無痕／私密瀏覽模式」、LINE 內建瀏覽器，或設定封鎖了網站資料）。關閉網頁後星星與佈置將會消失，請改用 Safari 或 Chrome 一般視窗開啟！
+          ⚠️ <strong>雲端資料庫連線提示：</strong>${escapeHtml(cloudErrorMsg || "目前無法連線到 Firebase 雲端")}<br>
+          <span style="font-weight:600; font-size:0.86rem;">請確認已在 Firebase Console → 資料庫和儲存空間 → Firestore Database →「規則」分頁貼上存取規則並按「發布」。</span>
         </div>
       ` : "";
+
+      const cloudSummaryText = cloudStatus === "synced"
+        ? `✅ 雲端已同步（所有裝置登入同帳號自動互通${lastCloudSyncTimeStr ? `，最近同步 ${lastCloudSyncTimeStr}` : ""}）`
+        : (cloudStatus === "syncing" || cloudStatus === "connecting"
+            ? "⏳ 正在與 Firebase 雲端同步最新紀錄..."
+            : "⚠️ 雲端暫時離線，目前先暫存於本機");
 
       const backupBarHtml = `
         <section class="backup-bar">
           <div>
-            <strong>💾 自動存檔狀態：</strong>${storageAvailable ? `✅ 正常（每次答題與關頁自動存於此裝置${lastSavedTimeStr ? `，最近儲存 ${lastSavedTimeStr}` : ""}）` : "⚠️ 無法寫入本機存檔"}
+            <strong>☁️ 雲端存檔狀態：</strong>${cloudSummaryText}
           </div>
           <div class="backup-actions">
-            <button class="dh-mini-btn" onclick="exportSaveCode()">📋 複製存檔備份碼</button>
-            <button class="dh-mini-btn" onclick="importSaveCode()">📥 匯入／跨裝置還原</button>
+            <button class="dh-mini-btn" onclick="manualCloudSync()">🔄 立即雲端同步</button>
+            <button class="dh-mini-btn" onclick="exportSaveCode()">📋 匯出備份碼</button>
+            <button class="dh-mini-btn" onclick="importSaveCode()">📥 匯入備份碼</button>
           </div>
         </section>
       `;
@@ -6182,8 +6503,9 @@
 
     // 啟動並載入外部課程資料
     if (state.user) {
-      const bootData = loadUserData(state.user.username);
-      saveUserData(bootData, state.user.username);
+      loadUserData(state.user.username);
+      pullUserFromCloud(state.user.username);
+      startCloudListener(state.user.username);
     }
     loadLessons();
   </script>
