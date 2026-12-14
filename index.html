@@ -589,6 +589,25 @@
       border: 1px solid var(--wood-light);
     }
 
+    .stage-tag.done {
+      background: var(--green-soft);
+      color: var(--green-deep);
+      border-color: var(--green-mint);
+    }
+
+    .stage-tag.current {
+      background: var(--gold-soft);
+      color: #8A5A00;
+      border-color: #F6D277;
+    }
+
+    .unit-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     .unit-progress-row {
       display: flex;
       align-items: center;
@@ -3352,7 +3371,24 @@
         availableStars: available,
         starterBonusApplied: true,
         updatedAt: typeof raw.updatedAt === "number" ? raw.updatedAt : Date.now(),
-        units: raw.units && typeof raw.units === "object" ? raw.units : {},
+        units: (() => {
+          const out = {};
+          if (raw.units && typeof raw.units === "object") {
+            Object.keys(raw.units).forEach(uid => {
+              const u = raw.units[uid];
+              if (u && typeof u === "object") {
+                out[uid] = {
+                  bestStars: roundStars(u.bestStars || 0),
+                  cleared: !!u.cleared,
+                  completedStageIds: Array.isArray(u.completedStageIds) ? u.completedStageIds.filter(x => typeof x === "string") : [],
+                  lastStageId: typeof u.lastStageId === "string" ? u.lastStageId : "",
+                  sessionStars: roundStars(u.sessionStars || 0)
+                };
+              }
+            });
+          }
+          return out;
+        })(),
         questionStars: raw.questionStars && typeof raw.questionStars === "object" ? raw.questionStars : {},
         dollhouse: {
           activeHouse: activeH,
@@ -4688,10 +4724,13 @@
           alreadyMaxed = prevEarned >= 1;
         }
 
-        const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false };
+        const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0 };
         if (state.sessionStars > cur.bestStars) {
           cur.bestStars = state.sessionStars;
         }
+        cur.sessionStars = state.sessionStars;
+        cur.completedStageIds = state.activeStages.filter((_, idx) => state.completedStages.has(idx)).map(s => s.id);
+        cur.lastStageId = state.activeStages[state.stageIdx] ? state.activeStages[state.stageIdx].id : "";
         userData.units[state.unit.id] = cur;
         saveUserData(userData);
       }
@@ -4762,17 +4801,63 @@
       render();
     }
 
-    function startUnit(unitId) {
+    function syncUnitStageCheckpoint(options = {}) {
+      if (!state.user || !state.unit) return;
+      const userData = loadUserData();
+      const cur = userData.units[state.unit.id] || {
+        bestStars: 0,
+        cleared: false,
+        completedStageIds: [],
+        lastStageId: "",
+        sessionStars: 0
+      };
+      cur.completedStageIds = state.activeStages
+        .filter((_, idx) => state.completedStages.has(idx))
+        .map(s => s.id);
+      cur.lastStageId = state.activeStages[state.stageIdx] ? state.activeStages[state.stageIdx].id : "";
+      cur.sessionStars = roundStars(state.sessionStars || 0);
+      cur.bestStars = Math.max(roundStars(cur.bestStars || 0), cur.sessionStars);
+      userData.units[state.unit.id] = cur;
+      saveUserData(userData, undefined, options);
+    }
+
+    function startUnit(unitId, resume = true) {
       stopSpeech();
       const unit = getAllUnits().find(u => u.id === unitId);
       if (!unit) return;
+      const stages = buildActiveStages(unit);
       state.unit = unit;
-      state.activeStages = buildActiveStages(unit);
-      state.stageIdx = 0;
-      state.completedStages = new Set();
-      state.sessionStars = 0;
+      state.activeStages = stages;
+
+      const userData = loadUserData();
+      const record = (userData.units && userData.units[unit.id]) || {};
+      const savedCompletedIds = Array.isArray(record.completedStageIds) ? record.completedStageIds : [];
+      const savedLastIdx = record.lastStageId ? stages.findIndex(s => s.id === record.lastStageId) : -1;
+      const hasSavedProgress = savedCompletedIds.length > 0 || savedLastIdx > 0;
+
+      if (resume && hasSavedProgress) {
+        const restoredSet = new Set();
+        stages.forEach((s, idx) => {
+          if (savedCompletedIds.includes(s.id)) restoredSet.add(idx);
+        });
+        state.completedStages = restoredSet;
+
+        let targetIdx = savedLastIdx;
+        if (targetIdx < 0 || targetIdx >= stages.length) {
+          const firstUnfinished = stages.findIndex((_, idx) => !restoredSet.has(idx));
+          targetIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
+        }
+        state.stageIdx = targetIdx;
+        state.sessionStars = roundStars(record.sessionStars || 0);
+      } else {
+        state.stageIdx = 0;
+        state.completedStages = new Set();
+        state.sessionStars = 0;
+      }
+
       state.view = "stage";
       initCurrentStage();
+      syncUnitStageCheckpoint();
       render();
     }
 
@@ -4781,6 +4866,7 @@
       if (idx < 0 || idx >= state.activeStages.length) return;
       state.stageIdx = idx;
       initCurrentStage();
+      syncUnitStageCheckpoint();
       render();
     }
 
@@ -4790,14 +4876,18 @@
       if (state.stageIdx + 1 < state.activeStages.length) {
         state.stageIdx += 1;
         initCurrentStage();
+        syncUnitStageCheckpoint({ immediate: true });
         render();
       } else {
-        const prog = loadProgress();
-        const cur = prog[state.unit.id] || { bestStars: 0, cleared: false };
+        const userData = loadUserData();
+        const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false };
         cur.cleared = true;
-        cur.bestStars = Math.max(cur.bestStars, state.sessionStars);
-        prog[state.unit.id] = cur;
-        saveProgress(prog);
+        cur.bestStars = Math.max(roundStars(cur.bestStars || 0), roundStars(state.sessionStars || 0));
+        cur.completedStageIds = [];
+        cur.lastStageId = "";
+        cur.sessionStars = 0;
+        userData.units[state.unit.id] = cur;
+        saveUserData(userData, undefined, { immediate: true });
         state.view = "complete";
         render();
         playFanfareSound();
@@ -4950,14 +5040,54 @@
       const cardsHtml = weekUnits.map(unit => {
         const stages = buildActiveStages(unit);
         const maxStars = getUnitMaxStars(unit);
-        const record = prog[unit.id] || { bestStars: 0, cleared: false };
-        const tagsHtml = stages.map(s => `<span class="stage-tag">${s.label}</span>`).join("");
+        const record = prog[unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0 };
+        const completedIds = Array.isArray(record.completedStageIds) ? record.completedStageIds : [];
+        const savedLastIdx = record.lastStageId ? stages.findIndex(s => s.id === record.lastStageId) : -1;
+        const hasResume = completedIds.length > 0 || savedLastIdx > 0;
+
+        let resumeIdx = savedLastIdx;
+        if (resumeIdx < 0 || resumeIdx >= stages.length) {
+          const firstUnfinished = stages.findIndex(s => !completedIds.includes(s.id));
+          resumeIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
+        }
+        const resumeStage = stages[resumeIdx] || stages[0];
+
+        const tagsHtml = stages.map((s, idx) => {
+          if (completedIds.includes(s.id)) {
+            return `<span class="stage-tag done">✓ ${s.label}</span>`;
+          }
+          if (hasResume && idx === resumeIdx) {
+            return `<span class="stage-tag current">▶ ${s.label}</span>`;
+          }
+          return `<span class="stage-tag">${s.label}</span>`;
+        }).join("");
+
+        const ribbonText = hasResume
+          ? `📌 上次進度：已過 ${completedIds.length} / ${stages.length} 關（停在 ${resumeStage ? resumeStage.label : ""}）`
+          : (record.cleared ? "✨ 已點亮娃娃屋燈光！" : "🌿 等待小探險家挑戰");
+
+        const actionBtnsHtml = hasResume ? `
+          <div class="unit-btn-stack">
+            <button class="btn btn-primary" style="width:100%;" onclick="startUnit('${unit.id}', true)">
+              ▶️ 接續 ${resumeStage ? resumeStage.label : "上次進度"}（繼續闖關）
+            </button>
+            <button class="btn btn-soft" style="width:100%; min-height:38px; padding:6px 12px; font-size:0.88rem;" onclick="startUnit('${unit.id}', false)">
+              🔄 從第一關重新開始
+            </button>
+          </div>
+        ` : `
+          <div class="unit-btn-stack">
+            <button class="btn btn-primary" style="width:100%;" onclick="startUnit('${unit.id}', false)">
+              ${record.cleared ? "🌸 再玩一次" : "🐰 開始闖關"}
+            </button>
+          </div>
+        `;
 
         return `
           <div class="unit-card ${record.cleared ? "cleared" : ""}">
             <div>
               <div class="unit-badge-ribbon">
-                ${record.cleared ? "✨ 已點亮娃娃屋燈光！" : "🌿 等待小探險家挑戰"}
+                ${ribbonText}
               </div>
               <div class="unit-header" style="margin-top:10px;">
                 <div class="unit-emoji">${unit.icon}</div>
@@ -4975,9 +5105,7 @@
                 <span>⭐ 最高紀錄：${formatStars(record.bestStars)} / ${maxStars} 顆星</span>
                 <span>${record.cleared ? "🏅 已過關" : `共 ${stages.length} 關`}</span>
               </div>
-              <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="startUnit('${unit.id}')">
-                ${record.cleared ? "🌸 再玩一次" : "🐰 開始闖關"}
-              </button>
+              ${actionBtnsHtml}
             </div>
           </div>
         `;
@@ -5861,6 +5989,9 @@
           <div class="progress-bar-bg">
             <div class="progress-bar-fill" style="width:${Math.max(8, pct)}%"></div>
           </div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px; text-align:right; font-weight:700;">
+            ☁️ 關卡進度自動儲存（點上方關卡標籤也可隨時跳關複習）
+          </div>
         </div>
         <div class="card" id="stageContent"></div>
       `;
@@ -6470,7 +6601,7 @@
           </div>
           <div class="action-row">
             <button class="btn btn-gold" onclick="openDollhouse('shop')">🛍️ 去商店逛逛</button>
-            <button class="btn btn-pink" onclick="startUnit('${state.unit.id}')">🌸 再挑戰一次</button>
+            <button class="btn btn-pink" onclick="startUnit('${state.unit.id}', false)">🌸 再挑戰一次</button>
             <button class="btn btn-primary" onclick="returnToMenu()">🏡 回到森林選單</button>
           </div>
         </section>
