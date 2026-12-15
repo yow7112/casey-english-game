@@ -1767,7 +1767,7 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端接續版</span></p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端複習刷星版</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -3130,6 +3130,29 @@
           throw new Error("lessons.json 內容缺少有效的 weeks 陣列（至少需要一週課程）。");
         }
         WEEKS = data.weeks;
+        // 自動合併繪本總複習擴充檔（保留原本 lessons.json 所有讀本與週次不覆蓋）
+        try {
+          const extraRes = await fetch("a_wrong_gift_review.json", { cache: "no-store" });
+          if (extraRes.ok) {
+            const extraData = await extraRes.json();
+            if (extraData && Array.isArray(extraData.items) && WEEKS.length > 0) {
+              const tIdx = (typeof extraData.targetWeekIndex === "number" && extraData.targetWeekIndex >= 0 && extraData.targetWeekIndex < WEEKS.length)
+                ? extraData.targetWeekIndex
+                : (WEEKS.length - 1);
+              const targetWeek = WEEKS[tIdx];
+              if (!Array.isArray(targetWeek.items)) targetWeek.items = [];
+              const existingIds = new Set(targetWeek.items.map(it => it.id));
+              extraData.items.forEach(item => {
+                if (item && item.id && !existingIds.has(item.id)) {
+                  targetWeek.items.push(item);
+                  existingIds.add(item.id);
+                }
+              });
+            }
+          }
+        } catch (extraErr) {
+          // 若尚未上傳擴充檔則靜默略過，不影響原本課程運作
+        }
         state.selectedWeekId = WEEKS[WEEKS.length - 1].id;
         state.dataStatus = "ready";
         render();
@@ -4710,29 +4733,35 @@
     }
 
     // =========================================================================
-    // 防洗星計分核心：首次答對 +1，答錯後修正 +0.5，單題上限 1（可補差額 0.5）
+    // 鼓勵複習計分核心：首次一次答對 +1，修正答對 +0.5；同一題第二次以上重複答對每次皆再給 +0.5（可重複刷星）
     // =========================================================================
     function awardQuestionStar(stageId, qKey, hadWrong) {
       const earnedThisAttempt = hadWrong ? 0.5 : 1;
       state.sessionStars = roundStars(state.sessionStars + earnedThisAttempt);
 
       let delta = earnedThisAttempt;
-      let alreadyMaxed = false;
+      let isRepeat = false;
 
       if (state.user && state.unit) {
         const userData = loadUserData();
         const fullKey = `${state.unit.id}::${stageId}::${qKey}`;
         const prevEarned = roundStars(userData.questionStars[fullKey] || 0);
 
-        if (earnedThisAttempt > prevEarned) {
-          delta = roundStars(earnedThisAttempt - prevEarned);
-          userData.questionStars[fullKey] = earnedThisAttempt;
-          userData.totalStars = roundStars((userData.totalStars || 0) + delta);
-          userData.availableStars = roundStars((userData.availableStars || 0) + delta);
+        if (prevEarned > 0) {
+          // 第二次以上重複答對同一題：一律再給 0.5 顆星，鼓勵多多複習刷星！
+          isRepeat = true;
+          delta = 0.5;
+          if (earnedThisAttempt > prevEarned) {
+            userData.questionStars[fullKey] = earnedThisAttempt;
+          }
         } else {
-          delta = 0;
-          alreadyMaxed = prevEarned >= 1;
+          // 第一次答對這題：一次答對 +1，修正後答對 +0.5
+          delta = earnedThisAttempt;
+          userData.questionStars[fullKey] = earnedThisAttempt;
         }
+
+        userData.totalStars = roundStars((userData.totalStars || 0) + delta);
+        userData.availableStars = roundStars((userData.availableStars || 0) + delta);
 
         const cur = userData.units[state.unit.id] || { bestStars: 0, cleared: false, completedStageIds: [], lastStageId: "", sessionStars: 0, stageQIdx: {} };
         if (!cur.stageQIdx || typeof cur.stageQIdx !== "object") cur.stageQIdx = {};
@@ -4754,30 +4783,25 @@
       updateHeader();
       playSuccessSound();
 
-      if (delta === 1) {
+      if (isRepeat) {
+        showStarBurst("🌟 複習 +0.5");
+      } else if (delta === 1) {
         showStarBurst("⭐ +1");
-      } else if (delta === 0.5) {
-        showStarBurst("✨ +0.5");
       } else {
-        showStarBurst("🌟 複習完成");
+        showStarBurst("✨ +0.5");
       }
 
-      return { earnedThisAttempt, delta, alreadyMaxed };
+      return { earnedThisAttempt, delta, isRepeat };
     }
 
     function formatRewardNote(result) {
+      if (result.isRepeat) {
+        return "（重複複習答對 ✨ +0.5 顆星！多練習就能一直集星喔！）";
+      }
       if (result.delta === 1) {
-        return "（一次答對 ⭐ +1！）";
+        return "（首次一次答對 ⭐ +1！）";
       }
-      if (result.delta === 0.5) {
-        return result.earnedThisAttempt === 1
-          ? "（進步囉！補領剩下的 ✨ +0.5 顆星！）"
-          : "（修正答對 ✨ +0.5 顆星，下次一次答對還能再補 0.5 喔！）";
-      }
-      if (result.alreadyMaxed) {
-        return "（這題已拿滿 1 ⭐，複習得很棒！）";
-      }
-      return "（這題已領過 0.5 ⭐，下次一次答對就能補滿 1 顆星喔！）";
+      return "（修正答對 ✨ +0.5 顆星，之後重複練習每次答對也都有 +0.5 喔！）";
     }
 
     function buildActiveStages(unit) {
@@ -6125,7 +6149,7 @@
           <span class="stage-counter">第 ${state.qIdx + 1} / ${words.length} 題</span>
         </div>
         <div class="prompt-box">
-          <p class="prompt-sub">🐿️ 點下面按鈕聽英文發音，再選出正確的中文意思！（一次答對 ⭐+1，修正答對 ✨+0.5）</p>
+          <p class="prompt-sub">🐿️ 點下面按鈕聽英文發音，再選出正確的中文意思！（首次一次答對 ⭐+1，修正或重複複習答對 ✨+0.5）</p>
           <div class="audio-row">
             <button class="btn btn-audio" onclick="speakText('${escapeJs(current.en)}', 0.9)">🔊 正常速度</button>
             <button class="btn btn-audio btn-audio-slow" onclick="speakText('${escapeJs(current.en)}', 0.5)">🐢 慢速朗讀</button>

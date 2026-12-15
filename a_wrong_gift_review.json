@@ -1,0 +1,1272 @@
+{
+  "targetWeekIndex": 1,
+  "description": "繪本《A Wrong Gift》(p.1-36) 整本總複習：整合 10/26–12/11 共 8 張考卷（不含舊讀本題），特別強化錯題與拼字。",
+  "items": [
+    {
+      "id": "a_wrong_gift_mistakes",
+      "icon": "🔥",
+      "title": "《A Wrong Gift》8張考卷錯題特訓",
+      "subtitle": "把前 8 次小考拼錯、漏寫、選錯的單字與片語一次練熟！",
+      "badge": "🔥 錯題克服小達人",
+      "words": [
+        {
+          "en": "used to",
+          "zh": "以前常常",
+          "hint": "考卷1錯題：u-s-e-d 加上 to，注意不是 ues！"
+        },
+        {
+          "en": "full",
+          "zh": "充滿的",
+          "hint": "考卷1錯題：f-u-l-l（兩個 l），be full of 充滿…"
+        },
+        {
+          "en": "same",
+          "zh": "相同的",
+          "hint": "考卷2錯題：s-a-m-e，At the same time 同時（不是 street 喔）"
+        },
+        {
+          "en": "trick",
+          "zh": "惡作劇；詭計",
+          "hint": "考卷2錯題：t-r-i-c-k（不是 treak），play tricks on 捉弄"
+        },
+        {
+          "en": "later",
+          "zh": "後來",
+          "hint": "考卷2漏寫：l-a-t-e-r，音節 la-ter"
+        },
+        {
+          "en": "empty",
+          "zh": "空的",
+          "hint": "考卷2漏寫：e-m-p-t-y，音節 emp-ty"
+        },
+        {
+          "en": "way",
+          "zh": "路；途中",
+          "hint": "考卷3錯題：w-a-y（只有3個字母，後面不要多加 e！）"
+        },
+        {
+          "en": "front",
+          "zh": "前面",
+          "hint": "考卷3錯題：f-r-o-n-t，in front of 在…前面（不是 forunt）"
+        },
+        {
+          "en": "next door",
+          "zh": "隔壁",
+          "hint": "考卷3錯題：n-e-x-t 加上 d-o-o-r，the girl next door 隔壁女孩"
+        },
+        {
+          "en": "pretend",
+          "zh": "假裝",
+          "hint": "考卷4混淆字：pre-tend，假裝（別跟 nervous、impatient 搞混囉）"
+        },
+        {
+          "en": "nervous",
+          "zh": "緊張的",
+          "hint": "考卷4混淆字：ner-vous，緊張的"
+        },
+        {
+          "en": "impatient",
+          "zh": "沒耐心的",
+          "hint": "考卷4混淆字：im-pa-tient，沒耐心的"
+        },
+        {
+          "en": "eater",
+          "zh": "吃東西的人",
+          "hint": "考卷4錯題：eat + er = e-a-t-e-r（沒有 h！不是 eather）"
+        },
+        {
+          "en": "confused",
+          "zh": "困惑的",
+          "hint": "考卷5錯題：con-fused，感到困惑（別選成 touched 感動的）"
+        },
+        {
+          "en": "enjoying",
+          "zh": "正在享受",
+          "hint": "考卷5錯題：enjoy + ing = e-n-j-o-y-i-n-g"
+        },
+        {
+          "en": "breakfast",
+          "zh": "早餐",
+          "hint": "考卷5錯題：break + fast = b-r-e-a-k-f-a-s-t（不是 brackfast）"
+        },
+        {
+          "en": "again",
+          "zh": "再次",
+          "hint": "考卷5錯題：a-g-a-i-n（中間是 ai，不是 agan）"
+        },
+        {
+          "en": "pulling",
+          "zh": "正在拔出",
+          "hint": "考卷6錯題：pull + ing = p-u-l-l-i-n-g（沒有 o！）"
+        },
+        {
+          "en": "suddenly",
+          "zh": "突然",
+          "hint": "考卷7錯題：sud-den-ly = s-u-d-d-e-n-l-y（不要漏掉 en！）"
+        },
+        {
+          "en": "next to",
+          "zh": "在…旁邊",
+          "hint": "考卷7錯題：n-e-x-t 加上 to（不要漏掉 t！）"
+        },
+        {
+          "en": "school",
+          "zh": "學校",
+          "hint": "考卷7錯題：s-c-h-o-o-l（是 ch，不是 sdool！）"
+        },
+        {
+          "en": "decided",
+          "zh": "決定（過去式）",
+          "hint": "考卷7漏寫：de-cid-ed = d-e-c-i-d-e-d"
+        },
+        {
+          "en": "living room",
+          "zh": "客廳",
+          "hint": "考卷7錯題：l-i-v-i-n-g 加上 r-o-o-m（不是 liven）"
+        },
+        {
+          "en": "prepared",
+          "zh": "準備（過去式）",
+          "hint": "考卷7漏寫：pre-pared = p-r-e-p-a-r-e-d"
+        },
+        {
+          "en": "put on",
+          "zh": "穿上",
+          "hint": "考卷8錯題：p-u-t 加上 on（短小好記，不是 pollov！）"
+        },
+        {
+          "en": "shoes",
+          "zh": "鞋子",
+          "hint": "考卷8錯題：s-h-o-e-s（中間是 oe，不是 shus！）"
+        },
+        {
+          "en": "finally",
+          "zh": "終於",
+          "hint": "考卷8錯題：fi-nal-ly = f-i-n-a-l-l-y（不要漏掉 a！）"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Irene used to be a skinny girl.",
+          "zh": "Irene 以前是個很瘦的女孩。"
+        },
+        {
+          "en": "Jason was so shocked that his eyes were full of tears.",
+          "zh": "Jason 如此震驚以致於他的眼睛充滿了淚水。"
+        },
+        {
+          "en": "At the same time, some students are playing tricks on their classmates.",
+          "zh": "同時，有些學生正在對班上同學惡作劇。"
+        },
+        {
+          "en": "What's worse, people who talk to him later find their wallets empty.",
+          "zh": "更糟的是，與他說過話的人們後來發現錢包是空的。"
+        },
+        {
+          "en": "On his way home from school, he saw a beautiful girl standing in front of his house.",
+          "zh": "在他放學回家途中，他看見一個漂亮的女孩站在他家前面。"
+        },
+        {
+          "en": "His mother told Daniel about the girl next door.",
+          "zh": "他媽媽告訴 Daniel 關於隔壁女孩的事。"
+        },
+        {
+          "en": "Not long after, Daniel was not a picky eater anymore.",
+          "zh": "不久之後，Daniel 再也不是一個挑食的人。"
+        },
+        {
+          "en": "While I was enjoying my tasty breakfast, my cell phone rang.",
+          "zh": "當我正在享受美味的早餐時，我的手機響了。"
+        },
+        {
+          "en": "On my way home, I ran into the black bear again.",
+          "zh": "在我回家路上，我再次碰見這隻黑熊。"
+        },
+        {
+          "en": "After cleaning the toilets, I was too tired to walk back home.",
+          "zh": "清掃馬桶之後，我太累而不能走回家。"
+        },
+        {
+          "en": "My sister and I wanted to put on our shoes, but we couldn't find them.",
+          "zh": "我和姐姐想要穿上我們的鞋子，但我們找不到。"
+        },
+        {
+          "en": "When our car finally arrived at the seaside, we ran to the beach happily.",
+          "zh": "當車子終於到達海邊，我們快樂地跑向海灘。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（10/26 錯題）Irene 以前是個很瘦的女孩。",
+          "prompt": "Irene ______ be a skinny girl.",
+          "options": [
+            "used to",
+            "ues to",
+            "use to",
+            "using to"
+          ],
+          "answer": "used to",
+          "fullSentence": "Irene used to be a skinny girl.",
+          "hint": "「以前曾經、以前常常」的固定片語是 used to + 原形動詞，拼法是 u-s-e-d。"
+        },
+        {
+          "zh": "（10/26 錯題）Jason 如此震驚以致於他的眼睛充滿了淚水。",
+          "prompt": "Jason was so shocked that his eyes were ______ of tears.",
+          "options": [
+            "full",
+            "fule",
+            "fill",
+            "fool"
+          ],
+          "answer": "full",
+          "fullSentence": "Jason was so shocked that his eyes were full of tears.",
+          "hint": "be full of 表示「充滿…」，拼法是 f-u-l-l。"
+        },
+        {
+          "zh": "（10/26 錯題）牠們以為 Jason 給牠們美食是「為了」之後抓牠們。",
+          "prompt": "They thought that Jason gave them the delicious food ______ catch them sometime later.",
+          "options": [
+            "in order to",
+            "for a while",
+            "before",
+            "after"
+          ],
+          "answer": "in order to",
+          "fullSentence": "They thought that Jason gave them the delicious food in order to catch them sometime later.",
+          "hint": "in order to + 原形動詞 = 「為了要…」。"
+        },
+        {
+          "zh": "（10/26 錯題）烏龜先生決定找出「真相」，所以他又去海邊。",
+          "prompt": "Mr. Turtle decided to find out the ______, so he went to the beach again.",
+          "options": [
+            "truth",
+            "true",
+            "real",
+            "actual"
+          ],
+          "answer": "truth",
+          "fullSentence": "Mr. Turtle decided to find out the truth, so he went to the beach again.",
+          "hint": "前面有冠詞 the，後面要接名詞 truth（真相），true 是形容詞喔！"
+        },
+        {
+          "zh": "（10/30 錯題）「同時」，有些學生正在惡作劇。",
+          "prompt": "At the ______ time, some students are playing tricks on their classmates.",
+          "options": [
+            "same",
+            "street",
+            "some",
+            "sweet"
+          ],
+          "answer": "same",
+          "fullSentence": "At the same time, some students are playing tricks on their classmates.",
+          "hint": "At the same time 是固定片語，意思是「同時」。"
+        },
+        {
+          "zh": "（10/30 錯題）有些學生正在對班上同學「惡作劇」。",
+          "prompt": "At the same time, some students are playing ______ on their classmates.",
+          "options": [
+            "tricks",
+            "treaks",
+            "truths",
+            "tracks"
+          ],
+          "answer": "tricks",
+          "fullSentence": "At the same time, some students are playing tricks on their classmates.",
+          "hint": "play tricks on 某人 = 對某人惡作劇，trick 拼法是 t-r-i-c-k。"
+        },
+        {
+          "zh": "（10/30 錯題）更糟的是，與他說過話的人們「後來」發現錢包是「空的」。",
+          "prompt": "What's worse, people who talk to him later find their wallets ______.",
+          "options": [
+            "empty",
+            "angry",
+            "heavy",
+            "early"
+          ],
+          "answer": "empty",
+          "fullSentence": "What's worse, people who talk to him later find their wallets empty.",
+          "hint": "empty 是「空的」，What's worse 是「更糟的是」。"
+        },
+        {
+          "zh": "（11/6 錯題）在他放學回家「途中」，他看見一個漂亮女孩站在他家「前面」。",
+          "prompt": "On his way home from school, he saw a beautiful girl standing in ______ of his house.",
+          "options": [
+            "front",
+            "forunt",
+            "next",
+            "back"
+          ],
+          "answer": "front",
+          "fullSentence": "On his way home from school, he saw a beautiful girl standing in front of his house.",
+          "hint": "in front of = 在…前面，front 拼法是 f-r-o-n-t，不要多加 o 或 u！"
+        },
+        {
+          "zh": "（11/6 錯題）他媽媽告訴 Daniel 關於「隔壁」女孩的事。",
+          "prompt": "His mother told Daniel about the girl ______.",
+          "options": [
+            "next door",
+            "neighbor door",
+            "next to",
+            "in front"
+          ],
+          "answer": "next door",
+          "fullSentence": "His mother told Daniel about the girl next door.",
+          "hint": "the girl next door = 隔壁女孩（next door 是隔壁）。"
+        },
+        {
+          "zh": "（11/13 錯題）三個容易混淆的字：哪一個意思是「沒耐心的」？",
+          "prompt": "Don't be so ______! Please wait in line quietly.",
+          "options": [
+            "impatient",
+            "pretend",
+            "nervous",
+            "touched"
+          ],
+          "answer": "impatient",
+          "fullSentence": "Don't be so impatient! Please wait in line quietly.",
+          "hint": "impatient = 沒耐心的；pretend = 假裝；nervous = 緊張的。"
+        },
+        {
+          "zh": "（11/13 錯題）當 Henry「到達」日本時，人們開心地向他打招呼。",
+          "prompt": "When Henry ______ Japan, people said hello to him happily.",
+          "options": [
+            "arrived in",
+            "tried to",
+            "spoke to",
+            "worried about"
+          ],
+          "answer": "arrived in",
+          "fullSentence": "When Henry arrived in Japan, people said hello to him happily.",
+          "hint": "arrive in + 大地方（國家/城市）= 到達某地；tried to 是「試著做…」。"
+        },
+        {
+          "zh": "（11/13 錯題）不久之後，Daniel 再也不是一個「挑食的人」。",
+          "prompt": "Not long after, Daniel was not a picky ______ anymore.",
+          "options": [
+            "eater",
+            "eather",
+            "eat",
+            "eating"
+          ],
+          "answer": "eater",
+          "fullSentence": "Not long after, Daniel was not a picky eater anymore.",
+          "hint": "eat 加上 -er 表示「吃的人」，picky eater = 挑食的人（沒有 h）。"
+        },
+        {
+          "zh": "（11/20 錯題）她一直笑還拍我照片，我非常「困惑」所以問她在笑什麼。",
+          "prompt": "I was really ______ so I asked her, 'What's so funny?'",
+          "options": [
+            "confused",
+            "touched",
+            "quiet",
+            "lonely"
+          ],
+          "answer": "confused",
+          "fullSentence": "I was really confused so I asked her, 'What's so funny?'",
+          "hint": "不知道別人為什麼笑，心裡是「困惑的（confused）」，不是「感動的（touched）」喔！"
+        },
+        {
+          "zh": "（11/20 錯題）當我正在「享受」美味的「早餐」時，我的手機響了。",
+          "prompt": "While I was ______ my tasty breakfast, my cell phone rang.",
+          "options": [
+            "enjoying",
+            "eingoring",
+            "eating to",
+            "inviting"
+          ],
+          "answer": "enjoying",
+          "fullSentence": "While I was enjoying my tasty breakfast, my cell phone rang.",
+          "hint": "enjoy + ing = enjoying（享受），breakfast 拼法是 break + fast。"
+        },
+        {
+          "zh": "（11/27 錯題）清掃馬桶之後，我「太」累「而不能」走回家。",
+          "prompt": "After cleaning the toilets, I was ______ walk back home.",
+          "options": [
+            "too tired to",
+            "so tired don't",
+            "too tired don't",
+            "very tired to"
+          ],
+          "answer": "too tired to",
+          "fullSentence": "After cleaning the toilets, I was too tired to walk back home.",
+          "hint": "「太…以致於不能…」要用固定句型 too + 形容詞 + to + 原形動詞，不要寫 don't！"
+        },
+        {
+          "zh": "（11/27 錯題）當牙醫正在「拔出」我的牙齒時，我停不下尖叫和哭泣。",
+          "prompt": "While that dentist was ______ out my tooth, I couldn't stop screaming and crying.",
+          "options": [
+            "pulling",
+            "pulloing",
+            "putting",
+            "pushing"
+          ],
+          "answer": "pulling",
+          "fullSentence": "While that dentist was pulling out my tooth, I couldn't stop screaming and crying.",
+          "hint": "pull（拉、拔）直接加 ing = pulling，中間沒有 o！"
+        },
+        {
+          "zh": "（12/4 錯題）爸爸「決定」在「客廳」求婚，所以他「準備」了所有東西。",
+          "prompt": "My father decided to propose in the ______, so he prepared everything.",
+          "options": [
+            "living room",
+            "liven room",
+            "life room",
+            "leaving room"
+          ],
+          "answer": "living room",
+          "fullSentence": "My father decided to propose in the living room, so he prepared everything.",
+          "hint": "客廳是 living room（l-i-v-i-n-g）；決定是 decided，準備是 prepared。"
+        },
+        {
+          "zh": "（12/11 錯題）我和姐姐想要「穿上」我們的「鞋子」，但我們找不到。",
+          "prompt": "My sister and I wanted to ______ our shoes, but we couldn't find them.",
+          "options": [
+            "put on",
+            "pull on",
+            "take on",
+            "turn on"
+          ],
+          "answer": "put on",
+          "fullSentence": "My sister and I wanted to put on our shoes, but we couldn't find them.",
+          "hint": "put on = 穿上（鞋子、衣服）；鞋子拼法是 s-h-o-e-s，終於是 f-i-n-a-l-l-y。"
+        }
+      ]
+    },
+    {
+      "id": "a_wrong_gift_part1",
+      "icon": "📘",
+      "title": "《A Wrong Gift》總複習（上）p.1–17",
+      "subtitle": "涵蓋 10/26、10/30、11/6、11/13 四張考卷所有單字與克漏字",
+      "badge": "📘 繪本前半本全制霸",
+      "words": [
+        {
+          "en": "except",
+          "zh": "除了",
+          "hint": "ex-cept = e-x-c-e-p-t"
+        },
+        {
+          "en": "no longer",
+          "zh": "不再",
+          "hint": "no + long + er = 不再"
+        },
+        {
+          "en": "sometimes",
+          "zh": "有時候",
+          "hint": "some + times = s-o-m-e-t-i-m-e-s"
+        },
+        {
+          "en": "friendly",
+          "zh": "友善的",
+          "hint": "friend + ly = f-r-i-e-n-d-l-y"
+        },
+        {
+          "en": "kind",
+          "zh": "仁慈的",
+          "hint": "k-i-n-d"
+        },
+        {
+          "en": "worry",
+          "zh": "擔心",
+          "hint": "wor-ry = w-o-r-r-y"
+        },
+        {
+          "en": "hurt",
+          "zh": "傷害",
+          "hint": "h-u-r-t"
+        },
+        {
+          "en": "nothing",
+          "zh": "沒什麼",
+          "hint": "no + thing = n-o-t-h-i-n-g"
+        },
+        {
+          "en": "amazing",
+          "zh": "驚奇的",
+          "hint": "a-maz-ing = a-m-a-z-i-n-g"
+        },
+        {
+          "en": "interesting",
+          "zh": "有趣的",
+          "hint": "in-ter-est-ing"
+        },
+        {
+          "en": "snack",
+          "zh": "點心",
+          "hint": "s-n-a-c-k"
+        },
+        {
+          "en": "dangerous",
+          "zh": "危險的",
+          "hint": "dan-ger-ous"
+        },
+        {
+          "en": "need",
+          "zh": "需要",
+          "hint": "n-e-e-d"
+        },
+        {
+          "en": "however",
+          "zh": "不過；然而",
+          "hint": "how + ever = h-o-w-e-v-e-r"
+        },
+        {
+          "en": "during",
+          "zh": "在…期間",
+          "hint": "dur-ing = d-u-r-i-n-g"
+        },
+        {
+          "en": "street",
+          "zh": "街道",
+          "hint": "s-t-r-e-e-t"
+        },
+        {
+          "en": "midnight",
+          "zh": "半夜",
+          "hint": "mid + night = m-i-d-n-i-g-h-t"
+        },
+        {
+          "en": "stranger",
+          "zh": "陌生人",
+          "hint": "stran-ger = s-t-r-a-n-g-e-r"
+        },
+        {
+          "en": "most of",
+          "zh": "大部分的",
+          "hint": "m-o-s-t 加上 of"
+        },
+        {
+          "en": "touched",
+          "zh": "感動的",
+          "hint": "touch + ed = t-o-u-c-h-e-d"
+        },
+        {
+          "en": "tomato",
+          "zh": "番茄",
+          "hint": "to-ma-to = t-o-m-a-t-o"
+        },
+        {
+          "en": "vegetable",
+          "zh": "蔬菜",
+          "hint": "veg-e-ta-ble"
+        },
+        {
+          "en": "try",
+          "zh": "嘗試",
+          "hint": "t-r-y"
+        },
+        {
+          "en": "picky",
+          "zh": "挑剔的",
+          "hint": "pick + y = p-i-c-k-y"
+        },
+        {
+          "en": "carrot",
+          "zh": "紅蘿蔔",
+          "hint": "car-rot = c-a-r-r-o-t"
+        },
+        {
+          "en": "explain",
+          "zh": "解釋",
+          "hint": "ex-plain = e-x-p-l-a-i-n"
+        },
+        {
+          "en": "neighbor",
+          "zh": "鄰居",
+          "hint": "neigh-bor = n-e-i-g-h-b-o-r"
+        },
+        {
+          "en": "holiday",
+          "zh": "假期",
+          "hint": "hol-i-day = h-o-l-i-d-a-y"
+        },
+        {
+          "en": "hope",
+          "zh": "希望",
+          "hint": "h-o-p-e"
+        },
+        {
+          "en": "mirror",
+          "zh": "鏡子",
+          "hint": "mir-ror = m-i-r-r-o-r"
+        },
+        {
+          "en": "gift",
+          "zh": "禮物",
+          "hint": "g-i-f-t"
+        },
+        {
+          "en": "health",
+          "zh": "健康",
+          "hint": "h-e-a-l-t-h"
+        },
+        {
+          "en": "until",
+          "zh": "直到",
+          "hint": "un-til = u-n-t-i-l（只有一個 l！）"
+        },
+        {
+          "en": "lonely",
+          "zh": "孤單的",
+          "hint": "lone + ly = l-o-n-e-l-y"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Mr. Turtle decided to find out the truth, so he went to the beach again.",
+          "zh": "烏龜先生決定找出真相，所以他又去了海邊。"
+        },
+        {
+          "en": "Some students are crossing the street and talking with their classmates happily.",
+          "zh": "有些學生正在過馬路並開心地和同學聊天。"
+        },
+        {
+          "en": "Things started to change after he met his new neighbor.",
+          "zh": "在他遇見新鄰居之後，事情開始改變了。"
+        },
+        {
+          "en": "From then on, he decided to speak to others patiently.",
+          "zh": "從那時起，他決定和其他人有耐心地說話。"
+        },
+        {
+          "en": "On his way to Japan, Henry finally had time to take a good look at the beautiful sky.",
+          "zh": "在去日本的路上，Henry 終於有時間好好看看美麗的天空。"
+        },
+        {
+          "en": "Most of the people would kindly show him the direction when he got lost.",
+          "zh": "當他迷路時，大部分的人都會親切地指路給他看。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（p.1–6 克漏字）所有的生物回家後覺得不舒服，有些甚至「嘔吐」了。",
+          "prompt": "They didn't feel well and some of them even ______.",
+          "options": [
+            "threw up",
+            "worried about",
+            "tried to",
+            "stayed friends"
+          ],
+          "answer": "threw up",
+          "fullSentence": "They didn't feel well and some of them even threw up.",
+          "hint": "throw up（過去式 threw up）= 嘔吐。"
+        },
+        {
+          "zh": "（p.1–6 克漏字）生物們「開始」覺得這是一場詭計。",
+          "prompt": "The creatures ______ to think that it was a trick.",
+          "options": [
+            "started",
+            "came",
+            "took",
+            "made"
+          ],
+          "answer": "started",
+          "fullSentence": "The creatures started to think that it was a trick.",
+          "hint": "start to + 動詞 = 開始做某事。"
+        },
+        {
+          "zh": "（p.1–6 克漏字）牠們覺得那是一場「詭計／惡作劇」。",
+          "prompt": "The creatures started to think that it was a ______.",
+          "options": [
+            "trick",
+            "game",
+            "job",
+            "fool"
+          ],
+          "answer": "trick",
+          "fullSentence": "The creatures started to think that it was a trick.",
+          "hint": "trick = 詭計、惡作劇。"
+        },
+        {
+          "zh": "（p.7–10 克漏字）在我們「進入」學校之前，可以看到許多學生買早餐。",
+          "prompt": "Before we ______ our school, we can see many students buying breakfast.",
+          "options": [
+            "get into",
+            "decide to",
+            "look after",
+            "stand up"
+          ],
+          "answer": "get into",
+          "fullSentence": "Before we get into our school, we can see many students buying breakfast.",
+          "hint": "get into = 進入（學校、房間等）。"
+        },
+        {
+          "zh": "（p.7–10 克漏字）看到許多學生「在」便利商店或早餐店買早餐。",
+          "prompt": "We can see many students buying breakfast ______ a convenience store or a breakfast shop.",
+          "options": [
+            "in",
+            "on",
+            "under",
+            "between"
+          ],
+          "answer": "in",
+          "fullSentence": "We can see many students buying breakfast in a convenience store or a breakfast shop.",
+          "hint": "在商店裡面用介系詞 in。"
+        },
+        {
+          "zh": "（p.7–10 克漏字）有些學生正在「過」馬路，並開心地和同學聊天。",
+          "prompt": "Some students are ______ the street and talking with their classmates happily.",
+          "options": [
+            "crossing",
+            "crossed",
+            "cross",
+            "crosses"
+          ],
+          "answer": "crossing",
+          "fullSentence": "Some students are crossing the street and talking with their classmates happily.",
+          "hint": "are + V-ing 是現在進行式，且後面用 and talking 對稱，所以選 crossing！"
+        },
+        {
+          "zh": "（p.7–10 克漏字）「有幾個」學生還睡在「他們的」床上。",
+          "prompt": "______ students are still sleeping in their beds.",
+          "options": [
+            "A few",
+            "A little",
+            "Much",
+            "One"
+          ],
+          "answer": "A few",
+          "fullSentence": "A few students are still sleeping in their beds.",
+          "hint": "students 是可數名詞複數，所以用 A few（幾個）；A little 和 Much 要配不可數名詞喔！"
+        },
+        {
+          "zh": "（p.7–10 克漏字）有幾個學生還睡在「他們的」床上。",
+          "prompt": "A few students are still sleeping in ______ beds.",
+          "options": [
+            "their",
+            "them",
+            "they",
+            "themselves"
+          ],
+          "answer": "their",
+          "fullSentence": "A few students are still sleeping in their beds.",
+          "hint": "名詞 beds 前面要用所有格 their（他們的）。"
+        },
+        {
+          "zh": "（p.11–14 克漏字）學校老師會要求 Daniel「吃完」盤子上所有的午餐。",
+          "prompt": "Sometimes, teachers at school would ask Daniel to ______ all the food on his plate for lunch.",
+          "options": [
+            "finish",
+            "sweep",
+            "wander",
+            "stay"
+          ],
+          "answer": "finish",
+          "fullSentence": "Sometimes, teachers at school would ask Daniel to finish all the food on his plate for lunch.",
+          "hint": "finish = 完成、吃完。"
+        },
+        {
+          "zh": "（p.11–14 克漏字）當 Daniel 看著蔬菜，他「總是會」哭「直到」老師幫他吃掉所有蔬菜。",
+          "prompt": "When Daniel looked at the vegetables, he would start to cry ______ the teachers ate all the vegetables for him.",
+          "options": [
+            "until",
+            "if",
+            "by",
+            "because"
+          ],
+          "answer": "until",
+          "fullSentence": "When Daniel looked at the vegetables, he would start to cry until the teachers ate all the vegetables for him.",
+          "hint": "until = 直到…為止。"
+        },
+        {
+          "zh": "（p.11–14 克漏字）「然而」，在他遇見新鄰居之後，事情開始改變了。",
+          "prompt": "______, things started to change after he met his new neighbor.",
+          "options": [
+            "However",
+            "While",
+            "So",
+            "Before"
+          ],
+          "answer": "However",
+          "fullSentence": "However, things started to change after he met his new neighbor.",
+          "hint": "前後文語氣轉折，且後面有逗號，要用 However（然而、不過）。"
+        },
+        {
+          "zh": "（p.11–14 克漏字）在他「遇見」新鄰居之後，事情開始改變了。",
+          "prompt": "However, things started to change after he ______ his new neighbor.",
+          "options": [
+            "met",
+            "showed",
+            "decided",
+            "grew"
+          ],
+          "answer": "met",
+          "fullSentence": "However, things started to change after he met his new neighbor.",
+          "hint": "meet（遇見）的過去式是 met。"
+        },
+        {
+          "zh": "（p.11–17 克漏字）「在」他去日本的路上，Henry 終於有時間看看天空。",
+          "prompt": "______ his way to Japan, Henry finally had time to take a good look at the beautiful sky.",
+          "options": [
+            "On",
+            "In",
+            "At",
+            "Under"
+          ],
+          "answer": "On",
+          "fullSentence": "On his way to Japan, Henry finally had time to take a good look at the beautiful sky.",
+          "hint": "on one's way to... = 在某人前往…的路上，介系詞固定用 On！"
+        },
+        {
+          "zh": "（p.11–17 克漏字）Henry 終於有時間好好「看一看」美麗的天空。",
+          "prompt": "Henry finally had time to ______ a good look at the beautiful sky.",
+          "options": [
+            "take",
+            "make",
+            "run",
+            "jump"
+          ],
+          "answer": "take",
+          "fullSentence": "Henry finally had time to take a good look at the beautiful sky.",
+          "hint": "take a good look at = 好好看一看。"
+        },
+        {
+          "zh": "（p.11–17 克漏字）他以前在飛機上常常花大部分時間「使用」電腦辦公。",
+          "prompt": "He had used to spend most of the time ______ his computer for business when he was on the plane.",
+          "options": [
+            "using",
+            "doing",
+            "making",
+            "taking"
+          ],
+          "answer": "using",
+          "fullSentence": "He had used to spend most of the time using his computer for business when he was on the plane.",
+          "hint": "spend + 時間 + V-ing = 花時間做某事，使用電腦用 using。"
+        },
+        {
+          "zh": "（p.11–17 克漏字）當他迷路時，大部分人都會親切地指引他「方向」。",
+          "prompt": "Most of the people would kindly show him the ______ when he got lost.",
+          "options": [
+            "direction",
+            "light",
+            "road",
+            "door"
+          ],
+          "answer": "direction",
+          "fullSentence": "Most of the people would kindly show him the direction when he got lost.",
+          "hint": "show someone the direction = 指引某人方向。"
+        }
+      ]
+    },
+    {
+      "id": "a_wrong_gift_part2",
+      "icon": "📗",
+      "title": "《A Wrong Gift》總複習（下）p.18–36",
+      "subtitle": "涵蓋 11/20、11/27、12/4、12/11 四張考卷所有單字與克漏字",
+      "badge": "📗 繪本後半本全制霸",
+      "words": [
+        {
+          "en": "village",
+          "zh": "村莊",
+          "hint": "vil-lage = v-i-l-l-a-g-e"
+        },
+        {
+          "en": "already",
+          "zh": "已經",
+          "hint": "al-read-y = a-l-r-e-a-d-y"
+        },
+        {
+          "en": "still",
+          "zh": "仍然",
+          "hint": "s-t-i-l-l"
+        },
+        {
+          "en": "smell",
+          "zh": "味道；聞起來",
+          "hint": "s-m-e-l-l"
+        },
+        {
+          "en": "lie",
+          "zh": "說謊",
+          "hint": "l-i-e"
+        },
+        {
+          "en": "special",
+          "zh": "特別的",
+          "hint": "spe-cial = s-p-e-c-i-a-l"
+        },
+        {
+          "en": "mouth",
+          "zh": "嘴巴",
+          "hint": "m-o-u-t-h"
+        },
+        {
+          "en": "neck",
+          "zh": "脖子",
+          "hint": "n-e-c-k"
+        },
+        {
+          "en": "nose",
+          "zh": "鼻子",
+          "hint": "n-o-s-e"
+        },
+        {
+          "en": "invite",
+          "zh": "邀請",
+          "hint": "in-vite = i-n-v-i-t-e"
+        },
+        {
+          "en": "decide",
+          "zh": "決定",
+          "hint": "de-cide = d-e-c-i-d-e"
+        },
+        {
+          "en": "start",
+          "zh": "開始",
+          "hint": "s-t-a-r-t"
+        },
+        {
+          "en": "although",
+          "zh": "雖然",
+          "hint": "al-though = a-l-t-h-o-u-g-h"
+        },
+        {
+          "en": "forget",
+          "zh": "忘記",
+          "hint": "for-get = f-o-r-g-e-t"
+        },
+        {
+          "en": "even",
+          "zh": "甚至",
+          "hint": "e-v-e-n"
+        },
+        {
+          "en": "scared",
+          "zh": "害怕的",
+          "hint": "s-c-a-r-e-d"
+        },
+        {
+          "en": "important",
+          "zh": "重要的",
+          "hint": "im-por-tant"
+        },
+        {
+          "en": "also",
+          "zh": "而且；也",
+          "hint": "al-so = a-l-s-o"
+        },
+        {
+          "en": "hug",
+          "zh": "擁抱",
+          "hint": "h-u-g"
+        },
+        {
+          "en": "forever",
+          "zh": "永遠",
+          "hint": "for + ever = f-o-r-e-v-e-r"
+        },
+        {
+          "en": "magic",
+          "zh": "魔法的",
+          "hint": "mag-ic = m-a-g-i-c"
+        },
+        {
+          "en": "mad",
+          "zh": "生氣的",
+          "hint": "m-a-d"
+        },
+        {
+          "en": "wonderful",
+          "zh": "美好的",
+          "hint": "won-der-ful"
+        },
+        {
+          "en": "once",
+          "zh": "一旦；曾經",
+          "hint": "o-n-c-e"
+        },
+        {
+          "en": "truth",
+          "zh": "事實；真相",
+          "hint": "t-r-u-t-h"
+        },
+        {
+          "en": "weekend",
+          "zh": "週末",
+          "hint": "week + end = w-e-e-k-e-n-d"
+        },
+        {
+          "en": "remember",
+          "zh": "記得",
+          "hint": "re-mem-ber"
+        },
+        {
+          "en": "sweet",
+          "zh": "甜的",
+          "hint": "s-w-e-e-t"
+        },
+        {
+          "en": "should",
+          "zh": "應該",
+          "hint": "s-h-o-u-l-d"
+        },
+        {
+          "en": "visit",
+          "zh": "拜訪",
+          "hint": "vis-it = v-i-s-i-t"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "I was so scared that I started to run.",
+          "zh": "我如此害怕以致於我開始奔跑。"
+        },
+        {
+          "en": "While that dentist was pulling out my tooth, I couldn't stop screaming and crying.",
+          "zh": "當那位牙醫拔出我的牙齒時，我不能停止尖叫和哭泣。"
+        },
+        {
+          "en": "After I finish breakfast, he will walk me to school.",
+          "zh": "吃完早餐後，他會陪我走到學校。"
+        },
+        {
+          "en": "My father decided to propose in the living room, so he prepared everything with the help of my mother's relatives.",
+          "zh": "我的爸爸決定在客廳求婚，所以他在我媽媽親戚的幫忙下準備了所有東西。"
+        },
+        {
+          "en": "Do you brush your teeth twice a day?",
+          "zh": "你每天刷兩次牙嗎？"
+        },
+        {
+          "en": "If you don't, I will live with you right away.",
+          "zh": "如果你沒有，我就會馬上住進你家（蛀牙蟲）。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（p.18–22 克漏字）我「如此」害怕以致於開始跑起來。",
+          "prompt": "I was ______ scared that I started to run.",
+          "options": [
+            "so",
+            "just",
+            "because",
+            "then"
+          ],
+          "answer": "so",
+          "fullSentence": "I was so scared that I started to run.",
+          "hint": "so + 形容詞 + that = 如此…以致於…。"
+        },
+        {
+          "zh": "（p.18–22 克漏字）很多「人」一直盯著我看。",
+          "prompt": "A lot of ______ were staring at me.",
+          "options": [
+            "people",
+            "animal",
+            "vegetable",
+            "fruit"
+          ],
+          "answer": "people",
+          "fullSentence": "A lot of people were staring at me.",
+          "hint": "後面動詞是複數 were，people 本身就是複數名詞「人們」。"
+        },
+        {
+          "zh": "（p.18–22 克漏字）但是我「想不出」原因。",
+          "prompt": "A lot of people were staring at me, but I couldn't ______ the reason.",
+          "options": [
+            "think of",
+            "go to",
+            "decide to",
+            "stay friends with"
+          ],
+          "answer": "think of",
+          "fullSentence": "A lot of people were staring at me, but I couldn't think of the reason.",
+          "hint": "think of = 想到、想出。"
+        },
+        {
+          "zh": "（p.18–22 克漏字）我告訴 Anna 剛剛發生了「什麼事」。",
+          "prompt": "When I got to the park, I told Anna ______ had just happened.",
+          "options": [
+            "what",
+            "where",
+            "when",
+            "who"
+          ],
+          "answer": "what",
+          "fullSentence": "When I got to the park, I told Anna what had just happened.",
+          "hint": "what had just happened = 剛剛發生的事情。"
+        },
+        {
+          "zh": "（p.23–27 克漏字）有一天，我「起床」起晚了。",
+          "prompt": "One day, I woke ______ late.",
+          "options": [
+            "up",
+            "down",
+            "at",
+            "by"
+          ],
+          "answer": "up",
+          "fullSentence": "One day, I woke up late.",
+          "hint": "wake up（過去式 woke up）= 醒來、起床。"
+        },
+        {
+          "zh": "（p.23–27 克漏字）我媽媽當時不在家，桌上也沒看到早餐。",
+          "prompt": "My mother ______ not at home and I didn't see breakfast on the table, either.",
+          "options": [
+            "was",
+            "is",
+            "are",
+            "has"
+          ],
+          "answer": "was",
+          "fullSentence": "My mother was not at home and I didn't see breakfast on the table, either.",
+          "hint": "過去發生的事（woke up / didn't），單數主詞 My mother 要搭配過去式 be 動詞 was！"
+        },
+        {
+          "zh": "（p.23–27 克漏字）我不知道怎麼綁馬尾，因為媽媽以前「常常」趁我吃早餐時幫我綁。",
+          "prompt": "My mother ______ make a ponytail for me while I was eating breakfast.",
+          "options": [
+            "used to",
+            "pick up",
+            "find out",
+            "fell from"
+          ],
+          "answer": "used to",
+          "fullSentence": "My mother used to make a ponytail for me while I was eating breakfast.",
+          "hint": "used to + 原形動詞 = 過去常常做某事。"
+        },
+        {
+          "zh": "（p.23–27 克漏字）我只好「頂著」一頭亂髮去上學。",
+          "prompt": "I had to go to school ______ my messy hair.",
+          "options": [
+            "with",
+            "except",
+            "still",
+            "only"
+          ],
+          "answer": "with",
+          "fullSentence": "I had to go to school with my messy hair.",
+          "hint": "with 在這裡表示「帶著、頂著（某種狀態）」。"
+        },
+        {
+          "zh": "（p.28–32 克漏字）然而，我媽媽對我爸爸「生氣」了。",
+          "prompt": "However, my mother became ______ at my father.",
+          "options": [
+            "angry",
+            "happy",
+            "tired",
+            "kind"
+          ],
+          "answer": "angry",
+          "fullSentence": "However, my mother became angry at my father.",
+          "hint": "be / become angry at 某人 = 對某人生氣。"
+        },
+        {
+          "zh": "（p.28–32 克漏字）她甚至想立刻「離開」她的房子。",
+          "prompt": "She even wanted to ______ her house right away.",
+          "options": [
+            "leave",
+            "invite",
+            "ring",
+            "open"
+          ],
+          "answer": "leave",
+          "fullSentence": "She even wanted to leave her house right away.",
+          "hint": "leave = 離開。"
+        },
+        {
+          "zh": "（p.28–32 克漏字）她的頭髮又亂又濕，「因為」外面的強風和大雨。",
+          "prompt": "Her hair was really messy and wet ______ the strong wind and heavy rain outside.",
+          "options": [
+            "because of",
+            "even though",
+            "in order to",
+            "before"
+          ],
+          "answer": "because of",
+          "fullSentence": "Her hair was really messy and wet because of the strong wind and heavy rain outside.",
+          "hint": "後面是名詞片語（the strong wind and heavy rain），要用 because of + 名詞！"
+        },
+        {
+          "zh": "（p.28–32 克漏字）她不想「在」這個特別的時刻看起來這麼凌亂。",
+          "prompt": "She didn't want to look so messy ______ this special moment.",
+          "options": [
+            "at",
+            "of",
+            "under",
+            "on"
+          ],
+          "answer": "at",
+          "fullSentence": "She didn't want to look so messy at this special moment.",
+          "hint": "at this special moment = 在這個特別的時刻，moment 固定配介系詞 at。"
+        },
+        {
+          "zh": "（p.28–32 克漏字）牆上的氣球寫著 Merry Me!「而不是」Marry Me!。",
+          "prompt": "The balloons on the wall said 'Merry Me!' ______ 'Marry Me!'",
+          "options": [
+            "instead of",
+            "before",
+            "after",
+            "every time"
+          ],
+          "answer": "instead of",
+          "fullSentence": "The balloons on the wall said 'Merry Me!' instead of 'Marry Me!'",
+          "hint": "instead of = 而不是、取代。"
+        },
+        {
+          "zh": "（p.33–36 克漏字）我討厭牙醫，「因為」他們會用看起來超可怕的工具。",
+          "prompt": "I hate dentists ______ they will use some tools that look extremely scary.",
+          "options": [
+            "because",
+            "if",
+            "however",
+            "but"
+          ],
+          "answer": "because",
+          "fullSentence": "I hate dentists because they will use some tools that look extremely scary.",
+          "hint": "後面是完整句子說明原因，用連接詞 because。"
+        },
+        {
+          "zh": "（p.33–36 克漏字）如果人們「聽從」牙醫的建議，我就得找另一個家住了。",
+          "prompt": "If people ______ their advice, I need to find another home to live in.",
+          "options": [
+            "take",
+            "become",
+            "help",
+            "feel"
+          ],
+          "answer": "take",
+          "fullSentence": "If people take their advice, I need to find another home to live in.",
+          "hint": "take one's advice = 採納、聽從某人的建議。"
+        },
+        {
+          "zh": "（p.33–36 克漏字）我需要找另一個家「居住」。",
+          "prompt": "I need to find another home to ______.",
+          "options": [
+            "live in",
+            "fly away",
+            "get up",
+            "pull out"
+          ],
+          "answer": "live in",
+          "fullSentence": "I need to find another home to live in.",
+          "hint": "a home to live in = 可以住進去的新家。"
+        },
+        {
+          "zh": "（p.33–36 克漏字）你每天「刷」兩次牙嗎？",
+          "prompt": "Do you ______ your teeth twice a day?",
+          "options": [
+            "brush",
+            "pull",
+            "call",
+            "start"
+          ],
+          "answer": "brush",
+          "fullSentence": "Do you brush your teeth twice a day?",
+          "hint": "brush your teeth = 刷牙。"
+        },
+        {
+          "zh": "（p.33–36 克漏字）如果你沒刷牙，我就會「馬上」住進你家！",
+          "prompt": "If you don't, I will live with you ______ away.",
+          "options": [
+            "right",
+            "every time",
+            "even",
+            "go"
+          ],
+          "answer": "right",
+          "fullSentence": "If you don't, I will live with you right away.",
+          "hint": "right away = 立刻、馬上。"
+        }
+      ]
+    }
+  ]
+}
