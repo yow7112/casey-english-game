@@ -1450,7 +1450,8 @@
       width: 66px;
       height: 66px;
       object-fit: contain;
-      filter: drop-shadow(0 3px 4px rgba(93, 58, 36, 0.18));
+      background: #FAF3E3;
+      border-radius: 10px;
     }
 
     .dh-shop-grid {
@@ -1481,7 +1482,8 @@
       width: 96px;
       height: 96px;
       object-fit: contain;
-      filter: drop-shadow(0 5px 8px rgba(93, 58, 36, 0.2));
+      background: #FAF3E3;
+      border-radius: 12px;
     }
 
     .rarity-badge {
@@ -1650,7 +1652,8 @@
       width: 78px;
       height: 78px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 6px rgba(93, 58, 36, 0.18));
+      background: #FAF3E3;
+      border-radius: 10px;
     }
 
     .shop-exclusive-note {
@@ -1767,7 +1770,7 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端複習刷星版</span></p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端極速快取版</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -3555,13 +3558,19 @@
             const cloudRaw = docSnap.data();
             const cloudTs = typeof cloudRaw.updatedAt === "number" ? cloudRaw.updatedAt : 0;
             const localTs = lastLocalWriteAt[uname] || 0;
-            if (cloudTs > 0 && cloudTs < localTs) {
+            if (cloudTs > 0 && cloudTs <= localTs) {
               updateCloudStatusUI();
               return;
             }
+            const prevJson = memoryUserCache[uname] ? JSON.stringify(memoryUserCache[uname]) : "";
             const { normalized } = normalizeUserData(cloudRaw, uname);
+            const nextJson = JSON.stringify(normalized);
             writeLocalCacheOnly(normalized, uname);
+            lastLocalWriteAt[uname] = Math.max(localTs, cloudTs);
             updateCloudStatusUI();
+            if (prevJson === nextJson) {
+              return;
+            }
             if (state.user && state.user.username === uname && (state.view === "menu" || state.view === "dollhouse")) {
               render();
             } else {
@@ -5438,7 +5447,7 @@
             const isCurr = item.id === activeHouse.id;
             return `
               <button class="dh-tray-item" onclick="switchActiveHouse('${item.id}')" style="${isCurr ? "border-color:var(--gold); background:var(--gold-soft);" : ""}">
-                <img class="dh-tray-thumb house-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+                <img class="dh-tray-thumb house-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" width="112" height="58" loading="lazy" decoding="async" />
                 <div style="font-weight:800; font-size:0.82rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
                 <div style="font-size:0.75rem; font-weight:800; color:${isCurr ? "#8A5A00" : "var(--green-deep)"};">${isCurr ? "✓ 使用中" : "🏡 切換場景"}</div>
               </button>
@@ -5447,7 +5456,7 @@
           return `
             <button class="dh-tray-item" onclick="placeItemIntoRoom('${item.id}')">
               <span class="rarity-badge rarity-${item.rarity}">${item.rarity}</span>
-              <img class="dh-tray-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" />
+              <img class="dh-tray-thumb" src="${item.img}" alt="${escapeAttr(item.name)}" width="66" height="66" loading="lazy" decoding="async" />
               <div style="font-weight:800; font-size:0.84rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
               <div style="font-size:0.75rem; font-weight:700; color:var(--green-deep);">＋ 放進場景</div>
             </button>
@@ -5525,7 +5534,7 @@
           return `
             <div class="gacha-pool-chip ${isOwned ? "owned" : ""}" title="${escapeAttr(it.desc)}">
               <span class="rarity-badge rarity-${it.rarity}" style="top:6px; right:6px; font-size:0.68rem; padding:2px 6px;">${it.rarity}</span>
-              <img class="gacha-pool-thumb" src="${it.img}" alt="${escapeAttr(it.name)}" />
+              <img class="gacha-pool-thumb" src="${it.img}" alt="${escapeAttr(it.name)}" width="78" height="78" loading="lazy" decoding="async" />
               <div style="font-size:0.84rem; font-weight:800; color:var(--wood-deep); line-height:1.25;">
                 ${escapeHtml(it.name)}
               </div>
@@ -5595,7 +5604,7 @@
           return `
             <div class="dh-shop-card ${isOwned ? "owned" : ""}">
               <span class="rarity-badge rarity-${item.rarity}">${isHouse ? "場景" : "直購"}</span>
-              <img class="dh-shop-thumb ${isHouse ? "house-thumb" : ""}" src="${item.img}" alt="${escapeAttr(item.name)}" />
+              <img class="dh-shop-thumb ${isHouse ? "house-thumb" : ""}" src="${item.img}" alt="${escapeAttr(item.name)}" width="96" height="96" loading="lazy" decoding="async" />
               <div style="font-weight:800; font-size:1rem; color:var(--wood-deep);">${escapeHtml(item.name)}</div>
               <div style="font-size:0.82rem; color:var(--text-muted); min-height:2.4em;">${escapeHtml(item.desc)}</div>
               ${isOwned ? `
@@ -6758,6 +6767,13 @@
         .replace(/'/g, "\\'")
         .replace(/"/g, "&quot;")
         .replace(/\n/g, "\\n");
+    }
+
+    // 註冊 Service Worker，將娃娃屋與扭蛋圖片永久快取在裝置本機（大幅加速 iPad 讀取）
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
     }
 
     // 啟動並載入外部課程資料
