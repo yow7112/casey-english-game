@@ -1770,7 +1770,7 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端極速快取版</span></p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端極速版 · W3</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -3155,6 +3155,24 @@
           }
         } catch (extraErr) {
           // 若尚未上傳擴充檔則靜默略過，不影響原本課程運作
+        }
+        // 自動載入第 3 週新課程（12/18 考卷錯題＋新繪本 p.1-5＋新讀本 p.28-37）
+        const extraWeekFiles = ["week3_lessons.json"];
+        for (const wf of extraWeekFiles) {
+          try {
+            const wRes = await fetch(wf, { cache: "no-store" });
+            if (wRes.ok) {
+              const wData = await wRes.json();
+              if (wData && wData.id && Array.isArray(wData.items)) {
+                const exists = WEEKS.some(w => w.id === wData.id);
+                if (!exists) {
+                  WEEKS.push(wData);
+                }
+              }
+            }
+          } catch (wErr) {
+            // 若尚未上傳該週檔案則靜默略過
+          }
         }
         state.selectedWeekId = WEEKS[WEEKS.length - 1].id;
         state.dataStatus = "ready";

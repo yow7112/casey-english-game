@@ -1,0 +1,1156 @@
+{
+  "id": "week3_dec19",
+  "title": "第 3 週（12/18 錯題＋新繪本 p.1-5＋新讀本 p.28-37）",
+  "items": [
+    {
+      "id": "w3_exam_1218",
+      "icon": "📝",
+      "title": "12/18 考卷錯題特訓（94分復盤！）",
+      "subtitle": "重組第 2、4 題魔鬼特訓：不漏字、主詞動詞不倒反、句尾記得加句點！",
+      "badge": "🌟 滿分 100 衝刺徽章",
+      "words": [
+        {
+          "en": "surprised",
+          "zh": "驚訝的",
+          "hint": "sur-prised = s-u-r-p-r-i-s-e-d，be surprised to see 驚訝地看到"
+        },
+        {
+          "en": "relatives",
+          "zh": "親戚（複數）",
+          "hint": "rel-a-tives = r-e-l-a-t-i-v-e-s"
+        },
+        {
+          "en": "started",
+          "zh": "開始（過去式）",
+          "hint": "start + ed = s-t-a-r-t-e-d（注意 t 不要漏寫喔！）"
+        },
+        {
+          "en": "truth",
+          "zh": "事實；真相",
+          "hint": "t-r-u-t-h，tell the truth 說出真相"
+        },
+        {
+          "en": "moment",
+          "zh": "時刻",
+          "hint": "mo-ment = m-o-m-e-n-t，at this special moment"
+        },
+        {
+          "en": "feelings",
+          "zh": "感受（複數）",
+          "hint": "feel + ing + s = f-e-e-l-i-n-g-s"
+        },
+        {
+          "en": "surprise",
+          "zh": "驚喜",
+          "hint": "sur-prise = s-u-r-p-r-i-s-e，a birthday surprise"
+        },
+        {
+          "en": "without",
+          "zh": "沒有",
+          "hint": "with + out = w-i-t-h-o-u-t"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "When my mother got home, she was surprised to see that all her relatives and friends were there.",
+          "zh": "（12/18 重組第 2 題錯題！）當媽媽回到家時，她很驚訝看到她所有的親戚和朋友都在那裡。"
+        },
+        {
+          "en": "We started to cry and told our mother the truth.",
+          "zh": "（12/18 重組第 4 題錯題！）我們開始哭泣，並告訴媽媽真相。（注意 started 拼法與句點！）"
+        },
+        {
+          "en": "She didn't want to look so messy at this special moment.",
+          "zh": "她不想在這個特別的時刻看起來這麼凌亂。"
+        },
+        {
+          "en": "He is my best friend because he knows my feelings very well.",
+          "zh": "他是我最好的朋友，因為他非常了解我的感受。"
+        },
+        {
+          "en": "It was a birthday surprise that I would never forget.",
+          "zh": "這是一個我永遠不會忘記的生日驚喜。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（12/18 錯題特訓）媽媽很驚訝「看到」這件事，千萬不要漏掉動詞 see！",
+          "prompt": "When my mother got home, she was surprised ______ that all her relatives and friends were there.",
+          "options": [
+            "to see",
+            "to",
+            "seeing",
+            "saw"
+          ],
+          "answer": "to see",
+          "fullSentence": "When my mother got home, she was surprised to see that all her relatives and friends were there.",
+          "hint": "be surprised to + 原形動詞 = 很驚訝去做某事，考卷裡少寫了 see 喔！"
+        },
+        {
+          "zh": "（12/18 錯題特訓）that 子句裡面要先放「主詞」，再放「動詞 were there」！",
+          "prompt": "She was surprised to see that ______.",
+          "options": [
+            "all her relatives and friends were there",
+            "were there all her relatives and friends",
+            "all her relatives and friends there were",
+            "there all her relatives and friends were"
+          ],
+          "answer": "all her relatives and friends were there",
+          "fullSentence": "She was surprised to see that all her relatives and friends were there.",
+          "hint": "英文句型順序是「主詞（all her relatives and friends）＋ 動詞（were there）」，不要把 were there 放到前面喔！"
+        },
+        {
+          "zh": "（12/18 錯題特訓）我們「開始」哭泣，並告訴媽媽真相。",
+          "prompt": "We ______ to cry and told our mother the truth.",
+          "options": [
+            "started",
+            "sarted",
+            "start",
+            "starting"
+          ],
+          "answer": "started",
+          "fullSentence": "We started to cry and told our mother the truth.",
+          "hint": "注意拼法是 s-t-a-r-t-e-d，前面已經有過去式 told，所以 start 也要加 ed，而且寫考卷句尾要記得加句點！"
+        },
+        {
+          "zh": "（12/18 考卷重組複習）她不想在這個特別的時刻看起來這麼凌亂。",
+          "prompt": "She didn't ______ at this special moment.",
+          "options": [
+            "want to look so messy",
+            "wanted to look so messy",
+            "want look so messy",
+            "look so messy want to"
+          ],
+          "answer": "want to look so messy",
+          "fullSentence": "She didn't want to look so messy at this special moment.",
+          "hint": "助動詞 didn't 後面要接原形動詞 want，want to + 原形動詞 look。"
+        },
+        {
+          "zh": "（12/18 考卷重組複習）他是我最好的朋友，因為他非常了解我的感受。",
+          "prompt": "He is my best friend ______ very well.",
+          "options": [
+            "because he knows my feelings",
+            "because he know my feelings",
+            "so he knows my feelings",
+            "because knows he my feelings"
+          ],
+          "answer": "because he knows my feelings",
+          "fullSentence": "He is my best friend because he knows my feelings very well.",
+          "hint": "第三人稱單數 he 後面的動詞 know 要加 s（knows），說明原因用 because。"
+        },
+        {
+          "zh": "（12/18 考卷重組複習）那是一個我永遠不會忘記的生日驚喜。",
+          "prompt": "It was a birthday surprise ______.",
+          "options": [
+            "that I would never forget",
+            "that would I never forget",
+            "I would never forget that",
+            "what I would never forget"
+          ],
+          "answer": "that I would never forget",
+          "fullSentence": "It was a birthday surprise that I would never forget.",
+          "hint": "用關係代名詞 that 連接後面的完整句子 I would never forget（我永遠不會忘記的）。"
+        }
+      ]
+    },
+    {
+      "id": "w3_pb_lazy",
+      "icon": "⏰",
+      "title": "新繪本《Am I Lazy?》p.1–2",
+      "subtitle": "單字、使役動詞、spend + V-ing、be busy + V-ing 與家事片語筆記總整理",
+      "badge": "⏰ 時間管理小達人",
+      "words": [
+        {
+          "en": "usually",
+          "zh": "通常",
+          "hint": "u-su-al-ly = u-s-u-a-l-l-y"
+        },
+        {
+          "en": "lazy",
+          "zh": "懶惰的",
+          "hint": "la-zy = l-a-z-y"
+        },
+        {
+          "en": "busy",
+          "zh": "忙碌的",
+          "hint": "bu-sy = b-u-s-y（be busy + V-ing 忙著做…）"
+        },
+        {
+          "en": "wake up",
+          "zh": "叫醒；起床",
+          "hint": "w-a-k-e 加上 up（三態 wake-woke-woken）"
+        },
+        {
+          "en": "spend",
+          "zh": "花費（時間）",
+          "hint": "s-p-e-n-d（過去式 spent；spend 時間 + V-ing）"
+        },
+        {
+          "en": "hour",
+          "zh": "小時",
+          "hint": "h-o-u-r（h 不發音，所以用 an hour！）"
+        },
+        {
+          "en": "so that",
+          "zh": "如此一來；以便",
+          "hint": "s-o 加上 t-h-a-t"
+        },
+        {
+          "en": "choose",
+          "zh": "選擇",
+          "hint": "c-h-o-o-s-e（三態 choose-chose-chosen）"
+        },
+        {
+          "en": "dress",
+          "zh": "洋裝",
+          "hint": "d-r-e-s-s（兩個 s）"
+        },
+        {
+          "en": "take out the trash",
+          "zh": "丟垃圾",
+          "hint": "take out（拿出/丟）+ the trash（垃圾）"
+        },
+        {
+          "en": "do the dishes",
+          "zh": "洗碗",
+          "hint": "do the d-i-s-h-e-s"
+        },
+        {
+          "en": "housework",
+          "zh": "家事",
+          "hint": "house + work = h-o-u-s-e-w-o-r-k"
+        },
+        {
+          "en": "short",
+          "zh": "短暫的；短的",
+          "hint": "s-h-o-r-t，take a short break 短暫休息"
+        },
+        {
+          "en": "fall asleep",
+          "zh": "睡著",
+          "hint": "f-a-l-l 加上 a-s-l-e-e-p"
+        },
+        {
+          "en": "schedule",
+          "zh": "時間表",
+          "hint": "sched-ule = s-c-h-e-d-u-l-e"
+        },
+        {
+          "en": "hard-working",
+          "zh": "努力用功的",
+          "hint": "hard + 連字號 + working"
+        },
+        {
+          "en": "do the chores",
+          "zh": "做家事（筆記）",
+          "hint": "課本筆記：do the c-h-o-r-e-s"
+        },
+        {
+          "en": "sweep the floor",
+          "zh": "掃地（筆記）",
+          "hint": "課本筆記：s-w-e-e-p the f-l-o-o-r"
+        },
+        {
+          "en": "hang the clothes",
+          "zh": "曬衣服（筆記）",
+          "hint": "課本筆記：h-a-n-g the c-l-o-t-h-e-s"
+        },
+        {
+          "en": "line up",
+          "zh": "排隊（筆記）",
+          "hint": "課本筆記：l-i-n-e up（加 ing 要去 e 變 lining up）"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "My mother usually says I am a lazy girl, but I don't think so.",
+          "zh": "我媽媽通常說我是個懶惰的女孩，但我不這麼認為。"
+        },
+        {
+          "en": "Let me tell you how busy I am every day.",
+          "zh": "讓我告訴你我每天有多忙。"
+        },
+        {
+          "en": "I usually spend about an hour saying goodbye to my bed.",
+          "zh": "我通常花大約一小時跟我的床說再見。"
+        },
+        {
+          "en": "Sometimes, my mother chooses the dress that I wear to school because I am busy eating my breakfast.",
+          "zh": "有時候，媽媽會幫我挑選上學穿的洋裝，因為我忙著吃早餐。"
+        },
+        {
+          "en": "I am too tired to study, so I will spend two hours taking a short break.",
+          "zh": "我太累而無法讀書，所以我會花兩小時小歇一下。"
+        },
+        {
+          "en": "After reading my schedule, I think I am a hard-working girl instead of a lazy one.",
+          "zh": "看完我的時間表後，我覺得我是個努力用功的女孩，而不是懶惰的女孩。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（課本筆記：使役動詞 have / make / let）後面要接什麼形式的動詞？",
+          "prompt": "Let me ______ you how busy I am every day.",
+          "options": [
+            "tell",
+            "to tell",
+            "telling",
+            "told"
+          ],
+          "answer": "tell",
+          "fullSentence": "Let me tell you how busy I am every day.",
+          "hint": "老師筆記重點：have / make / let 後面一律接「原形動詞」！"
+        },
+        {
+          "zh": "（課本筆記：spend time + V-ing）我通常花大約一小時跟床說再見。",
+          "prompt": "I usually spend about an hour ______ goodbye to my bed.",
+          "options": [
+            "saying",
+            "to say",
+            "say",
+            "said"
+          ],
+          "answer": "saying",
+          "fullSentence": "I usually spend about an hour saying goodbye to my bed.",
+          "hint": "老師筆記重點：spend + 時間 + V-ing，所以要用 saying！"
+        },
+        {
+          "zh": "（課本筆記：help + 人 + (to) V）媽媽必須幫我刷牙，好讓我玩手機。",
+          "prompt": "After I get up, my mother has to help me ______ my teeth so that I can play with my phone.",
+          "options": [
+            "brush",
+            "brushing",
+            "brushed",
+            "brushes"
+          ],
+          "answer": "brush",
+          "fullSentence": "After I get up, my mother has to help me brush my teeth so that I can play with my phone.",
+          "hint": "老師筆記重點：help + 人 + (to) 原形動詞，所以選原形 brush！"
+        },
+        {
+          "zh": "（課本筆記：Be busy + V-ing）我正忙著吃早餐。",
+          "prompt": "My mother chooses the dress that I wear to school because I am busy ______ my breakfast.",
+          "options": [
+            "eating",
+            "to eat",
+            "eat",
+            "ate"
+          ],
+          "answer": "eating",
+          "fullSentence": "My mother chooses the dress that I wear to school because I am busy eating my breakfast.",
+          "hint": "老師筆記重點：Be動詞 + busy + V-ing（忙著做某事），所以選 eating！"
+        },
+        {
+          "zh": "（課本筆記：choose 動詞三態）choose 的過去式與過去分詞是？",
+          "prompt": "Yesterday, my mother ______ a pretty pink dress for me. (choose 過去式)",
+          "options": [
+            "chose",
+            "choosed",
+            "chosen",
+            "choosing"
+          ],
+          "answer": "chose",
+          "fullSentence": "Yesterday, my mother chose a pretty pink dress for me.",
+          "hint": "老師筆記重點：choose（原形）- chose（過去式）- chosen（過去分詞），少一個 o！"
+        },
+        {
+          "zh": "（p.2 句型）爸爸總是叫我「去」做家事。",
+          "prompt": "He always asks me ______ work around the house.",
+          "options": [
+            "to",
+            "for",
+            "at",
+            "with"
+          ],
+          "answer": "to",
+          "fullSentence": "He always asks me to work around the house.",
+          "hint": "ask + 人 + to + 原形動詞 = 要求某人做某事。"
+        },
+        {
+          "zh": "（p.2 句型）我必須丟垃圾和洗碗。",
+          "prompt": "I have to ______ the trash and do the dishes.",
+          "options": [
+            "take out",
+            "put on",
+            "wake up",
+            "line up"
+          ],
+          "answer": "take out",
+          "fullSentence": "I have to take out the trash and do the dishes.",
+          "hint": "take out the trash = 倒垃圾、丟垃圾；do the dishes = 洗碗。"
+        },
+        {
+          "zh": "（p.2 句型）我「太」累「而無法」讀書。",
+          "prompt": "I am ______ study, so I will spend two hours taking a short break.",
+          "options": [
+            "too tired to",
+            "so tired to",
+            "very tired to",
+            "too tired don't"
+          ],
+          "answer": "too tired to",
+          "fullSentence": "I am too tired to study, so I will spend two hours taking a short break.",
+          "hint": "too + 形容詞 + to + 原形動詞 = 太…而無法…！"
+        },
+        {
+          "zh": "（p.2 句型）在我「結束休息」之後，已經晚上十點了。",
+          "prompt": "After I finish ______ a break, it's already 10 p.m.",
+          "options": [
+            "taking",
+            "to take",
+            "take",
+            "took"
+          ],
+          "answer": "taking",
+          "fullSentence": "After I finish taking a break, it's already 10 p.m.",
+          "hint": "finish 後面要接動名詞 V-ing（finish taking a break）！"
+        },
+        {
+          "zh": "（p.2 句型）我覺得我是努力的女孩，「而不是」懶惰的女孩。",
+          "prompt": "I think I am a hard-working girl ______ a lazy one.",
+          "options": [
+            "instead of",
+            "because of",
+            "in front of",
+            "next to"
+          ],
+          "answer": "instead of",
+          "fullSentence": "I think I am a hard-working girl instead of a lazy one.",
+          "hint": "instead of = 而不是、取代。"
+        }
+      ]
+    },
+    {
+      "id": "w3_pb_pillow",
+      "icon": "🛏️",
+      "title": "新繪本《My Pillow》p.3–5",
+      "subtitle": "單字、過去完成式 had+V.P.P、as soon as、lie（躺/說謊）與 burst into 筆記特訓",
+      "badge": "🛏️ 神奇枕頭探險家",
+      "words": [
+        {
+          "en": "first grader",
+          "zh": "一年級生",
+          "hint": "f-i-r-s-t 加上 g-r-a-d-e-r（序數：first, second, third, fourth, fifth, sixth）"
+        },
+        {
+          "en": "save",
+          "zh": "存（錢）；節省；救",
+          "hint": "s-a-v-e（筆記：save money 存錢 / save time, water 節省 / save the boy 救人）"
+        },
+        {
+          "en": "coin",
+          "zh": "錢幣；硬幣",
+          "hint": "c-o-i-n"
+        },
+        {
+          "en": "pillow",
+          "zh": "枕頭",
+          "hint": "pil-low = p-i-l-l-o-w（兩個 l）"
+        },
+        {
+          "en": "pray",
+          "zh": "祈禱",
+          "hint": "p-r-a-y（注意不是 play 玩喔！）"
+        },
+        {
+          "en": "wish",
+          "zh": "許願",
+          "hint": "w-i-s-h"
+        },
+        {
+          "en": "computer",
+          "zh": "電腦",
+          "hint": "com-pu-ter = c-o-m-p-u-t-e-r"
+        },
+        {
+          "en": "check",
+          "zh": "檢查",
+          "hint": "c-h-e-c-k"
+        },
+        {
+          "en": "as soon as",
+          "zh": "一…就…",
+          "hint": "as + s-o-o-n + as"
+        },
+        {
+          "en": "disappear",
+          "zh": "消失",
+          "hint": "dis + appear = d-i-s-a-p-p-e-a-r"
+        },
+        {
+          "en": "in return",
+          "zh": "作為回報",
+          "hint": "in + r-e-t-u-r-n"
+        },
+        {
+          "en": "pocket",
+          "zh": "口袋",
+          "hint": "pock-et = p-o-c-k-e-t"
+        },
+        {
+          "en": "everywhere",
+          "zh": "任何地方；到處",
+          "hint": "every + where = e-v-e-r-y-w-h-e-r-e"
+        },
+        {
+          "en": "bedroom",
+          "zh": "臥室；房間",
+          "hint": "bed + room = b-e-d-r-o-o-m"
+        },
+        {
+          "en": "closet",
+          "zh": "衣櫃",
+          "hint": "clos-et = c-l-o-s-e-t"
+        },
+        {
+          "en": "bad dream",
+          "zh": "惡夢",
+          "hint": "b-a-d 加上 d-r-e-a-m"
+        },
+        {
+          "en": "nobody",
+          "zh": "沒有人",
+          "hint": "no + body = n-o-b-o-d-y"
+        },
+        {
+          "en": "lying",
+          "zh": "躺著（lie 的 ing）",
+          "hint": "l-y-i-n-g（lie 去 ie 改 y 加 ing）"
+        },
+        {
+          "en": "burst into tears",
+          "zh": "突然哭泣",
+          "hint": "b-u-r-s-t into t-e-a-r-s"
+        },
+        {
+          "en": "different from",
+          "zh": "與…不一樣的",
+          "hint": "dif-fer-ent 加上 f-r-o-m"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "When I was a first grader, my mother always asked me to save my coins under my pillow.",
+          "zh": "當我是一年級生時，媽媽總是要求我把錢幣存在枕頭下。"
+        },
+        {
+          "en": "I checked to see if my coins were still there as soon as I came back from school every day.",
+          "zh": "每天一放學回家，我就會檢查我的錢幣是否還在。"
+        },
+        {
+          "en": "I found that the coins under my pillow had disappeared.",
+          "zh": "我發現枕頭底下的錢幣已經消失了。"
+        },
+        {
+          "en": "I was so mad at my pillow that I threw it into my closet.",
+          "zh": "我對枕頭生氣到把它丟進衣櫃裡。"
+        },
+        {
+          "en": "I was so scared that I burst into tears.",
+          "zh": "我如此害怕以致於突然大哭起來。"
+        },
+        {
+          "en": "To my surprise, I saw a new computer on my desk, but it was different from the computer that I had dreamed of.",
+          "zh": "令我驚訝的是，我看到書桌上有台新電腦，但和我夢想中的電腦不一樣。"
+        },
+        {
+          "en": "At that moment, I finally knew who took away the coins under my pillow.",
+          "zh": "在那個時刻，我終於知道是誰拿走我枕頭下的錢幣了。"
+        }
+      ],
+      "grammar": [
+        {
+          "zh": "（p.3 句型）我每天「一」放學回家，「就」檢查硬幣是否還在。",
+          "prompt": "I checked to see if my coins were still there ______ I came back from school every day.",
+          "options": [
+            "as soon as",
+            "in order to",
+            "instead of",
+            "because of"
+          ],
+          "answer": "as soon as",
+          "fullSentence": "I checked to see if my coins were still there as soon as I came back from school every day.",
+          "hint": "老師筆記重點：As soon as S V, S V. = 「一…就…」。"
+        },
+        {
+          "zh": "（p.4 課本筆記：過去完成式 had + V.P.P）放學回來發現硬幣「早已經消失」了。",
+          "prompt": "When I came back from school, I found that the coins under my pillow ______.",
+          "options": [
+            "had disappeared",
+            "has disappeared",
+            "have disappeared",
+            "disappearing"
+          ],
+          "answer": "had disappeared",
+          "fullSentence": "When I came back from school, I found that the coins under my pillow had disappeared.",
+          "hint": "老師筆記重點：比過去動作（found）更早發生的事，要用過去完成式 had + 過去分詞（had disappeared）！"
+        },
+        {
+          "zh": "（p.4 句型）更糟的是，我沒有看到電腦「作為回報」。",
+          "prompt": "What's worse, I didn't see a computer ______.",
+          "options": [
+            "in return",
+            "right away",
+            "at times",
+            "in front"
+          ],
+          "answer": "in return",
+          "fullSentence": "What's worse, I didn't see a computer in return.",
+          "hint": "in return = 作為回報、交換。"
+        },
+        {
+          "zh": "（p.4 課本筆記：throw 三態）我對枕頭很生氣，把它「丟」進衣櫃裡。",
+          "prompt": "I was so mad at my pillow that I ______ it into my closet.",
+          "options": [
+            "threw",
+            "throwed",
+            "thrown",
+            "throw"
+          ],
+          "answer": "threw",
+          "fullSentence": "I was so mad at my pillow that I threw it into my closet.",
+          "hint": "老師筆記重點：throw（原形）- threw（過去式）- thrown（過去分詞）。"
+        },
+        {
+          "zh": "（p.5 課本筆記：wake 三態）隔天早上，當媽媽「叫醒」我時…",
+          "prompt": "The next day, when my mother ______ me up in the morning, I saw my pillow.",
+          "options": [
+            "woke",
+            "waked",
+            "woken",
+            "wake"
+          ],
+          "answer": "woke",
+          "fullSentence": "The next day, when my mother woke me up in the morning, I saw my pillow.",
+          "hint": "老師筆記重點：wake（原形）- woke（過去式）- woken（過去分詞）。"
+        },
+        {
+          "zh": "（p.5 課本筆記：lie 躺著）我看見我的枕頭正「躺」在我旁邊。",
+          "prompt": "I saw my pillow ______ next to me.",
+          "options": [
+            "lying",
+            "lieing",
+            "laid",
+            "lied"
+          ],
+          "answer": "lying",
+          "fullSentence": "I saw my pillow lying next to me.",
+          "hint": "lie（躺）加上 ing 要把 ie 改成 y，變成 lying！（過去式是 lay，過去分詞 lain；說謊才是 lied）"
+        },
+        {
+          "zh": "（p.5 課本筆記：burst into + N vs. burst out + V-ing）我嚇到突然大哭起來。",
+          "prompt": "I was so scared that I burst ______ tears.",
+          "options": [
+            "into",
+            "out",
+            "in",
+            "on"
+          ],
+          "answer": "into",
+          "fullSentence": "I was so scared that I burst into tears.",
+          "hint": "老師筆記重點：burst into + 名詞（tears / laughter）；burst out + V-ing（crying / laughing）！"
+        },
+        {
+          "zh": "（p.5 課本筆記進階）換成動名詞 crying 時，burst 後面要配哪個字？",
+          "prompt": "She was so scared that she burst ______ crying.",
+          "options": [
+            "out",
+            "into",
+            "up",
+            "away"
+          ],
+          "answer": "out",
+          "fullSentence": "She was so scared that she burst out crying.",
+          "hint": "老師筆記重點：burst out + V-ing（crying / laughing）！"
+        },
+        {
+          "zh": "（p.5 句型）「令我驚訝的是」，我看到書桌上有台新電腦。",
+          "prompt": "______ my surprise, I saw a new computer on my desk.",
+          "options": [
+            "To",
+            "In",
+            "At",
+            "For"
+          ],
+          "answer": "To",
+          "fullSentence": "To my surprise, I saw a new computer on my desk.",
+          "hint": "To one's surprise = 令某人驚訝的是，介系詞固定用 To！"
+        },
+        {
+          "zh": "（p.5 句型）它和我夢想中的電腦「不一樣」。",
+          "prompt": "It was different ______ the computer that I had dreamed of.",
+          "options": [
+            "from",
+            "with",
+            "to",
+            "of"
+          ],
+          "answer": "from",
+          "fullSentence": "It was different from the computer that I had dreamed of.",
+          "hint": "be different from... = 與…不同，固定配介系詞 from！"
+        },
+        {
+          "zh": "（p.5 句型）玩具電腦已經「夠好了」。",
+          "prompt": "A toy computer is ______.",
+          "options": [
+            "good enough",
+            "enough good",
+            "well enough",
+            "enough well"
+          ],
+          "answer": "good enough",
+          "fullSentence": "A toy computer is good enough.",
+          "hint": "enough 修飾形容詞時，要放在形容詞「後面」，所以是 good enough！"
+        },
+        {
+          "zh": "（p.5 課本筆記：know & take 三態）我終於「知道」是誰「拿走」了錢幣。",
+          "prompt": "At that moment, I finally ______ who ______ away the coins under my pillow.",
+          "options": [
+            "knew / took",
+            "knowed / taked",
+            "known / taken",
+            "knew / taken"
+          ],
+          "answer": "knew / took",
+          "fullSentence": "At that moment, I finally knew who took away the coins under my pillow.",
+          "hint": "老師筆記重點：know-knew-known；take-took-taken，過去式是 knew 與 took！"
+        }
+      ]
+    },
+    {
+      "id": "w3_reader_farmer",
+      "icon": "🌾",
+      "title": "新讀本《The Farmer and the Businessman》",
+      "subtitle": "讀本 5 上 p.28–37：中英朗讀＋閱讀理解 10 題（含重點劃線片語）",
+      "badge": "🌾 快樂農夫閱讀達人",
+      "reading": [
+        {
+          "title": "The Farmer and the Businessman (Part 1: p.28–31)",
+          "paragraphs": [
+            "A farmer and his son live in the country. Their house is made of wood. There is a farm just in front of their house. On one part of the farm, they grow fruits and vegetables. On the other part of the farm, they keep chickens and ducks. There is a stable behind their house. In the stable, they keep a horse.",
+            "Every morning after breakfast, the farmer and his son work on the farm. While they work, the farmer teaches his son how to farm. When they are tired, they have a break. They have a good time talking to the horse. Sometimes, the son runs around the house. He feeds the horse, cleans the stable, and speaks to the horse.",
+            "At noon, the farmer and his son come back for lunch. After they eat lunch, they go to the stable. They get on the horse and start on their trip. They cross a big field. They cross a mountain. On the two hours' trip, they sing songs. Sometimes, the father tells stories or jokes. They sing, talk, and laugh all the way.",
+            "They stop before a river. There, the father ties the horse to a big tree. He and his son sit under the big tree. Then they take out their old fishing rod and start fishing. While they fish, the father talks to his son happily. The river is clear. There are many fish in the river. In about ten minutes, they catch two fish. After that, they jump on their horse and go back home with the fish.",
+            "The farmer and his son know a neighbor nearby. The neighbor has a big, handsome house with a lot of land. On the land there is nothing but a few trees. The neighbor is a businessman. The businessman is rich. He makes a lot of money by selling houses."
+          ],
+          "sentencePairs": [
+            {
+              "en": "A farmer and his son live in the country.",
+              "zh": "一位農夫和他的兒子住在鄉下。"
+            },
+            {
+              "en": "Their house is made of wood.",
+              "zh": "他們的房子是用木頭做的。"
+            },
+            {
+              "en": "There is a farm just in front of their house.",
+              "zh": "他們家正前面有一座農場。"
+            },
+            {
+              "en": "On one part of the farm, they grow fruits and vegetables.",
+              "zh": "在農場的一邊，他們種水果和蔬菜。"
+            },
+            {
+              "en": "On the other part of the farm, they keep chickens and ducks.",
+              "zh": "在農場的另一邊，他們飼養雞和鴨。"
+            },
+            {
+              "en": "There is a stable behind their house.",
+              "zh": "他們家後面有一間馬廄。"
+            },
+            {
+              "en": "In the stable, they keep a horse.",
+              "zh": "在馬廄裡，他們養了一匹馬。"
+            },
+            {
+              "en": "Every morning after breakfast, the farmer and his son work on the farm.",
+              "zh": "每天早上吃完早餐後，農夫和兒子都在農場工作。"
+            },
+            {
+              "en": "While they work, the farmer teaches his son how to farm.",
+              "zh": "在他們工作的同時，農夫教兒子如何耕種。"
+            },
+            {
+              "en": "When they are tired, they have a break.",
+              "zh": "當他們累了，他們就中斷休息。"
+            },
+            {
+              "en": "They have a good time talking to the horse.",
+              "zh": "他們跟馬兒說話聊得很開心。"
+            },
+            {
+              "en": "Sometimes, the son runs around the house.",
+              "zh": "有時候，兒子會在房子周圍奔跑。"
+            },
+            {
+              "en": "He feeds the horse, cleans the stable, and speaks to the horse.",
+              "zh": "他餵食馬兒、清理馬廄，並和馬兒說話。"
+            },
+            {
+              "en": "At noon, the farmer and his son come back for lunch.",
+              "zh": "在中午，農夫和兒子回來用午餐。"
+            },
+            {
+              "en": "After they eat lunch, they go to the stable.",
+              "zh": "吃完午餐後，他們走到馬廄。"
+            },
+            {
+              "en": "They get on the horse and start on their trip.",
+              "zh": "他們騎上馬，開始他們的旅程。"
+            },
+            {
+              "en": "They cross a big field.",
+              "zh": "他們跨越一片大田野。"
+            },
+            {
+              "en": "They cross a mountain.",
+              "zh": "他們越過一座山。"
+            },
+            {
+              "en": "On the two hours' trip, they sing songs.",
+              "zh": "在兩小時的旅程中，他們唱歌。"
+            },
+            {
+              "en": "Sometimes, the father tells stories or jokes.",
+              "zh": "有時候，爸爸會講故事或說笑話。"
+            },
+            {
+              "en": "They sing, talk, and laugh all the way.",
+              "zh": "他們一路上唱歌、聊天又大笑。"
+            },
+            {
+              "en": "They stop before a river.",
+              "zh": "他們在一條小河前停了下來。"
+            },
+            {
+              "en": "There, the father ties the horse to a big tree.",
+              "zh": "在那裡，爸爸將馬綁到一棵大樹上。"
+            },
+            {
+              "en": "He and his son sit under the big tree.",
+              "zh": "他和兒子坐在大樹下。"
+            },
+            {
+              "en": "Then they take out their old fishing rod and start fishing.",
+              "zh": "然後他們拿出舊釣魚竿開始釣魚。"
+            },
+            {
+              "en": "While they fish, the father talks to his son happily.",
+              "zh": "他們釣魚的時候，爸爸開心地和兒子聊天。"
+            },
+            {
+              "en": "The river is clear.",
+              "zh": "這條河水很清澈。"
+            },
+            {
+              "en": "There are many fish in the river.",
+              "zh": "河裡有許多魚。"
+            },
+            {
+              "en": "In about ten minutes, they catch two fish.",
+              "zh": "大約十分鐘內，他們就釣到兩條魚。"
+            },
+            {
+              "en": "After that, they jump on their horse and go back home with the fish.",
+              "zh": "那之後，他們跳上馬，帶著魚回家。"
+            },
+            {
+              "en": "The farmer and his son know a neighbor nearby.",
+              "zh": "農夫和兒子認識一位住在附近的鄰居。"
+            },
+            {
+              "en": "The neighbor has a big, handsome house with a lot of land.",
+              "zh": "這位鄰居有一棟又大又氣派的房子和一大片土地。"
+            },
+            {
+              "en": "On the land there is nothing but a few trees.",
+              "zh": "在這片土地上什麼都沒有，只有幾棵樹。"
+            },
+            {
+              "en": "The neighbor is a businessman.",
+              "zh": "這位鄰居是一位商人。"
+            },
+            {
+              "en": "The businessman is rich.",
+              "zh": "這位商人很有錢。"
+            },
+            {
+              "en": "He makes a lot of money by selling houses.",
+              "zh": "他靠著賣房子賺了很多錢。"
+            }
+          ],
+          "questions": [
+            {
+              "q": "What is the farmer's house made of?",
+              "options": [
+                "Wood",
+                "Stone",
+                "Glass",
+                "Brick"
+              ],
+              "answer": "Wood",
+              "hint": "看看第 1 段第 2 句：Their house is made of wood."
+            },
+            {
+              "q": "Where is the stable, and what animal do they keep in it?",
+              "options": [
+                "Behind their house; a horse",
+                "In front of their house; chickens and ducks",
+                "By the river; two fish",
+                "In the city; a dog"
+              ],
+              "answer": "Behind their house; a horse",
+              "hint": "找找第 1 段最後兩句：There is a stable behind their house. In the stable, they keep a horse."
+            },
+            {
+              "q": "How long is the father and son's trip to the river?",
+              "options": [
+                "Two hours",
+                "Ten minutes",
+                "One hour",
+                "All day"
+              ],
+              "answer": "Two hours",
+              "hint": "找找第 3 段：On the two hours' trip, they sing songs.（注意十分鐘是釣魚花的時間喔！）"
+            },
+            {
+              "q": "How long does it take them to catch two fish in the clear river?",
+              "options": [
+                "About ten minutes",
+                "Two hours",
+                "Half an hour",
+                "At noon"
+              ],
+              "answer": "About ten minutes",
+              "hint": "找找第 4 段：In about ten minutes, they catch two fish."
+            },
+            {
+              "q": "How does the rich neighbor (the businessman) make a lot of money?",
+              "options": [
+                "By selling houses",
+                "By selling fish",
+                "By growing fruits and vegetables",
+                "By raising horses"
+              ],
+              "answer": "By selling houses",
+              "hint": "找找第 5 段最後一句：He makes a lot of money by selling houses."
+            }
+          ]
+        },
+        {
+          "title": "The Farmer and the Businessman (Part 2: p.32–37)",
+          "paragraphs": [
+            "Most of the time, he lives in the city. On holidays, he will drive his new car to live in his big, handsome house in the country. Every time the businessman sees the father and son working on their farm, he waves and says hello to them. In his mind, he feels sorry for them because they look dirty. When he enters his own big, handsome house, he looks at himself in the mirror. A successful businessman wearing a new, black suit, he says to himself. He feels so proud of himself.",
+            "At times, the businessman sees the father and son riding the horse. At other times, he sees them fishing by the river. Seeing them, the rich businessman always has a very big question. He always drives past them without stopping to ask them. He is just too busy. One day, when the businessman is driving past the river, he sees the father and the son. They are leaving the river with the fish in their bucket. The businessman feels he has to ask the question once and for all.",
+            "He stops his car and waves at them. The father and son wave back. \"Excuse me,\" asks the businessman, \"how many fish did you get this time?\" \"Two,\" answers the farmer. \"Just two?\" asks the businessman. \"You travel this far only to catch two fish?\" asks the surprised businessman. \"Yes,\" the farmer answers with a smile. \"We each eat one fish every day, so we need only two.\" \"You both ride the horse from the other side of the mountain. That's a long trip! And you stay here only for a short while before you go back home.\"",
+            "\"What's wrong about that?\" asks the farmer. \"I mean,\" says the businessman, \"because you come a long way, why don't you catch more fish and take them home?\" \"Why should I catch more fish?\" asks the farmer. \"If you catch more fish,\" the proud businessman says, \"you can make money by selling them.\" He thinks he is helping the farmer and his son.",
+            "\"Make money?\" the farmer says, scratching his head. \"Why should I make money?\" The businessman thinks that this farmer is stupid, but he decides to let him know the power of money. \"Don't you know that money brings happiness?\" the rich man says. \"Didn't you hear that money makes our life better?\" The farmer looks at his son. He turns and says to the businessman, \"But we are already happy and we live very well.\" The rich man thinks again that the farmer is stupid. He decides to explain,"
+          ],
+          "sentencePairs": [
+            {
+              "en": "Most of the time, he lives in the city.",
+              "zh": "多半時間，他都住在城市裡。"
+            },
+            {
+              "en": "On holidays, he will drive his new car to live in his big, handsome house in the country.",
+              "zh": "在假日，他會開著他的新車到鄉下那棟又大又氣派的房子住。"
+            },
+            {
+              "en": "Every time the businessman sees the father and son working on their farm, he waves and says hello to them.",
+              "zh": "每次商人看到父子倆在農場工作，都會揮手向他們打招呼。"
+            },
+            {
+              "en": "In his mind, he feels sorry for them because they look dirty.",
+              "zh": "在他的心中，他替他們感到難過，因為他們看起來髒髒的。"
+            },
+            {
+              "en": "When he enters his own big, handsome house, he looks at himself in the mirror.",
+              "zh": "當他走進自己又大又氣派的房子時，他在鏡子裡看著自己。"
+            },
+            {
+              "en": "A successful businessman wearing a new, black suit, he says to himself.",
+              "zh": "「一位穿著嶄新黑西裝的成功商人，」他自言自語道。"
+            },
+            {
+              "en": "He feels so proud of himself.",
+              "zh": "他為自己感到非常光榮。"
+            },
+            {
+              "en": "At times, the businessman sees the father and son riding the horse.",
+              "zh": "有時，商人看到父子倆騎著馬。"
+            },
+            {
+              "en": "At other times, he sees them fishing by the river.",
+              "zh": "其他時候，他看到他們在河邊釣魚。"
+            },
+            {
+              "en": "Seeing them, the rich businessman always has a very big question.",
+              "zh": "看著他們，這位有錢商人一直有一個很大的疑問。"
+            },
+            {
+              "en": "He always drives past them without stopping to ask them.",
+              "zh": "他總是開車經過他們，沒有停下來問他們。"
+            },
+            {
+              "en": "He is just too busy.",
+              "zh": "他就是太忙了。"
+            },
+            {
+              "en": "One day, when the businessman is driving past the river, he sees the father and the son.",
+              "zh": "有一天，當商人開車經過河邊時，他看見了父子倆。"
+            },
+            {
+              "en": "They are leaving the river with the fish in their bucket.",
+              "zh": "他們正提著水桶裡的魚離開河邊。"
+            },
+            {
+              "en": "The businessman feels he has to ask the question once and for all.",
+              "zh": "商人覺得他必須徹底問個清楚。"
+            },
+            {
+              "en": "He stops his car and waves at them.",
+              "zh": "他停下車對他們揮手。"
+            },
+            {
+              "en": "The father and son wave back.",
+              "zh": "父子倆也揮手回應。"
+            },
+            {
+              "en": "\"Excuse me,\" asks the businessman, \"how many fish did you get this time?\"",
+              "zh": "「不好意思，」商人問，「你們這次釣到幾條魚？」"
+            },
+            {
+              "en": "\"Two,\" answers the farmer.",
+              "zh": "「兩條，」農夫回答。"
+            },
+            {
+              "en": "\"Just two?\" asks the businessman.",
+              "zh": "「只有兩條？」商人問。"
+            },
+            {
+              "en": "\"You travel this far only to catch two fish?\" asks the surprised businessman.",
+              "zh": "「你們旅行這麼遠，只為了釣兩條魚？」驚訝的商人問道。"
+            },
+            {
+              "en": "\"Yes,\" the farmer answers with a smile.",
+              "zh": "「是的，」農夫微笑著回答。"
+            },
+            {
+              "en": "\"We each eat one fish every day, so we need only two.\"",
+              "zh": "「我們每個人每天吃一條魚，所以我們只需要兩條。」"
+            },
+            {
+              "en": "\"You both ride the horse from the other side of the mountain. That's a long trip!\"",
+              "zh": "「你們兩個都從山的另一邊騎馬過來。那是一段很長的旅程！」"
+            },
+            {
+              "en": "\"And you stay here only for a short while before you go back home.\"",
+              "zh": "「而且你們只待在這裡一小會兒就回家了。」"
+            },
+            {
+              "en": "\"What's wrong about that?\" asks the farmer.",
+              "zh": "「這樣有什麼不對？」農夫問。"
+            },
+            {
+              "en": "\"I mean,\" says the businessman, \"because you come a long way, why don't you catch more fish and take them home?\"",
+              "zh": "「我的意思是，」商人說，「既然你們大老遠跑來，為什麼不多釣一點魚帶回家？」"
+            },
+            {
+              "en": "\"Why should I catch more fish?\" asks the farmer.",
+              "zh": "「我為什麼應該多釣魚？」農夫問。"
+            },
+            {
+              "en": "\"If you catch more fish,\" the proud businessman says, \"you can make money by selling them.\"",
+              "zh": "「如果你釣更多魚，」驕傲的商人說，「你就可以藉著賣牠們來賺錢。」"
+            },
+            {
+              "en": "He thinks he is helping the farmer and his son.",
+              "zh": "他以為自己在幫助農夫和他的兒子。"
+            },
+            {
+              "en": "\"Make money?\" the farmer says, scratching his head. \"Why should I make money?\"",
+              "zh": "「賺錢？」農夫抓著頭說。「我為什麼要賺錢？」"
+            },
+            {
+              "en": "The businessman thinks that this farmer is stupid, but he decides to let him know the power of money.",
+              "zh": "商人覺得這個農夫很愚笨，但他決定讓農夫知道金錢的力量。"
+            },
+            {
+              "en": "\"Don't you know that money brings happiness?\" the rich man says.",
+              "zh": "「難道你不知道金錢帶來快樂嗎？」有錢人說。"
+            },
+            {
+              "en": "\"Didn't you hear that money makes our life better?\"",
+              "zh": "「你沒聽說過金錢讓我們的生活更好嗎？」"
+            },
+            {
+              "en": "The farmer looks at his son. He turns and says to the businessman, \"But we are already happy and we live very well.\"",
+              "zh": "農夫看著他的兒子，轉身對商人說：「但我們已經很快樂，而且過得很好了。」"
+            },
+            {
+              "en": "The rich man thinks again that the farmer is stupid. He decides to explain,",
+              "zh": "有錢人再次覺得農夫很愚笨，他決定向農夫解釋，"
+            }
+          ],
+          "questions": [
+            {
+              "q": "When does the businessman live in his house in the country?",
+              "options": [
+                "On holidays",
+                "Every morning",
+                "Only at noon",
+                "Every school day"
+              ],
+              "answer": "On holidays",
+              "hint": "找找第 1 段前兩句：Most of the time, he lives in the city. On holidays, he will drive his new car to live in his big, handsome house in the country."
+            },
+            {
+              "q": "Why does the businessman feel sorry for the father and son in his mind?",
+              "options": [
+                "Because they look dirty",
+                "Because they have no horse",
+                "Because they cannot catch any fish",
+                "Because they live in the city"
+              ],
+              "answer": "Because they look dirty",
+              "hint": "找找第 1 段：In his mind, he feels sorry for them because they look dirty."
+            },
+            {
+              "q": "Why does the farmer catch only two fish each time?",
+              "options": [
+                "Because he and his son each eat one fish every day",
+                "Because there are only two fish in the river",
+                "Because their bucket is too small",
+                "Because the businessman asks them to stop"
+              ],
+              "answer": "Because he and his son each eat one fish every day",
+              "hint": "找找第 3 段農夫的回答：We each eat one fish every day, so we need only two."
+            },
+            {
+              "q": "What does the proud businessman suggest the farmer do with more fish?",
+              "options": [
+                "Make money by selling them",
+                "Give them to the horse",
+                "Cook a big dinner for the neighbors",
+                "Put them back into the river"
+              ],
+              "answer": "Make money by selling them",
+              "hint": "找找第 4 段：If you catch more fish, you can make money by selling them."
+            },
+            {
+              "q": "When the rich man says money brings happiness and makes life better, what does the farmer answer?",
+              "options": [
+                "We are already happy and we live very well.",
+                "Please teach me how to sell houses.",
+                "I want to buy a new black suit too.",
+                "We will catch ten fish tomorrow."
+              ],
+              "answer": "We are already happy and we live very well.",
+              "hint": "找找第 5 段農夫看著兒子後的回答：But we are already happy and we live very well."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
