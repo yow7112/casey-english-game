@@ -1741,6 +1741,432 @@
       flex-wrap: wrap;
     }
 
+    /* ===================================================================== */
+    /* 📖 互動閱讀複習專區（Apple Pencil 點字翻譯＋雙軌真人音檔）             */
+    /* ===================================================================== */
+    .review-promo-card {
+      background: linear-gradient(135deg, #FFF9EE 0%, #EEF8F2 55%, #FFF2F6 100%);
+      border: 2.5px solid #A8D5BA;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-promo-title {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+    }
+
+    .review-promo-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .review-promo-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-audio-card {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FAF3E3 100%);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .review-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .review-track-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-track-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--wood-light);
+      background: #fff;
+      color: var(--wood-deep);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .review-track-btn.active {
+      background: linear-gradient(180deg, #74B48C 0%, #56966E 100%);
+      color: #fff;
+      border-color: #3E7353;
+      box-shadow: 0 3px 8px rgba(74, 124, 89, 0.25);
+    }
+
+    .review-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--green-soft);
+      color: var(--green-deep);
+      border: 1.5px solid var(--green-mint);
+    }
+
+    .review-source-badge.ai {
+      background: #F4F0FF;
+      color: #5A3E85;
+      border-color: #CBB8EE;
+    }
+
+    .review-mp3-box {
+      background: #fff;
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .review-mp3-el {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .review-mp3-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-speed-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--cream-warm);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wood-light);
+    }
+
+    .review-speed-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: transparent;
+      color: var(--wood-dark);
+      min-height: 32px;
+    }
+
+    .review-speed-btn.active {
+      background: var(--gold);
+      color: #5C3A00;
+    }
+
+    .review-import-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--wood-light);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .review-import-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--cream);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .review-article-card {
+      background: #FFFDF8;
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .review-section {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed var(--wood-light);
+    }
+
+    .review-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .review-section-title {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--wood-deep);
+    }
+
+    .review-notes-box {
+      background: #FFF9E6;
+      border: 1.5px dashed #E8B954;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #6B4400;
+    }
+
+    .review-notes-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .review-notes-box li {
+      margin-bottom: 4px;
+    }
+
+    .review-sentence-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid #F3E6D3;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .review-sentence-row.playing-sent {
+      background: #FFF9E6;
+      border-color: var(--gold);
+    }
+
+    .review-sent-spk {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFF6E5;
+      border: 1.5px solid #EBC791;
+      color: #7A4B1E;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .review-sent-spk:active {
+      transform: scale(0.92);
+      background: var(--gold-soft);
+    }
+
+    .review-sent-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .review-sent-en {
+      font-size: var(--review-font-size, 1.24rem);
+      line-height: 1.95;
+      color: #2E2218;
+      word-spacing: 2px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .review-sent-zh {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      color: #5E7A66;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .review-article-card.hide-zh .review-sent-zh {
+      display: none;
+    }
+
+    .review-article-card.hide-notes .review-notes-box {
+      display: none;
+    }
+
+    .rw {
+      display: inline;
+      cursor: pointer;
+      border-radius: 7px;
+      padding: 2px 3px;
+      transition: background 0.12s ease, color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .rw:hover {
+      background: #FFF3D1;
+    }
+
+    .rw-phrase {
+      border-bottom: 2.5px dotted #E5A93B;
+      background: rgba(255, 243, 209, 0.35);
+    }
+
+    .rw.active-word {
+      background: #F4B942 !important;
+      color: #4A2800 !important;
+      font-weight: 800;
+    }
+
+    /* 單字翻譯與例句彈出小卡（iPad 底部浮動卡片） */
+    .vocab-sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 38, 22, 0.32);
+      z-index: 9998;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .vocab-sheet-overlay.open {
+      display: flex;
+    }
+
+    .vocab-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #FFFDF7;
+      border: 3px solid var(--wood);
+      border-radius: 24px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 16px 40px rgba(60, 35, 15, 0.28);
+      animation: sheetSlideUp 0.2s ease-out;
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .vocab-phrase-banner {
+      background: linear-gradient(135deg, #FFF7DB 0%, #FFEED4 100%);
+      border: 2px solid #F0C45A;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .vocab-word-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .vocab-word-main {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--wood-deep);
+      letter-spacing: 0.3px;
+    }
+
+    .vocab-pos-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid var(--green-mint);
+    }
+
+    .vocab-phonics-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFF6DC;
+      color: #8A5A00;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid #F6D277;
+    }
+
+    .vocab-zh-big {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #2E5E40;
+      margin: 4px 0 10px;
+    }
+
+    .vocab-note-pill {
+      background: #FFF0F3;
+      border: 1.5px solid var(--pink);
+      color: #8E2A40;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .vocab-example-box {
+      background: #FAF3E3;
+      border: 1.5px solid var(--wood-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .review-finish-box {
+      text-align: center;
+      background: linear-gradient(135deg, #FFF9DB 0%, #EEF8F2 100%);
+      border: 2.5px dashed var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+    }
+
     .remember-row {
       display: flex;
       align-items: center;
@@ -1770,13 +2196,14 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端極速版 · W3</span></p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端互動閱讀版 · W3</span></p>
         </div>
       </div>
       <div class="top-actions">
         <div class="user-pill" id="userPill" style="display:none;"></div>
         <div class="star-pill" id="globalStarPill" style="display:none;">⭐ <span id="globalStars">0</span></div>
         <button type="button" class="cloud-pill" id="cloudSyncPill" style="display:none;" onclick="manualCloudSync()" title="點擊立即與雲端同步">☁️ 雲端同步</button>
+        <button class="btn btn-primary" id="reviewNavBtn" style="display:none; min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="openReviewZone(0)">📖 閱讀複習</button>
         <button class="btn btn-pink" id="dollhouseNavBtn" style="display:none; min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="openDollhouse('room')">🏡 我的娃娃屋</button>
         <button class="btn btn-wood" id="backMenuBtn" style="display:none; min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="returnToMenu()">🌿 返回選單</button>
         <button class="btn btn-soft" id="logoutBtn" style="display:none; min-height:40px; padding:6px 12px; font-size:0.88rem;" onclick="logoutUser()">🚪 切換帳號</button>
@@ -1787,6 +2214,10 @@
   </div>
 
   <div class="star-burst" id="starBurst">⭐ +1</div>
+  <input type="file" id="reviewAudioFileInput" accept="audio/*,.mp3,.m4a" style="display:none;" onchange="handleReviewAudioFileSelected(event)" />
+  <div class="vocab-sheet-overlay" id="vocabSheetOverlay" onclick="handleVocabOverlayClick(event)">
+    <div class="vocab-sheet" id="vocabSheetContent" onclick="event.stopPropagation()"></div>
+  </div>
 
   <script>
     // =========================================================================
@@ -3091,6 +3522,8 @@
     }
 
     let WEEKS = [];
+    let VOCAB_DICT = { words: {}, phrases: {} };
+    let SORTED_PHRASE_KEYS = [];
 
     function getAllUnits() {
       const all = [];
@@ -3174,6 +3607,20 @@
             // 若尚未上傳該週檔案則靜默略過
           }
         }
+        // 載入全文章單字與片語字典（供互動閱讀專區 Apple Pencil 點字翻譯與例句使用）
+        try {
+          const dictRes = await fetch("vocab_dict.json", { cache: "no-store" });
+          if (dictRes.ok) {
+            const dJson = await dictRes.json();
+            if (dJson && typeof dJson === "object") {
+              VOCAB_DICT = {
+                words: dJson.words && typeof dJson.words === "object" ? dJson.words : {},
+                phrases: dJson.phrases && typeof dJson.phrases === "object" ? dJson.phrases : {}
+              };
+              SORTED_PHRASE_KEYS = Object.keys(VOCAB_DICT.phrases).sort((a, b) => b.length - a.length);
+            }
+          }
+        } catch (dictErr) {}
         state.selectedWeekId = WEEKS[WEEKS.length - 1].id;
         state.dataStatus = "ready";
         render();
@@ -4711,7 +5158,16 @@
       dhToast: "",
       dhToastType: "good",
       gachaSpinning: false,
-      gachaResult: null // { item, isNew, refund }
+      gachaResult: null, // { item, isNew, refund }
+      // 互動閱讀複習專區狀態
+      reviewPassageIdx: 0,
+      reviewTrack: "en", // en | bi
+      reviewUseAi: false,
+      reviewFontSize: 1.24, // 1.05 | 1.24 | 1.44
+      reviewShowZh: false,
+      reviewShowNotes: true,
+      reviewAudioRate: 1.0,
+      reviewToast: ""
     };
 
     function shuffle(arr) {
@@ -4726,6 +5182,7 @@
     function updateHeader() {
       const backBtn = document.getElementById("backMenuBtn");
       const dhBtn = document.getElementById("dollhouseNavBtn");
+      const reviewBtn = document.getElementById("reviewNavBtn");
       const logoutBtn = document.getElementById("logoutBtn");
       const userPill = document.getElementById("userPill");
       const starPill = document.getElementById("globalStarPill");
@@ -4734,6 +5191,7 @@
       if (!state.user || state.view === "login") {
         backBtn.style.display = "none";
         dhBtn.style.display = "none";
+        if (reviewBtn) reviewBtn.style.display = "none";
         logoutBtn.style.display = "none";
         userPill.style.display = "none";
         starPill.style.display = "none";
@@ -4746,17 +5204,27 @@
       logoutBtn.style.display = "inline-flex";
       starSpan.textContent = `可用 ${formatAvailableStars(getAvailableStars())}`;
 
+      const curWeek = getCurrentWeek();
+      const hasReview = !!(curWeek && Array.isArray(curWeek.reviewPassages) && curWeek.reviewPassages.length > 0);
+
       if (state.view === "menu") {
         backBtn.style.display = "none";
         dhBtn.style.display = "inline-flex";
+        if (reviewBtn) reviewBtn.style.display = hasReview ? "inline-flex" : "none";
       } else if (state.view === "dollhouse") {
         backBtn.style.display = "inline-flex";
         dhBtn.style.display = "none";
+        if (reviewBtn) reviewBtn.style.display = "none";
+      } else if (state.view === "review") {
+        backBtn.style.display = "inline-flex";
+        dhBtn.style.display = "inline-flex";
+        if (reviewBtn) reviewBtn.style.display = "none";
       } else {
         backBtn.style.display = "inline-flex";
         dhBtn.style.display = "none";
+        if (reviewBtn) reviewBtn.style.display = "none";
       }
-  updateCloudStatusUI();
+      updateCloudStatusUI();
     }
 
     // =========================================================================
@@ -4929,6 +5397,8 @@
 
     function returnToMenu() {
       stopSpeech();
+      pauseReviewMp3IfPlaying();
+      closeVocabPopup();
       if (state.view === "stage" && state.unit) {
         syncUnitStageCheckpoint({ immediate: true });
       }
@@ -4936,11 +5406,14 @@
       state.unit = null;
       state.dhSelectedUid = null;
       state.dhToast = "";
+      state.reviewToast = "";
       render();
     }
 
     function openDollhouse(tab = "room") {
       stopSpeech();
+      pauseReviewMp3IfPlaying();
+      closeVocabPopup();
       state.view = "dollhouse";
       state.dhTab = tab;
       state.dhSelectedUid = null;
@@ -5115,6 +5588,8 @@
         renderMenu(root);
       } else if (state.view === "dollhouse") {
         renderDollhouse(root);
+      } else if (state.view === "review") {
+        renderReviewZone(root);
       } else if (state.view === "complete") {
         renderComplete(root);
       } else {
@@ -5354,6 +5829,21 @@
             ${weekOptionsHtml}
           </select>
         </section>
+        ${currentWeek && Array.isArray(currentWeek.reviewPassages) && currentWeek.reviewPassages.length > 0 ? `
+          <section class="review-promo-card">
+            <div>
+              <h3 class="review-promo-title">📖 本週互動閱讀複習專區（Apple Pencil 點字翻譯＋真人音檔）</h3>
+              <p class="review-promo-sub">點文章裡任何一個單字都能看中文翻譯與四年級實用例句，還能聽補習班全英／中英真人 MP3 喔！</p>
+            </div>
+            <div class="review-promo-btns">
+              ${currentWeek.reviewPassages.map((rp, idx) => `
+                <button class="btn ${idx === 0 ? "btn-primary" : "btn-gold"}" onclick="openReviewZone(${idx})">
+                  ${escapeHtml(rp.tabLabel)}
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        ` : ""}
         <section class="unit-grid">
           ${cardsHtml}
         </section>
@@ -6761,6 +7251,737 @@
           </div>
         </section>
       `;
+    }
+
+    // =========================================================================
+    // 📖 互動閱讀複習專區：IndexedDB 本機音檔 + GitHub 雲端音檔 + AI 備援 + 點字字典
+    // =========================================================================
+    const AUDIO_DB_NAME = "ForestDollhouseAudioDB";
+    const AUDIO_STORE_NAME = "tracks";
+    const REVIEW_MP3_RATE_KEY = "forest_dollhouse_review_mp3_rate_v1";
+    const REVIEW_MP3_RATES = [0.75, 0.85, 1.0, 1.2];
+
+    const audioObjectUrlCache = {};   // key -> objectURL
+    const audioLocalMetaCache = {};   // key -> { filename, size, updatedAt } | null
+    const audioRemoteCheckCache = {}; // url -> true | false
+    let pendingImportSlot = null;     // { key, label }
+    let reviewAudioCheckSeq = 0;
+
+    try {
+      const savedMp3Rate = parseFloat(localStorage.getItem(REVIEW_MP3_RATE_KEY));
+      if (REVIEW_MP3_RATES.includes(savedMp3Rate)) {
+        state.reviewAudioRate = savedMp3Rate;
+      }
+    } catch (e) {}
+
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("此瀏覽器不支援 IndexedDB 本機音檔儲存"));
+          return;
+        }
+        const req = indexedDB.open(AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+            db.createObjectStore(AUDIO_STORE_NAME, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("開啟本機音檔資料庫失敗"));
+      });
+    }
+
+    async function saveLocalAudioTrack(key, file) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUDIO_STORE_NAME, "readwrite");
+        const store = tx.objectStore(AUDIO_STORE_NAME);
+        const record = {
+          key: key,
+          blob: file,
+          filename: file.name || (key + ".mp3"),
+          size: file.size || 0,
+          updatedAt: Date.now()
+        };
+        store.put(record);
+        tx.oncomplete = () => {
+          if (audioObjectUrlCache[key]) {
+            try { URL.revokeObjectURL(audioObjectUrlCache[key]); } catch (e) {}
+          }
+          audioObjectUrlCache[key] = URL.createObjectURL(file);
+          audioLocalMetaCache[key] = {
+            filename: record.filename,
+            size: record.size,
+            updatedAt: record.updatedAt
+          };
+          resolve(record);
+        };
+        tx.onerror = () => reject(tx.error || new Error("儲存音檔失敗"));
+      });
+    }
+
+    async function getLocalAudioTrack(key) {
+      if (audioObjectUrlCache[key] && audioLocalMetaCache[key]) {
+        return {
+          url: audioObjectUrlCache[key],
+          filename: audioLocalMetaCache[key].filename,
+          size: audioLocalMetaCache[key].size
+        };
+      }
+      if (audioLocalMetaCache[key] === null) return null;
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readonly");
+          const store = tx.objectStore(AUDIO_STORE_NAME);
+          const req = store.get(key);
+          req.onsuccess = () => {
+            const rec = req.result;
+            if (rec && rec.blob) {
+              const objUrl = URL.createObjectURL(rec.blob);
+              audioObjectUrlCache[key] = objUrl;
+              audioLocalMetaCache[key] = {
+                filename: rec.filename || (key + ".mp3"),
+                size: rec.size || 0,
+                updatedAt: rec.updatedAt || 0
+              };
+              resolve({ url: objUrl, filename: audioLocalMetaCache[key].filename, size: audioLocalMetaCache[key].size });
+            } else {
+              audioLocalMetaCache[key] = null;
+              resolve(null);
+            }
+          };
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deleteLocalAudioTrack(key) {
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(AUDIO_STORE_NAME, "readwrite");
+          tx.objectStore(AUDIO_STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+      if (audioObjectUrlCache[key]) {
+        try { URL.revokeObjectURL(audioObjectUrlCache[key]); } catch (e) {}
+        delete audioObjectUrlCache[key];
+      }
+      audioLocalMetaCache[key] = null;
+    }
+
+    async function checkRemoteAudioExists(url) {
+      if (!url) return false;
+      if (typeof audioRemoteCheckCache[url] === "boolean") {
+        return audioRemoteCheckCache[url];
+      }
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+        const ok = !!res.ok;
+        audioRemoteCheckCache[url] = ok;
+        return ok;
+      } catch (e) {
+        audioRemoteCheckCache[url] = false;
+        return false;
+      }
+    }
+
+    function pauseReviewMp3IfPlaying() {
+      const el = document.getElementById("reviewAudioEl");
+      if (el && !el.paused) {
+        try { el.pause(); } catch (e) {}
+      }
+    }
+
+    function getCurrentReviewPassages() {
+      const w = getCurrentWeek();
+      return (w && Array.isArray(w.reviewPassages)) ? w.reviewPassages : [];
+    }
+
+    function openReviewZone(passageIdx = 0) {
+      stopSpeech();
+      pauseReviewMp3IfPlaying();
+      closeVocabPopup();
+      const list = getCurrentReviewPassages();
+      if (list.length === 0) return;
+      state.view = "review";
+      state.reviewPassageIdx = Math.max(0, Math.min(passageIdx, list.length - 1));
+      state.reviewTrack = "en";
+      state.reviewUseAi = false;
+      state.reviewToast = "";
+      render();
+    }
+
+    function switchReviewPassage(idx) {
+      stopSpeech();
+      pauseReviewMp3IfPlaying();
+      closeVocabPopup();
+      state.reviewPassageIdx = idx;
+      state.reviewUseAi = false;
+      state.reviewToast = "";
+      render();
+    }
+
+    function switchReviewTrack(track) {
+      stopSpeech();
+      pauseReviewMp3IfPlaying();
+      state.reviewTrack = track;
+      state.reviewUseAi = false;
+      render();
+    }
+
+    function toggleReviewAiFallback(useAi) {
+      stopSpeech();
+      pauseReviewMp3IfPlaying();
+      state.reviewUseAi = !!useAi;
+      render();
+    }
+
+    // 即時調整字體、中文翻譯、老師筆記（不重繪整頁，完全不中斷正在播放的真人 MP3！）
+    function setReviewFontSize(sz) {
+      state.reviewFontSize = sz;
+      document.documentElement.style.setProperty("--review-font-size", sz + "rem");
+      document.querySelectorAll(".review-font-btn").forEach(btn => {
+        const active = parseFloat(btn.dataset.sz) === sz;
+        btn.style.background = active ? "var(--gold-soft)" : "#fff";
+        btn.style.borderColor = active ? "var(--gold)" : "var(--wood-light)";
+      });
+    }
+
+    function toggleReviewZh() {
+      state.reviewShowZh = !state.reviewShowZh;
+      const card = document.getElementById("reviewArticleCard");
+      const btn = document.getElementById("toggleReviewZhBtn");
+      if (card) card.classList.toggle("hide-zh", !state.reviewShowZh);
+      if (btn) {
+        btn.textContent = state.reviewShowZh ? "🇨🇳 隱藏中文翻譯" : "🇨🇳 顯示逐句中文";
+        btn.style.background = state.reviewShowZh ? "var(--green-soft)" : "#fff";
+        btn.style.borderColor = state.reviewShowZh ? "var(--green-mint)" : "var(--wood-light)";
+        btn.style.color = state.reviewShowZh ? "var(--green-deep)" : "var(--wood-deep)";
+      }
+    }
+
+    function toggleReviewNotes() {
+      state.reviewShowNotes = !state.reviewShowNotes;
+      const card = document.getElementById("reviewArticleCard");
+      const btn = document.getElementById("toggleReviewNotesBtn");
+      if (card) card.classList.toggle("hide-notes", !state.reviewShowNotes);
+      if (btn) {
+        btn.textContent = state.reviewShowNotes ? "📝 隱藏老師筆記" : "📝 顯示老師筆記";
+        btn.style.background = state.reviewShowNotes ? "var(--gold-soft)" : "#fff";
+        btn.style.borderColor = state.reviewShowNotes ? "var(--gold)" : "var(--wood-light)";
+      }
+    }
+
+    function triggerImportReviewAudio(slotKey, slotLabel) {
+      pendingImportSlot = { key: slotKey, label: slotLabel };
+      const inp = document.getElementById("reviewAudioFileInput");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    async function handleReviewAudioFileSelected(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file || !pendingImportSlot) return;
+      const { key, label } = pendingImportSlot;
+      pendingImportSlot = null;
+      try {
+        await saveLocalAudioTrack(key, file);
+        playSuccessSound();
+        state.reviewUseAi = false;
+        state.reviewToast = `✅ 已將「${file.name}」匯入至「${label}」（只存在這台裝置，下次打開免重匯！）`;
+        if (key.endsWith("_bi")) state.reviewTrack = "bi";
+        else if (key.endsWith("_en")) state.reviewTrack = "en";
+        render();
+      } catch (err) {
+        playGentleWrongSound();
+        alert("匯入音檔失敗：" + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    async function confirmDeleteLocalAudio(slotKey, slotLabel) {
+      if (!confirm(`確定要清除這台裝置上已匯入的「${slotLabel}」音檔嗎？（不會影響雲端檔案或星星進度）`)) return;
+      pauseReviewMp3IfPlaying();
+      await deleteLocalAudioTrack(slotKey);
+      state.reviewToast = `🗑️ 已清除本機的「${slotLabel}」音檔。`;
+      render();
+    }
+
+    function playPauseReviewMp3() {
+      const el = document.getElementById("reviewAudioEl");
+      if (!el) return;
+      stopSpeech();
+      if (el.paused) {
+        el.playbackRate = state.reviewAudioRate || 1.0;
+        el.play().catch(() => {});
+      } else {
+        el.pause();
+      }
+    }
+
+    function rewindReviewMp3(sec = 5) {
+      const el = document.getElementById("reviewAudioEl");
+      if (!el) return;
+      el.currentTime = Math.max(0, (el.currentTime || 0) - sec);
+    }
+
+    function setReviewMp3Rate(rate) {
+      state.reviewAudioRate = rate;
+      try { localStorage.setItem(REVIEW_MP3_RATE_KEY, String(rate)); } catch (e) {}
+      const el = document.getElementById("reviewAudioEl");
+      if (el) el.playbackRate = rate;
+      document.querySelectorAll(".review-speed-btn").forEach(btn => {
+        btn.classList.toggle("active", parseFloat(btn.dataset.rate) === rate);
+      });
+    }
+
+    function speakReviewPassageAI(mode) {
+      pauseReviewMp3IfPlaying();
+      const passages = getCurrentReviewPassages();
+      const passage = passages[state.reviewPassageIdx];
+      if (!passage) return;
+      const combinedPairs = [];
+      const combinedParas = [];
+      (passage.sections || []).forEach(sec => {
+        if (Array.isArray(sec.sentencePairs)) {
+          sec.sentencePairs.forEach(p => combinedPairs.push(p));
+        }
+        if (Array.isArray(sec.paragraphs)) {
+          sec.paragraphs.forEach(p => combinedParas.push(p));
+        }
+      });
+      const pseudoStory = { sentencePairs: combinedPairs, paragraphs: combinedParas };
+      stopSpeech();
+      const queue = buildStoryQueue(pseudoStory, mode);
+      if (queue.length === 0) return;
+      storySpeech.active = true;
+      storySpeech.paused = false;
+      storySpeech.mode = mode;
+      storySpeech.queue = queue;
+      storySpeech.index = 0;
+      storySpeech.charOffset = 0;
+      playStoryQueueFromCurrent();
+    }
+
+    function speakReviewSingleSentence(secIdx, sentIdx) {
+      pauseReviewMp3IfPlaying();
+      const passages = getCurrentReviewPassages();
+      const passage = passages[state.reviewPassageIdx];
+      if (!passage || !passage.sections[secIdx]) return;
+      const pair = passage.sections[secIdx].sentencePairs && passage.sections[secIdx].sentencePairs[sentIdx];
+      if (!pair || !pair.en) return;
+      document.querySelectorAll(".review-sentence-row.playing-sent").forEach(el => el.classList.remove("playing-sent"));
+      const row = document.getElementById(`rev-sent-${secIdx}-${sentIdx}`);
+      if (row) row.classList.add("playing-sent");
+      speakText(pair.en, 0.85);
+    }
+
+    function buildInteractiveSentenceHtml(text) {
+      const raw = String(text || "");
+      const lower = raw.toLowerCase();
+      // 標記文章中命中的重點片語區間（長片語優先，避免互相覆蓋）
+      const phraseMap = new Array(raw.length).fill("");
+      if (SORTED_PHRASE_KEYS.length > 0) {
+        for (const pKey of SORTED_PHRASE_KEYS) {
+          let startPos = 0;
+          while (startPos < lower.length) {
+            const idx = lower.indexOf(pKey, startPos);
+            if (idx === -1) break;
+            const endIdx = idx + pKey.length;
+            const beforeOk = idx === 0 || !/[a-z]/i.test(lower[idx - 1]);
+            const afterOk = endIdx >= lower.length || !/[a-z]/i.test(lower[endIdx]);
+            if (beforeOk && afterOk) {
+              let occupied = false;
+              for (let k = idx; k < endIdx; k++) {
+                if (phraseMap[k]) { occupied = true; break; }
+              }
+              if (!occupied) {
+                for (let k = idx; k < endIdx; k++) {
+                  phraseMap[k] = pKey;
+                }
+              }
+            }
+            startPos = idx + pKey.length;
+          }
+        }
+      }
+
+      const tokenRe = /\b(?:p\.m\.|a\.m\.)|[A-Za-z]+(?:['’-][A-Za-z]+)*'?/gi;
+      let out = "";
+      let lastIndex = 0;
+      let match;
+      while ((match = tokenRe.exec(raw)) !== null) {
+        const idx = match.index;
+        const wordTxt = match[0];
+        if (idx > lastIndex) {
+          out += escapeHtml(raw.slice(lastIndex, idx));
+        }
+        const normKey = wordTxt.toLowerCase().replace(/’/g, "'").replace(/^'+|'+$/g, "");
+        const phraseKey = phraseMap[idx] || "";
+        const cls = phraseKey ? "rw rw-phrase" : "rw";
+        out += `<span class="${cls}" data-word="${escapeAttr(normKey)}" data-display="${escapeAttr(wordTxt)}" data-phrase="${escapeAttr(phraseKey)}" onclick="openVocabPopup(this, event)">${escapeHtml(wordTxt)}</span>`;
+        lastIndex = idx + wordTxt.length;
+      }
+      if (lastIndex < raw.length) {
+        out += escapeHtml(raw.slice(lastIndex));
+      }
+      return out;
+    }
+
+    function openVocabPopup(el, event) {
+      if (event) event.stopPropagation();
+      pauseReviewMp3IfPlaying();
+      stopSpeech();
+
+      document.querySelectorAll(".rw.active-word").forEach(x => x.classList.remove("active-word"));
+      if (el) el.classList.add("active-word");
+
+      const wordKey = (el && el.dataset.word) || "";
+      const displayWord = (el && el.dataset.display) || wordKey;
+      const phraseKey = (el && el.dataset.phrase) || "";
+
+      const entry = (VOCAB_DICT.words && VOCAB_DICT.words[wordKey]) || null;
+      const phraseEntry = phraseKey && VOCAB_DICT.phrases ? VOCAB_DICT.phrases[phraseKey] : null;
+
+      // 立刻唸出被點選的單字
+      speakText(displayWord.replace(/'$/, ""), 0.85);
+
+      const phraseHtml = phraseEntry ? `
+        <div class="vocab-phrase-banner">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.78rem; font-weight:800; color:#8A5A00; background:#FFE49A; padding:2px 8px; border-radius:999px;">✨ 重點片語</span>
+              <strong style="font-size:1.12rem; color:var(--wood-deep); margin-left:6px;">${escapeHtml(phraseKey)}</strong>
+            </div>
+            <button type="button" class="dh-mini-btn" onclick="speakText('${escapeJs(phraseKey)}', 0.85)">🔊 聽片語</button>
+          </div>
+          <div style="font-size:1.05rem; font-weight:800; color:#7A4B00; margin-top:4px;">${escapeHtml(phraseEntry.zh)}</div>
+          ${phraseEntry.note ? `<div style="font-size:0.84rem; color:#7A5A32; margin-top:2px;">💡 ${escapeHtml(phraseEntry.note)}</div>` : ""}
+        </div>
+      ` : "";
+
+      const wordBodyHtml = entry ? `
+        <div class="vocab-word-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="vocab-word-main">${escapeHtml(displayWord)}</span>
+            <span class="vocab-pos-pill">${escapeHtml(entry.pos)}</span>
+            ${entry.phonics ? `<span class="vocab-phonics-pill">🔤 ${escapeHtml(entry.phonics)}</span>` : ""}
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="dh-mini-btn" onclick="speakText('${escapeJs(displayWord)}', 0.85)">🔊 唸單字</button>
+            <button type="button" class="dh-mini-btn" onclick="speakText('${escapeJs(displayWord)}', 0.55)">🐢 慢速</button>
+            <button type="button" class="dh-mini-btn danger" onclick="closeVocabPopup()">✕</button>
+          </div>
+        </div>
+        <div class="vocab-zh-big">${escapeHtml(entry.zh)}</div>
+        ${entry.note ? `<div class="vocab-note-pill">📝 老師筆記：${escapeHtml(entry.note)}</div>` : ""}
+        <div class="vocab-example-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <span style="font-size:0.82rem; font-weight:800; color:var(--wood-dark);">💬 實用例句</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="dh-mini-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="speakText('${escapeJs(entry.example)}', 0.88)">🔊 聽例句</button>
+              <button type="button" class="dh-mini-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="speakText('${escapeJs(entry.example)}', 0.6)">🐢 慢速</button>
+            </div>
+          </div>
+          <div style="font-size:1.06rem; font-weight:800; color:var(--wood-deep); line-height:1.5;">${escapeHtml(entry.example)}</div>
+          <div style="font-size:0.94rem; color:var(--text-muted); font-weight:700; margin-top:2px;">${escapeHtml(entry.exampleZh)}</div>
+        </div>
+      ` : `
+        <div class="vocab-word-head">
+          <span class="vocab-word-main">${escapeHtml(displayWord)}</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="dh-mini-btn" onclick="speakText('${escapeJs(displayWord)}', 0.85)">🔊 唸單字</button>
+            <button type="button" class="dh-mini-btn danger" onclick="closeVocabPopup()">✕</button>
+          </div>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.95rem;">已唸出這個單字的發音！（此字尚未收錄進字典檔）</div>
+      `;
+
+      const content = document.getElementById("vocabSheetContent");
+      const overlay = document.getElementById("vocabSheetOverlay");
+      if (content && overlay) {
+        content.innerHTML = phraseHtml + wordBodyHtml;
+        overlay.classList.add("open");
+      }
+    }
+
+    function handleVocabOverlayClick(event) {
+      if (event.target && event.target.id === "vocabSheetOverlay") {
+        closeVocabPopup();
+      }
+    }
+
+    function closeVocabPopup() {
+      const overlay = document.getElementById("vocabSheetOverlay");
+      if (overlay) overlay.classList.remove("open");
+      document.querySelectorAll(".rw.active-word").forEach(x => x.classList.remove("active-word"));
+    }
+
+    function claimReviewReward(passageId) {
+      if (!state.user || !passageId) return;
+      const userData = loadUserData();
+      const key = `review_read::${passageId}`;
+      const prevCount = Number(userData.questionStars[key] || 0);
+      const reward = prevCount > 0 ? 1 : 3;
+      userData.questionStars[key] = prevCount + 1;
+      userData.totalStars = roundStars((userData.totalStars || 0) + reward);
+      userData.availableStars = roundStars((userData.availableStars || 0) + reward);
+      saveUserData(userData, undefined, { immediate: true });
+      updateHeader();
+      playFanfareSound();
+      showStarBurst(prevCount > 0 ? "🌟 複習 +1" : "⭐ +3");
+      state.reviewToast = prevCount > 0
+        ? `🌟 太棒了！第 ${prevCount + 1} 次聽讀複習完成，獲得 +1 ⭐！`
+        : `🎉 首次完整聽讀這篇複習文章，獲得 +3 ⭐！（之後每次重複聽讀都能再領 +1 ⭐喔！）`;
+      render();
+    }
+
+    function renderReviewZone(root) {
+      const passages = getCurrentReviewPassages();
+      if (passages.length === 0) {
+        returnToMenu();
+        return;
+      }
+      const passage = passages[state.reviewPassageIdx] || passages[0];
+      const trackType = state.reviewTrack === "bi" ? "bi" : "en";
+      const audioSlotEn = passage.audio && passage.audio.en;
+      const audioSlotBi = passage.audio && passage.audio.bi;
+      const activeSlot = trackType === "bi" ? audioSlotBi : audioSlotEn;
+
+      document.documentElement.style.setProperty("--review-font-size", (state.reviewFontSize || 1.24) + "rem");
+
+      const tabsHtml = passages.map((rp, idx) => `
+        <button class="dh-tab-btn ${idx === state.reviewPassageIdx ? "active" : ""}" onclick="switchReviewPassage(${idx})">
+          ${escapeHtml(rp.tabLabel)}
+        </button>
+      `).join("");
+
+      const toastHtml = state.reviewToast
+        ? `<div class="dh-toast">${escapeHtml(state.reviewToast)}</div>`
+        : "";
+
+      const sectionsHtml = (passage.sections || []).map((sec, secIdx) => {
+        const notesHtml = (Array.isArray(sec.notes) && sec.notes.length > 0) ? `
+          <div class="review-notes-box">
+            <strong>📝 老師課本重點筆記：</strong>
+            <ul>
+              ${sec.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        const pairs = Array.isArray(sec.sentencePairs) && sec.sentencePairs.length > 0
+          ? sec.sentencePairs
+          : (sec.paragraphs || []).map(p => ({ en: p, zh: "" }));
+
+        const sentsHtml = pairs.map((pair, sentIdx) => `
+          <div class="review-sentence-row" id="rev-sent-${secIdx}-${sentIdx}">
+            <button type="button" class="review-sent-spk" title="單獨聽這一句" onclick="speakReviewSingleSentence(${secIdx}, ${sentIdx})">🔊</button>
+            <div class="review-sent-body">
+              <div class="review-sent-en">${buildInteractiveSentenceHtml(pair.en)}</div>
+              ${pair.zh ? `<div class="review-sent-zh">${escapeHtml(pair.zh)}</div>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="review-section">
+            <h3 class="review-section-title">${escapeHtml(sec.heading)}</h3>
+            ${notesHtml}
+            ${sentsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const userData = loadUserData();
+      const readCount = Number((userData.questionStars && userData.questionStars[`review_read::${passage.id}`]) || 0);
+      const articleCls = `review-article-card${state.reviewShowZh ? "" : " hide-zh"}${state.reviewShowNotes ? "" : " hide-notes"}`;
+
+      root.innerHTML = `
+        <div class="dh-header-bar">
+          <div class="dh-tabs">${tabsHtml}</div>
+          <button class="btn btn-wood" style="min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="returnToMenu()">← 回學習選單</button>
+        </div>
+
+        ${toastHtml}
+
+        <section class="review-audio-card">
+          <div style="margin-bottom:10px;">
+            <h2 style="margin:0 0 4px; font-size:1.28rem; color:var(--wood-deep);">${escapeHtml(passage.title)}</h2>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">${escapeHtml(passage.subtitle)}</p>
+          </div>
+
+          <div class="review-track-row">
+            <div class="review-track-pills">
+              <button class="review-track-btn ${trackType === "en" ? "active" : ""}" onclick="switchReviewTrack('en')">
+                🎧 全英朗讀
+              </button>
+              <button class="review-track-btn ${trackType === "bi" ? "active" : ""}" onclick="switchReviewTrack('bi')">
+                🌐 中英朗讀
+              </button>
+            </div>
+            <span class="review-source-badge" id="reviewSourceBadge">⏳ 偵測音檔中...</span>
+          </div>
+
+          <div id="reviewPlayerMount">
+            <div style="padding:12px; text-align:center; color:var(--text-muted); font-weight:700;">⏳ 正在檢查真人音檔...</div>
+          </div>
+
+          <div class="review-import-bar" id="reviewImportBar">
+            <div>
+              <strong>🎵 補習班真人 MP3 管理</strong>（本機匯入不公開，或上傳至 GitHub <code>assets/audio/</code>）
+            </div>
+            <div class="review-import-btns" id="reviewImportBtns"></div>
+          </div>
+        </section>
+
+        <section class="review-toolbar">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span style="font-weight:800; font-size:0.86rem; color:var(--wood-deep);">🔤 字體：</span>
+            <button class="dh-mini-btn review-font-btn" data-sz="1.05" style="${state.reviewFontSize === 1.05 ? "background:var(--gold-soft); border-color:var(--gold);" : ""}" onclick="setReviewFontSize(1.05)">小</button>
+            <button class="dh-mini-btn review-font-btn" data-sz="1.24" style="${state.reviewFontSize === 1.24 ? "background:var(--gold-soft); border-color:var(--gold);" : ""}" onclick="setReviewFontSize(1.24)">中</button>
+            <button class="dh-mini-btn review-font-btn" data-sz="1.44" style="${state.reviewFontSize === 1.44 ? "background:var(--gold-soft); border-color:var(--gold);" : ""}" onclick="setReviewFontSize(1.44)">大</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button id="toggleReviewZhBtn" class="dh-mini-btn" style="${state.reviewShowZh ? "background:var(--green-soft); border-color:var(--green-mint); color:var(--green-deep);" : ""}" onclick="toggleReviewZh()">
+              ${state.reviewShowZh ? "🇨🇳 隱藏中文翻譯" : "🇨🇳 顯示逐句中文"}
+            </button>
+            <button id="toggleReviewNotesBtn" class="dh-mini-btn" style="${state.reviewShowNotes ? "background:var(--gold-soft); border-color:var(--gold);" : ""}" onclick="toggleReviewNotes()">
+              ${state.reviewShowNotes ? "📝 隱藏老師筆記" : "📝 顯示老師筆記"}
+            </button>
+          </div>
+        </section>
+
+        <section class="${articleCls}" id="reviewArticleCard">
+          <div style="font-size:0.86rem; font-weight:700; color:var(--green-deep); background:var(--green-soft); border:1px solid var(--green-mint); border-radius:12px; padding:8px 12px; margin-bottom:14px;">
+            ✏️ <strong>使用小秘訣：</strong>用 Apple Pencil 或手指點<strong>任何一個英文單字</strong>就會唸出發音並彈出中文翻譯與例句；有金色點點底線的是<strong>重點片語</strong>；點每句前面的 🔊 可單句反覆跟讀！
+          </div>
+          ${sectionsHtml}
+        </section>
+
+        <section class="review-finish-box">
+          <div style="font-size:1.05rem; font-weight:800; color:var(--wood-deep); margin-bottom:8px;">
+            ${readCount > 0 ? `🌟 妳已經聽讀複習這篇 ${readCount} 次囉！` : "🎧 聽完並讀熟這篇文章後，記得來領取複習星星喔！"}
+          </div>
+          <button class="btn btn-gold" onclick="claimReviewReward('${escapeJs(passage.id)}')">
+            ${readCount > 0 ? "🌟 我又複習完一遍了！（領取 +1 ⭐）" : "⭐ 我聽讀完這篇了！（領取 +3 ⭐）"}
+          </button>
+        </section>
+      `;
+
+      mountReviewAudioPlayer(passage, trackType, audioSlotEn, audioSlotBi, activeSlot);
+    }
+
+    async function mountReviewAudioPlayer(passage, trackType, slotEn, slotBi, activeSlot) {
+      const mySeq = ++reviewAudioCheckSeq;
+      const mount = document.getElementById("reviewPlayerMount");
+      const badge = document.getElementById("reviewSourceBadge");
+      const importBtns = document.getElementById("reviewImportBtns");
+      if (!mount || !badge) return;
+
+      const [localEn, localBi] = await Promise.all([
+        slotEn ? getLocalAudioTrack(slotEn.key) : Promise.resolve(null),
+        slotBi ? getLocalAudioTrack(slotBi.key) : Promise.resolve(null)
+      ]);
+      if (mySeq !== reviewAudioCheckSeq) return;
+
+      if (importBtns) {
+        let btns = "";
+        if (slotEn) {
+          btns += `<button type="button" class="dh-mini-btn" onclick="triggerImportReviewAudio('${escapeJs(slotEn.key)}', '${escapeJs(slotEn.label)}')">📥 ${localEn ? "重匯" : "匯入"}${escapeHtml(slotEn.label)} MP3${localEn ? " ✓" : ""}</button>`;
+        }
+        if (slotBi) {
+          btns += `<button type="button" class="dh-mini-btn" onclick="triggerImportReviewAudio('${escapeJs(slotBi.key)}', '${escapeJs(slotBi.label)}')">📥 ${localBi ? "重匯" : "匯入"}${escapeHtml(slotBi.label)} MP3${localBi ? " ✓" : ""}</button>`;
+        }
+        if (localEn && trackType === "en") {
+          btns += `<button type="button" class="dh-mini-btn danger" onclick="confirmDeleteLocalAudio('${escapeJs(slotEn.key)}', '${escapeJs(slotEn.label)}')">🗑️ 清除本機全英檔</button>`;
+        }
+        if (localBi && trackType === "bi") {
+          btns += `<button type="button" class="dh-mini-btn danger" onclick="confirmDeleteLocalAudio('${escapeJs(slotBi.key)}', '${escapeJs(slotBi.label)}')">🗑️ 清除本機中英檔</button>`;
+        }
+        importBtns.innerHTML = btns;
+      }
+
+      const activeLocal = trackType === "bi" ? localBi : localEn;
+      let resolvedSource = "ai"; // local | remote | ai
+      let audioSrc = "";
+      let sourceLabel = "";
+
+      if (!state.reviewUseAi && activeSlot) {
+        if (activeLocal) {
+          resolvedSource = "local";
+          audioSrc = activeLocal.url;
+          sourceLabel = `📱 本機真人音檔：${activeLocal.filename}`;
+        } else if (activeSlot.url) {
+          const remoteOk = await checkRemoteAudioExists(activeSlot.url);
+          if (mySeq !== reviewAudioCheckSeq) return;
+          if (remoteOk) {
+            resolvedSource = "remote";
+            audioSrc = activeSlot.url;
+            sourceLabel = `☁️ 雲端真人音檔：${activeSlot.url.split("/").pop()}`;
+          }
+        }
+      }
+
+      if (resolvedSource === "local" || resolvedSource === "remote") {
+        badge.className = "review-source-badge";
+        badge.textContent = sourceLabel;
+        mount.innerHTML = `
+          <div class="review-mp3-box">
+            <audio id="reviewAudioEl" class="review-mp3-el" controls playsinline preload="metadata" src="${escapeAttr(audioSrc)}"></audio>
+            <div class="review-mp3-controls">
+              <button type="button" class="btn btn-primary" style="min-height:40px; padding:6px 16px; font-size:0.92rem;" onclick="playPauseReviewMp3()">▶️ 播放／暫停</button>
+              <button type="button" class="btn btn-audio-prev" style="min-height:40px; padding:6px 14px; font-size:0.9rem;" onclick="rewindReviewMp3(5)">⏪ 倒退 5 秒</button>
+              <div class="review-speed-pills">
+                <span style="font-size:0.8rem; font-weight:800; color:var(--wood-dark); padding-left:4px;">⚡ 語速</span>
+                ${REVIEW_MP3_RATES.map(r => `
+                  <button type="button" class="review-speed-btn ${state.reviewAudioRate === r ? "active" : ""}" data-rate="${r}" onclick="setReviewMp3Rate(${r})">${r}x</button>
+                `).join("")}
+              </div>
+              <button type="button" class="dh-mini-btn" onclick="toggleReviewAiFallback(true)">🤖 暫時改用 AI 朗讀</button>
+            </div>
+          </div>
+        `;
+        const el = document.getElementById("reviewAudioEl");
+        if (el) {
+          el.playbackRate = state.reviewAudioRate || 1.0;
+          el.addEventListener("play", () => { stopSpeech(); });
+        }
+      } else {
+        const aiMode = trackType === "bi" ? "bilingual" : "en";
+        const hasRealAvailable = !!(activeLocal || (activeSlot && audioRemoteCheckCache[activeSlot.url]));
+        badge.className = "review-source-badge ai";
+        badge.textContent = state.reviewUseAi ? "🤖 AI 朗讀模式" : "🤖 AI 自動備援（尚未匯入真人 MP3）";
+        mount.innerHTML = `
+          <div class="review-mp3-box">
+            <div class="audio-row" style="justify-content:flex-start; margin:0 0 8px;">
+              <button type="button" class="btn btn-audio ${aiMode === "bilingual" ? "btn-audio-bi" : ""}" onclick="speakReviewPassageAI('${aiMode}')">
+                ${aiMode === "bilingual" ? "🌐 開始 AI 中英朗讀" : "🔊 開始 AI 全英朗讀"}
+              </button>
+              <button type="button" class="btn btn-audio btn-audio-prev" id="storyPrevBtn" onclick="prevSentenceStory()" disabled>⏮️ 上一句</button>
+              <button type="button" class="btn btn-audio btn-audio-pause" id="storyPauseBtn" onclick="togglePauseStory()" disabled>⏸️ 暫停朗讀</button>
+              <button type="button" class="btn btn-audio btn-audio-stop" onclick="stopSpeech()">⏹️ 停止朗讀</button>
+              <label class="audio-select-wrap">
+                <span>⚡ 倍速</span>
+                <select class="audio-select" id="storySpeedSelect" onchange="changeStorySpeed(this.value)">
+                  ${SPEED_OPTIONS.map(r => `<option value="${r}" ${storySpeech.rate === r ? "selected" : ""}>${r}x</option>`).join("")}
+                </select>
+              </label>
+              ${hasRealAvailable ? `<button type="button" class="dh-mini-btn" style="background:var(--green-soft); border-color:var(--green-mint); color:var(--green-deep);" onclick="toggleReviewAiFallback(false)">🎧 切回真人 MP3</button>` : ""}
+            </div>
+            <div class="reading-status" id="readingStatus"></div>
+          </div>
+        `;
+        updateStorySpeechUI();
+      }
     }
 
     // =========================================================================

@@ -1,0 +1,2877 @@
+{
+  "version": 1,
+  "words": {
+    "a": {
+      "pos": "冠詞",
+      "zh": "一個；一位",
+      "phonics": "a",
+      "example": "I have a cute cat at home.",
+      "exampleZh": "我家有一隻可愛的貓。",
+      "note": "用在子音發音開頭的單數名詞前。"
+    },
+    "about": {
+      "pos": "介系詞／副詞",
+      "zh": "大約；關於",
+      "phonics": "a-bout",
+      "example": "It takes about ten minutes to walk to school.",
+      "exampleZh": "走路去學校大約要花十分鐘。"
+    },
+    "after": {
+      "pos": "介系詞／連接詞",
+      "zh": "在…之後",
+      "phonics": "af-ter",
+      "example": "I do my homework after dinner.",
+      "exampleZh": "我吃完晚餐後寫功課。"
+    },
+    "again": {
+      "pos": "副詞",
+      "zh": "再次；又",
+      "phonics": "a-gain",
+      "example": "Please read this sentence again.",
+      "exampleZh": "請再唸一次這個句子。"
+    },
+    "all": {
+      "pos": "代名詞／形容詞",
+      "zh": "全部的；所有的",
+      "phonics": "all",
+      "example": "All the students are happy today.",
+      "exampleZh": "今天所有的學生都很開心。"
+    },
+    "already": {
+      "pos": "副詞",
+      "zh": "已經",
+      "phonics": "al-read-y",
+      "example": "It is already nine o'clock.",
+      "exampleZh": "已經九點鐘了。"
+    },
+    "always": {
+      "pos": "副詞",
+      "zh": "總是；一直",
+      "phonics": "al-ways",
+      "example": "My sister always brushes her teeth before bed.",
+      "exampleZh": "我姐姐睡前總是會刷牙。"
+    },
+    "am": {
+      "pos": "動詞",
+      "zh": "是（搭配 I）",
+      "phonics": "am",
+      "example": "I am a fourth grader.",
+      "exampleZh": "我是一名四年級生。"
+    },
+    "an": {
+      "pos": "冠詞",
+      "zh": "一個（接母音開頭）",
+      "phonics": "an",
+      "example": "I eat an apple every morning.",
+      "exampleZh": "我每天早上吃一顆蘋果。",
+      "note": "用在母音發音開頭的字前，例如 an hour（h 不發音）。"
+    },
+    "and": {
+      "pos": "連接詞",
+      "zh": "和；而且",
+      "phonics": "and",
+      "example": "I like apples and bananas.",
+      "exampleZh": "我喜歡蘋果和香蕉。"
+    },
+    "answers": {
+      "pos": "動詞",
+      "zh": "回答（第三人稱單數）",
+      "phonics": "an-swers",
+      "example": "The student answers the teacher's question.",
+      "exampleZh": "這位學生回答了老師的問題。",
+      "note": "原形是 answer，字尾 w 不發音。"
+    },
+    "are": {
+      "pos": "動詞",
+      "zh": "是（搭配 you / 複數）",
+      "phonics": "are",
+      "example": "You are my best friend.",
+      "exampleZh": "你是我最好的朋友。"
+    },
+    "around": {
+      "pos": "介系詞／副詞",
+      "zh": "在…周圍；四處",
+      "phonics": "a-round",
+      "example": "The dog likes to run around the park.",
+      "exampleZh": "這隻狗喜歡在公園裡到處跑。"
+    },
+    "as": {
+      "pos": "連接詞／副詞",
+      "zh": "當…時；如同",
+      "phonics": "as",
+      "example": "Call me as soon as you get home.",
+      "exampleZh": "你一回到家就打給我。",
+      "note": "as soon as = 一…就…。"
+    },
+    "ask": {
+      "pos": "動詞",
+      "zh": "要求；問",
+      "phonics": "ask",
+      "example": "You can ask the teacher for help.",
+      "exampleZh": "你可以請老師幫忙。",
+      "note": "ask 人 to V = 要求某人做某事；ask for = 要求得到。"
+    },
+    "asked": {
+      "pos": "動詞",
+      "zh": "要求；問（過去式）",
+      "phonics": "asked",
+      "example": "My mother asked me to clean my room.",
+      "exampleZh": "我媽媽叫我打掃房間。"
+    },
+    "asks": {
+      "pos": "動詞",
+      "zh": "要求；問（第三人稱單數）",
+      "phonics": "asks",
+      "example": "He always asks a lot of questions.",
+      "exampleZh": "他總是問很多問題。"
+    },
+    "asleep": {
+      "pos": "形容詞",
+      "zh": "睡著的",
+      "phonics": "a-sleep",
+      "example": "The baby is asleep on the bed.",
+      "exampleZh": "小寶寶在床上睡著了。",
+      "note": "fall asleep = 睡著。"
+    },
+    "at": {
+      "pos": "介系詞",
+      "zh": "在（時間點／小地點）",
+      "phonics": "at",
+      "example": "I wake up at seven o'clock.",
+      "exampleZh": "我七點鐘起床。"
+    },
+    "away": {
+      "pos": "副詞",
+      "zh": "離開；遠離",
+      "phonics": "a-way",
+      "example": "Please put your toys away.",
+      "exampleZh": "請把你的玩具收好。",
+      "note": "right away = 立刻；take away = 拿走。"
+    },
+    "back": {
+      "pos": "副詞／名詞",
+      "zh": "回來；後面",
+      "phonics": "back",
+      "example": "I will come back home at five.",
+      "exampleZh": "我五點會回到家。"
+    },
+    "bad": {
+      "pos": "形容詞",
+      "zh": "壞的；糟糕的",
+      "phonics": "bad",
+      "example": "I had a bad dream last night.",
+      "exampleZh": "我昨晚做了一個惡夢。"
+    },
+    "because": {
+      "pos": "連接詞",
+      "zh": "因為",
+      "phonics": "be-cause",
+      "example": "I stayed home because it rained.",
+      "exampleZh": "因為下雨所以我待在家。",
+      "note": "because 後面接完整句子；because of 後面接名詞。"
+    },
+    "bed": {
+      "pos": "名詞",
+      "zh": "床",
+      "phonics": "bed",
+      "example": "It's time to go to bed.",
+      "exampleZh": "該上床睡覺了。"
+    },
+    "bedroom": {
+      "pos": "名詞",
+      "zh": "臥室；房間",
+      "phonics": "bed-room",
+      "example": "My bedroom has a big window.",
+      "exampleZh": "我的臥室有一扇大窗戶。"
+    },
+    "before": {
+      "pos": "介系詞／連接詞",
+      "zh": "在…之前",
+      "phonics": "be-fore",
+      "example": "Wash your hands before lunch.",
+      "exampleZh": "吃午餐前要洗手。"
+    },
+    "behind": {
+      "pos": "介系詞",
+      "zh": "在…後面",
+      "phonics": "be-hind",
+      "example": "The cat is hiding behind the sofa.",
+      "exampleZh": "貓咪正躲在沙發後面。"
+    },
+    "better": {
+      "pos": "形容詞／副詞",
+      "zh": "更好的（good 的比較級）",
+      "phonics": "bet-ter",
+      "example": "Practice makes your English better.",
+      "exampleZh": "練習讓你的英文變得更好。"
+    },
+    "big": {
+      "pos": "形容詞",
+      "zh": "大的",
+      "phonics": "big",
+      "example": "There is a big tree in the yard.",
+      "exampleZh": "院子裡有一棵大樹。"
+    },
+    "birthday": {
+      "pos": "名詞",
+      "zh": "生日",
+      "phonics": "birth-day",
+      "example": "Happy birthday! Here is a gift for you.",
+      "exampleZh": "生日快樂！這是給你的禮物。"
+    },
+    "black": {
+      "pos": "形容詞／名詞",
+      "zh": "黑色的",
+      "phonics": "black",
+      "example": "My father has a black jacket.",
+      "exampleZh": "我爸爸有一件黑色外套。"
+    },
+    "both": {
+      "pos": "代名詞／形容詞",
+      "zh": "兩者都",
+      "phonics": "both",
+      "example": "Both of us like drawing pictures.",
+      "exampleZh": "我們兩個人都喜歡畫畫。"
+    },
+    "break": {
+      "pos": "名詞／動詞",
+      "zh": "休息；打破",
+      "phonics": "break",
+      "example": "Let's take a short break now.",
+      "exampleZh": "我們現在短暫休息一下吧。",
+      "note": "take / have a break = 休息。"
+    },
+    "breakfast": {
+      "pos": "名詞",
+      "zh": "早餐",
+      "phonics": "break-fast",
+      "example": "I eat eggs and toast for breakfast.",
+      "exampleZh": "我早餐吃蛋和吐司。"
+    },
+    "brings": {
+      "pos": "動詞",
+      "zh": "帶來（第三人稱單數）",
+      "phonics": "brings",
+      "example": "Reading brings me a lot of joy.",
+      "exampleZh": "閱讀帶給我很多快樂。",
+      "note": "原形是 bring（過去式 brought）。"
+    },
+    "brush": {
+      "pos": "動詞／名詞",
+      "zh": "刷；刷子",
+      "phonics": "brush",
+      "example": "Remember to brush your teeth every morning.",
+      "exampleZh": "記得每天早上刷牙。"
+    },
+    "bucket": {
+      "pos": "名詞",
+      "zh": "水桶",
+      "phonics": "buck-et",
+      "example": "He carries water in a blue bucket.",
+      "exampleZh": "他用一個藍色水桶提水。"
+    },
+    "burst": {
+      "pos": "動詞",
+      "zh": "突然爆出；爆發",
+      "phonics": "burst",
+      "example": "She burst into tears when she lost her toy.",
+      "exampleZh": "她弄丟玩具時突然大哭起來。",
+      "note": "三態同形 burst-burst-burst；burst into + N / burst out + V-ing。"
+    },
+    "businessman": {
+      "pos": "名詞",
+      "zh": "商人",
+      "phonics": "busi-ness-man",
+      "example": "The businessman works in a tall building.",
+      "exampleZh": "這位商人在一棟高樓裡上班。"
+    },
+    "busy": {
+      "pos": "形容詞",
+      "zh": "忙碌的",
+      "phonics": "bu-sy",
+      "example": "My mom is busy cooking dinner.",
+      "exampleZh": "我媽媽正忙著煮晚餐。",
+      "note": "課本筆記：Be busy + V-ing（忙著做某事）。"
+    },
+    "but": {
+      "pos": "連接詞",
+      "zh": "但是；除了",
+      "phonics": "but",
+      "example": "I like dogs, but I don't have one.",
+      "exampleZh": "我喜歡狗，但我沒有養。",
+      "note": "nothing but = 什麼都沒有，只有…。"
+    },
+    "by": {
+      "pos": "介系詞",
+      "zh": "藉著；在…旁邊",
+      "phonics": "by",
+      "example": "We sat by the river and had a picnic.",
+      "exampleZh": "我們坐在河邊野餐。",
+      "note": "by + V-ing 表示「藉由做某事」。"
+    },
+    "came": {
+      "pos": "動詞",
+      "zh": "來（come 的過去式）",
+      "phonics": "came",
+      "example": "My uncle came to visit us yesterday.",
+      "exampleZh": "我叔叔昨天來拜訪我們。"
+    },
+    "can": {
+      "pos": "助動詞",
+      "zh": "可以；能夠",
+      "phonics": "can",
+      "example": "I can ride a bicycle very well.",
+      "exampleZh": "我很會騎腳踏車。",
+      "note": "助動詞後面要接原形動詞。"
+    },
+    "car": {
+      "pos": "名詞",
+      "zh": "汽車",
+      "phonics": "car",
+      "example": "My dad drives his car to work.",
+      "exampleZh": "我爸爸開車去上班。"
+    },
+    "catch": {
+      "pos": "動詞",
+      "zh": "抓；釣（魚）；接住",
+      "phonics": "catch",
+      "example": "Let's go to the river and catch some fish.",
+      "exampleZh": "我們去河邊釣魚吧。",
+      "note": "過去式與過去分詞都是 caught。"
+    },
+    "checked": {
+      "pos": "動詞",
+      "zh": "檢查（check 的過去式）",
+      "phonics": "checked",
+      "example": "I checked my bag before going to school.",
+      "exampleZh": "我去上學前檢查了書包。"
+    },
+    "chickens": {
+      "pos": "名詞",
+      "zh": "雞（複數）",
+      "phonics": "chick-ens",
+      "example": "The farmer feeds the chickens every morning.",
+      "exampleZh": "農夫每天早上餵雞。"
+    },
+    "chooses": {
+      "pos": "動詞",
+      "zh": "選擇（choose 的第三人稱單數）",
+      "phonics": "choos-es",
+      "example": "She always chooses the pink cup.",
+      "exampleZh": "她總是選粉紅色的杯子。",
+      "note": "課本筆記三態：choose - chose - chosen。"
+    },
+    "city": {
+      "pos": "名詞",
+      "zh": "城市",
+      "phonics": "cit-y",
+      "example": "There are many tall buildings in the city.",
+      "exampleZh": "城市裡有許多高樓大廈。"
+    },
+    "cleans": {
+      "pos": "動詞",
+      "zh": "清理；打掃（第三人稱單數）",
+      "phonics": "cleans",
+      "example": "He cleans his desk every Friday.",
+      "exampleZh": "他每個星期五都會整理書桌。"
+    },
+    "clear": {
+      "pos": "形容詞",
+      "zh": "清澈的；清楚的",
+      "phonics": "clear",
+      "example": "The water in the mountain river is very clear.",
+      "exampleZh": "山裡小河的水非常清澈。"
+    },
+    "closet": {
+      "pos": "名詞",
+      "zh": "衣櫃",
+      "phonics": "clos-et",
+      "example": "Hang your coat in the closet, please.",
+      "exampleZh": "請把你的外套掛進衣櫃裡。"
+    },
+    "coin": {
+      "pos": "名詞",
+      "zh": "硬幣；錢幣",
+      "phonics": "coin",
+      "example": "I found a shiny coin on the floor.",
+      "exampleZh": "我在地上找到一枚亮晶晶的硬幣。"
+    },
+    "coins": {
+      "pos": "名詞",
+      "zh": "硬幣；錢幣（複數）",
+      "phonics": "coins",
+      "example": "She saves her coins in a piggy bank.",
+      "exampleZh": "她把硬幣存在小豬撲滿裡。"
+    },
+    "come": {
+      "pos": "動詞",
+      "zh": "來",
+      "phonics": "come",
+      "example": "Please come to my birthday party.",
+      "exampleZh": "請來參加我的生日派對。",
+      "note": "三態：come - came - come。"
+    },
+    "computer": {
+      "pos": "名詞",
+      "zh": "電腦",
+      "phonics": "com-pu-ter",
+      "example": "I use the computer to learn English.",
+      "exampleZh": "我用電腦學英文。"
+    },
+    "could": {
+      "pos": "助動詞",
+      "zh": "能夠（can 的過去式）",
+      "phonics": "could",
+      "example": "I wished that I could fly like a bird.",
+      "exampleZh": "我許願我能像小鳥一樣飛翔。"
+    },
+    "couldn't": {
+      "pos": "助動詞否定",
+      "zh": "不能；無法（could not）",
+      "phonics": "could-n't",
+      "example": "I couldn't find my eraser anywhere.",
+      "exampleZh": "我到處都找不到我的橡皮擦。"
+    },
+    "country": {
+      "pos": "名詞",
+      "zh": "鄉下；國家",
+      "phonics": "coun-try",
+      "example": "My grandparents live in the country.",
+      "exampleZh": "我的祖父母住在鄉下。"
+    },
+    "cried": {
+      "pos": "動詞",
+      "zh": "哭泣（cry 的過去式）",
+      "phonics": "cried",
+      "example": "The little boy cried when he fell down.",
+      "exampleZh": "小男孩跌倒時哭了。",
+      "note": "子音+y 結尾，去 y 加 ied。"
+    },
+    "cross": {
+      "pos": "動詞",
+      "zh": "跨越；過（馬路）",
+      "phonics": "cross",
+      "example": "Look left and right before you cross the street.",
+      "exampleZh": "過馬路前要先左右看。"
+    },
+    "day": {
+      "pos": "名詞",
+      "zh": "一天；日子",
+      "phonics": "day",
+      "example": "Have a wonderful day at school!",
+      "exampleZh": "祝你在學校度過美好的一天！"
+    },
+    "decides": {
+      "pos": "動詞",
+      "zh": "決定（decide 的第三人稱單數）",
+      "phonics": "de-cides",
+      "example": "She decides to read one story every night.",
+      "exampleZh": "她決定每晚讀一個故事。",
+      "note": "decide to + 原形動詞 = 決定做某事。"
+    },
+    "desk": {
+      "pos": "名詞",
+      "zh": "書桌",
+      "phonics": "desk",
+      "example": "Put your books on the desk.",
+      "exampleZh": "把你的書放在書桌上。"
+    },
+    "did": {
+      "pos": "助動詞",
+      "zh": "（do 的過去式，用於疑問句）",
+      "phonics": "did",
+      "example": "How many books did you read this week?",
+      "exampleZh": "你這週讀了幾本書？"
+    },
+    "didn't": {
+      "pos": "助動詞否定",
+      "zh": "沒有（did not）",
+      "phonics": "did-n't",
+      "example": "I didn't see my umbrella on the table.",
+      "exampleZh": "我沒有在桌上看到我的雨傘。",
+      "note": "didn't 後面接原形動詞！"
+    },
+    "different": {
+      "pos": "形容詞",
+      "zh": "不一樣的；不同的",
+      "phonics": "dif-fer-ent",
+      "example": "My school bag is different from yours.",
+      "exampleZh": "我的書包和你的不一樣。",
+      "note": "be different from = 與…不同。"
+    },
+    "dirty": {
+      "pos": "形容詞",
+      "zh": "髒的",
+      "phonics": "dirt-y",
+      "example": "Your shoes are dirty after playing outside.",
+      "exampleZh": "你在外面玩過後鞋子髒了。"
+    },
+    "disappeared": {
+      "pos": "動詞",
+      "zh": "消失（disappear 的過去式／分詞）",
+      "phonics": "dis-ap-peared",
+      "example": "The cookies on the plate had disappeared!",
+      "exampleZh": "盤子上的餅乾已經消失了！",
+      "note": "課本筆記：had + V.P.P（過去完成式）表示比過去更早發生。"
+    },
+    "dishes": {
+      "pos": "名詞",
+      "zh": "碗盤（dish 的複數）",
+      "phonics": "dish-es",
+      "example": "I help my dad do the dishes after dinner.",
+      "exampleZh": "晚餐後我幫爸爸洗碗。",
+      "note": "do the dishes = 洗碗。"
+    },
+    "do": {
+      "pos": "動詞／助動詞",
+      "zh": "做；（疑問助動詞）",
+      "phonics": "do",
+      "example": "What do you do after school?",
+      "exampleZh": "你放學後都做什麼？"
+    },
+    "doesn't": {
+      "pos": "助動詞否定",
+      "zh": "不；沒有（does not）",
+      "phonics": "does-n't",
+      "example": "He doesn't like eating carrots.",
+      "exampleZh": "他不喜歡吃紅蘿蔔。",
+      "note": "搭配 he/she/it，後面動詞恢復原形。"
+    },
+    "don't": {
+      "pos": "助動詞否定",
+      "zh": "不；不要（do not）",
+      "phonics": "don't",
+      "example": "I don't think this test is hard.",
+      "exampleZh": "我不覺得這次考試很難。"
+    },
+    "dream": {
+      "pos": "名詞／動詞",
+      "zh": "夢；夢想",
+      "phonics": "dream",
+      "example": "I had a funny dream last night.",
+      "exampleZh": "我昨晚做了一個有趣的夢。"
+    },
+    "dreamed": {
+      "pos": "動詞",
+      "zh": "夢想（dream 的過去式／分詞）",
+      "phonics": "dreamed",
+      "example": "She had dreamed of having a puppy.",
+      "exampleZh": "她一直夢想養一隻小狗。",
+      "note": "dream of = 夢想…。"
+    },
+    "dress": {
+      "pos": "名詞",
+      "zh": "洋裝",
+      "phonics": "dress",
+      "example": "She wears a blue dress to the party.",
+      "exampleZh": "她穿了一件藍色洋裝去派對。"
+    },
+    "drive": {
+      "pos": "動詞",
+      "zh": "開車",
+      "phonics": "drive",
+      "example": "My parents drive to the mountains on weekends.",
+      "exampleZh": "我爸媽週末會開車去山上。",
+      "note": "三態：drive - drove - driven。"
+    },
+    "drives": {
+      "pos": "動詞",
+      "zh": "開車（第三人稱單數）",
+      "phonics": "drives",
+      "example": "He drives a red car.",
+      "exampleZh": "他開一輛紅色的車。"
+    },
+    "driving": {
+      "pos": "動詞",
+      "zh": "正在開車（drive + ing）",
+      "phonics": "driv-ing",
+      "example": "My dad is driving us to the beach.",
+      "exampleZh": "我爸爸正在開車載我們去海邊。"
+    },
+    "ducks": {
+      "pos": "名詞",
+      "zh": "鴨子（複數）",
+      "phonics": "ducks",
+      "example": "Three yellow ducks are swimming in the pond.",
+      "exampleZh": "三隻黃色鴨子正在池塘裡游泳。"
+    },
+    "each": {
+      "pos": "代名詞／形容詞",
+      "zh": "每一個；各自",
+      "phonics": "each",
+      "example": "We each got a sticker from the teacher.",
+      "exampleZh": "我們每個人都從老師那裡拿到一張貼紙。"
+    },
+    "eat": {
+      "pos": "動詞",
+      "zh": "吃",
+      "phonics": "eat",
+      "example": "I eat fruit every day to stay healthy.",
+      "exampleZh": "我每天吃水果保持健康。",
+      "note": "三態：eat - ate - eaten。"
+    },
+    "eating": {
+      "pos": "動詞",
+      "zh": "正在吃（eat + ing）",
+      "phonics": "eat-ing",
+      "example": "We are eating warm soup for lunch.",
+      "exampleZh": "我們午餐正在喝熱湯。"
+    },
+    "enough": {
+      "pos": "副詞／形容詞",
+      "zh": "足夠地；足夠的",
+      "phonics": "e-nough",
+      "example": "This water is warm enough to drink.",
+      "exampleZh": "這水夠溫了可以喝。",
+      "note": "enough 放形容詞「後面」（good enough）、名詞「前面」。"
+    },
+    "enters": {
+      "pos": "動詞",
+      "zh": "進入（enter 的第三人稱單數）",
+      "phonics": "en-ters",
+      "example": "She smiles when she enters the classroom.",
+      "exampleZh": "她走進教室時面帶微笑。"
+    },
+    "every": {
+      "pos": "形容詞",
+      "zh": "每一個",
+      "phonics": "ev-e-ry",
+      "example": "I practice English every evening.",
+      "exampleZh": "我每天晚上練習英文。"
+    },
+    "everywhere": {
+      "pos": "副詞",
+      "zh": "到處；任何地方",
+      "phonics": "ev-e-ry-where",
+      "example": "In spring, we can see flowers everywhere.",
+      "exampleZh": "春天時，我們到處都能看到花。"
+    },
+    "excuse": {
+      "pos": "動詞／名詞",
+      "zh": "原諒；藉口",
+      "phonics": "ex-cuse",
+      "example": "Excuse me, where is the library?",
+      "exampleZh": "不好意思，請問圖書館在哪裡？",
+      "note": "Excuse me = 不好意思、請問一下。"
+    },
+    "explain": {
+      "pos": "動詞",
+      "zh": "解釋",
+      "phonics": "ex-plain",
+      "example": "Can you explain this word to me?",
+      "exampleZh": "你可以跟我解釋這個單字嗎？"
+    },
+    "fall": {
+      "pos": "動詞／名詞",
+      "zh": "落下；進入（某狀態）；秋天",
+      "phonics": "fall",
+      "example": "Be careful not to fall off the chair.",
+      "exampleZh": "小心別從椅子上摔下來。",
+      "note": "fall asleep = 睡著；過去式 fell。"
+    },
+    "far": {
+      "pos": "副詞／形容詞",
+      "zh": "遠的；遠遠地",
+      "phonics": "far",
+      "example": "Is your school far from your house?",
+      "exampleZh": "你的學校離你家很遠嗎？"
+    },
+    "farm": {
+      "pos": "名詞／動詞",
+      "zh": "農場；耕種",
+      "phonics": "farm",
+      "example": "We saw cows and sheep on the farm.",
+      "exampleZh": "我們在農場看到牛和羊。"
+    },
+    "farmer": {
+      "pos": "名詞",
+      "zh": "農夫",
+      "phonics": "farm-er",
+      "example": "The farmer grows sweet strawberries.",
+      "exampleZh": "農夫種出香甜的草莓。"
+    },
+    "father": {
+      "pos": "名詞",
+      "zh": "爸爸；父親",
+      "phonics": "fa-ther",
+      "example": "My father rides a bike every morning.",
+      "exampleZh": "我爸爸每天早上騎腳踏車。"
+    },
+    "feeds": {
+      "pos": "動詞",
+      "zh": "餵食（feed 的第三人稱單數）",
+      "phonics": "feeds",
+      "example": "The boy feeds his pet dog at six o'clock.",
+      "exampleZh": "男孩六點鐘餵他的寵物狗。"
+    },
+    "feels": {
+      "pos": "動詞",
+      "zh": "感覺（feel 的第三人稱單數）",
+      "phonics": "feels",
+      "example": "She feels proud of her painting.",
+      "exampleZh": "她為自己的畫作感到驕傲。",
+      "note": "feel sorry for = 為…感到難過；feel proud of = 為…感到光榮。"
+    },
+    "few": {
+      "pos": "形容詞",
+      "zh": "少數的；幾個",
+      "phonics": "few",
+      "example": "There are a few clouds in the blue sky.",
+      "exampleZh": "藍天裡有幾朵白雲。",
+      "note": "a few + 可數複數名詞 = 幾個。"
+    },
+    "field": {
+      "pos": "名詞",
+      "zh": "田野；場地",
+      "phonics": "field",
+      "example": "The children are running across the green field.",
+      "exampleZh": "孩子們正在跑過綠色的田野。"
+    },
+    "finally": {
+      "pos": "副詞",
+      "zh": "終於",
+      "phonics": "fi-nal-ly",
+      "example": "We finally finished the big puzzle!",
+      "exampleZh": "我們終於拼完這個大拼圖了！"
+    },
+    "find": {
+      "pos": "動詞",
+      "zh": "找到；發現",
+      "phonics": "find",
+      "example": "Can you help me find my pencil?",
+      "exampleZh": "你可以幫我找鉛筆嗎？",
+      "note": "三態：find - found - found。"
+    },
+    "finish": {
+      "pos": "動詞",
+      "zh": "完成；結束",
+      "phonics": "fin-ish",
+      "example": "I will play after I finish reading.",
+      "exampleZh": "我讀完書之後再玩。",
+      "note": "finish + V-ing = 完成做某事。"
+    },
+    "first": {
+      "pos": "序數／副詞",
+      "zh": "第一；首先",
+      "phonics": "first",
+      "example": "This is my first time visiting Japan.",
+      "exampleZh": "這是我第一次去日本。",
+      "note": "課本筆記序數：first, second, third, fourth, fifth, sixth。"
+    },
+    "fish": {
+      "pos": "名詞／動詞",
+      "zh": "魚（單複數同形）；釣魚",
+      "phonics": "fish",
+      "example": "There are five colorful fish in the tank.",
+      "exampleZh": "魚缸裡有五條彩色的魚。",
+      "note": "two fish 不加 es 喔！"
+    },
+    "fishing": {
+      "pos": "名詞／動詞",
+      "zh": "釣魚",
+      "phonics": "fish-ing",
+      "example": "My grandpa loves going fishing by the lake.",
+      "exampleZh": "我爺爺很喜歡去湖邊釣魚。",
+      "note": "fishing rod = 釣魚竿。"
+    },
+    "for": {
+      "pos": "介系詞",
+      "zh": "為了；持續（一段時間）",
+      "phonics": "for",
+      "example": "I bought a small gift for my sister.",
+      "exampleZh": "我買了一個小禮物給妹妹。"
+    },
+    "found": {
+      "pos": "動詞",
+      "zh": "發現；找到（find 的過去式）",
+      "phonics": "found",
+      "example": "I found my missing sock under the bed.",
+      "exampleZh": "我在床底下找到不見的襪子。"
+    },
+    "from": {
+      "pos": "介系詞",
+      "zh": "從；來自",
+      "phonics": "from",
+      "example": "This postcard is from my friend in Canada.",
+      "exampleZh": "這張明信片是我在加拿大的朋友寄的。"
+    },
+    "front": {
+      "pos": "名詞／形容詞",
+      "zh": "前面",
+      "phonics": "front",
+      "example": "A cute puppy is sitting in front of the door.",
+      "exampleZh": "一隻可愛的小狗正坐在門前面。",
+      "note": "in front of = 在…前面。"
+    },
+    "fruits": {
+      "pos": "名詞",
+      "zh": "水果（複數）",
+      "phonics": "fruits",
+      "example": "Apples and oranges are my favorite fruits.",
+      "exampleZh": "蘋果和柳丁是我最喜歡的水果。"
+    },
+    "get": {
+      "pos": "動詞",
+      "zh": "得到；到達；變得",
+      "phonics": "get",
+      "example": "I get home at four thirty every day.",
+      "exampleZh": "我每天四點半回到家。",
+      "note": "get up = 起床；get on = 騎上／上車。"
+    },
+    "gift": {
+      "pos": "名詞",
+      "zh": "禮物",
+      "phonics": "gift",
+      "example": "Thank you for the wonderful birthday gift!",
+      "exampleZh": "謝謝你送我這麼棒的生日禮物！"
+    },
+    "girl": {
+      "pos": "名詞",
+      "zh": "女孩",
+      "phonics": "girl",
+      "example": "The girl is drawing a picture in her notebook.",
+      "exampleZh": "女孩正在筆記本裡畫畫。"
+    },
+    "go": {
+      "pos": "動詞",
+      "zh": "去",
+      "phonics": "go",
+      "example": "Let's go to the park together.",
+      "exampleZh": "我們一起去公園吧。",
+      "note": "go to bed = 上床睡覺；go back home = 回家。"
+    },
+    "good": {
+      "pos": "形容詞",
+      "zh": "好的",
+      "phonics": "good",
+      "example": "You did a very good job on the test!",
+      "exampleZh": "你這次考試表現非常棒！"
+    },
+    "goodbye": {
+      "pos": "感嘆詞／名詞",
+      "zh": "再見",
+      "phonics": "good-bye",
+      "example": "I wave goodbye to my classmates after school.",
+      "exampleZh": "放學後我和同學揮手道別。"
+    },
+    "grader": {
+      "pos": "名詞",
+      "zh": "…年級生",
+      "phonics": "grad-er",
+      "example": "My little brother is a first grader.",
+      "exampleZh": "我弟弟是一年級生。"
+    },
+    "grow": {
+      "pos": "動詞",
+      "zh": "種植；成長",
+      "phonics": "grow",
+      "example": "We grow tomatoes in our garden.",
+      "exampleZh": "我們在花園裡種番茄。",
+      "note": "三態：grow - grew - grown。"
+    },
+    "had": {
+      "pos": "動詞／助動詞",
+      "zh": "有（have 的過去式）；已經（過去完成式）",
+      "phonics": "had",
+      "example": "She had a great time at the zoo.",
+      "exampleZh": "她在動物園玩得很開心。",
+      "note": "課本筆記：had + V.P.P 表示「過去之前已經完成」。"
+    },
+    "handsome": {
+      "pos": "形容詞",
+      "zh": "氣派的；帥氣的",
+      "phonics": "hand-some",
+      "example": "The prince lives in a handsome castle.",
+      "exampleZh": "王子住在一座氣派的城堡裡。",
+      "note": "形容房子時表示「氣派漂亮的」。"
+    },
+    "happily": {
+      "pos": "副詞",
+      "zh": "快樂地；開心地",
+      "phonics": "hap-pi-ly",
+      "example": "The kids played happily in the snow.",
+      "exampleZh": "孩子們在雪地裡開心地玩耍。"
+    },
+    "happiness": {
+      "pos": "名詞",
+      "zh": "快樂；幸福",
+      "phonics": "hap-pi-ness",
+      "example": "Spending time with family brings happiness.",
+      "exampleZh": "和家人相處會帶來快樂。"
+    },
+    "happy": {
+      "pos": "形容詞",
+      "zh": "快樂的；開心的",
+      "phonics": "hap-py",
+      "example": "I am very happy to see you again.",
+      "exampleZh": "很高興再次見到你。"
+    },
+    "hard-working": {
+      "pos": "形容詞",
+      "zh": "努力用功的；勤勞的",
+      "phonics": "hard-work-ing",
+      "example": "She is a hard-working student who practices every day.",
+      "exampleZh": "她是個每天都會練習的用功學生。"
+    },
+    "has": {
+      "pos": "動詞",
+      "zh": "有；必須（have 的第三人稱單數）",
+      "phonics": "has",
+      "example": "He has to finish his math homework first.",
+      "exampleZh": "他必須先寫完數學作業。",
+      "note": "has to + 原形動詞 = 必須。"
+    },
+    "have": {
+      "pos": "動詞",
+      "zh": "有；吃；必須",
+      "phonics": "have",
+      "example": "We have a break between classes.",
+      "exampleZh": "我們下課時間會休息一下。",
+      "note": "have a break = 休息；have to = 必須；課本筆記使役動詞 have + 人 + 原V。"
+    },
+    "he": {
+      "pos": "代名詞",
+      "zh": "他",
+      "phonics": "he",
+      "example": "He is my favorite storybook character.",
+      "exampleZh": "他是我最喜歡的故事書角色。"
+    },
+    "head": {
+      "pos": "名詞",
+      "zh": "頭",
+      "phonics": "head",
+      "example": "He scratched his head and thought carefully.",
+      "exampleZh": "他抓了抓頭仔細思考。"
+    },
+    "hear": {
+      "pos": "動詞",
+      "zh": "聽見；聽說",
+      "phonics": "hear",
+      "example": "Can you hear the birds singing outside?",
+      "exampleZh": "你聽得到外面小鳥在唱歌嗎？",
+      "note": "過去式是 heard。"
+    },
+    "hello": {
+      "pos": "感嘆詞",
+      "zh": "哈囉；你好",
+      "phonics": "hel-lo",
+      "example": "Say hello to your new neighbor!",
+      "exampleZh": "向你的新鄰居打聲招呼吧！"
+    },
+    "help": {
+      "pos": "動詞／名詞",
+      "zh": "幫助；幫忙",
+      "phonics": "help",
+      "example": "Can you help me carry this box?",
+      "exampleZh": "你可以幫我搬這個箱子嗎？",
+      "note": "課本筆記：help + 人 + (to) 原形動詞。"
+    },
+    "helped": {
+      "pos": "動詞",
+      "zh": "幫助（help 的過去式）",
+      "phonics": "helped",
+      "example": "My friend helped me pick up my books.",
+      "exampleZh": "我的朋友幫我把書撿起來。"
+    },
+    "helping": {
+      "pos": "動詞",
+      "zh": "正在幫助（help + ing）",
+      "phonics": "help-ing",
+      "example": "Thank you for helping me study.",
+      "exampleZh": "謝謝你幫我讀書。"
+    },
+    "here": {
+      "pos": "副詞",
+      "zh": "這裡",
+      "phonics": "here",
+      "example": "Please stay here for a few minutes.",
+      "exampleZh": "請在這裡待幾分鐘。"
+    },
+    "him": {
+      "pos": "代名詞",
+      "zh": "他（受格）",
+      "phonics": "him",
+      "example": "I gave him a pencil to use.",
+      "exampleZh": "我給他一支鉛筆用。"
+    },
+    "himself": {
+      "pos": "反身代名詞",
+      "zh": "他自己",
+      "phonics": "him-self",
+      "example": "He looked at himself in the mirror.",
+      "exampleZh": "他在鏡子裡看著自己。"
+    },
+    "his": {
+      "pos": "所有格",
+      "zh": "他的",
+      "phonics": "his",
+      "example": "The farmer loves his horse very much.",
+      "exampleZh": "農夫非常愛他的馬。"
+    },
+    "holidays": {
+      "pos": "名詞",
+      "zh": "假日；假期（複數）",
+      "phonics": "hol-i-days",
+      "example": "We often go camping on holidays.",
+      "exampleZh": "我們假日常常去露營。",
+      "note": "on holidays = 在假日。"
+    },
+    "home": {
+      "pos": "名詞／副詞",
+      "zh": "家；回家",
+      "phonics": "home",
+      "example": "Let's go home before it gets dark.",
+      "exampleZh": "我們趁天黑前回家吧。",
+      "note": "get home / go home 中間不加 to！"
+    },
+    "horse": {
+      "pos": "名詞",
+      "zh": "馬",
+      "phonics": "horse",
+      "example": "The brown horse runs very fast.",
+      "exampleZh": "這匹棕色馬跑得非常快。"
+    },
+    "hour": {
+      "pos": "名詞",
+      "zh": "小時",
+      "phonics": "hour",
+      "example": "We waited for about an hour.",
+      "exampleZh": "我們等了大約一小時。",
+      "note": "h 不發音，所以前面用 an hour。"
+    },
+    "hours": {
+      "pos": "名詞",
+      "zh": "小時（複數）",
+      "phonics": "hours",
+      "example": "The train trip takes two hours.",
+      "exampleZh": "這趟火車旅程需要兩小時。"
+    },
+    "house": {
+      "pos": "名詞",
+      "zh": "房子",
+      "phonics": "house",
+      "example": "Their house is next to a small park.",
+      "exampleZh": "他們的房子在一個小公園旁邊。"
+    },
+    "houses": {
+      "pos": "名詞",
+      "zh": "房子（複數）",
+      "phonics": "hous-es",
+      "example": "There are many pretty houses in this village.",
+      "exampleZh": "這個村莊裡有許多漂亮的房子。"
+    },
+    "housework": {
+      "pos": "名詞",
+      "zh": "家事（不可數）",
+      "phonics": "house-work",
+      "example": "Everyone in our family shares the housework.",
+      "exampleZh": "我們家每個人都會分擔家事。",
+      "note": "同義片語（課本筆記）：do the chores。"
+    },
+    "how": {
+      "pos": "疑問詞／副詞",
+      "zh": "如何；多麼",
+      "phonics": "how",
+      "example": "Let me show you how easy this game is.",
+      "exampleZh": "讓我告訴你這個遊戲有多簡單。"
+    },
+    "i": {
+      "pos": "代名詞",
+      "zh": "我",
+      "phonics": "I",
+      "example": "I enjoy reading stories before sleep.",
+      "exampleZh": "我喜歡睡前讀故事。"
+    },
+    "if": {
+      "pos": "連接詞",
+      "zh": "如果；是否",
+      "phonics": "if",
+      "example": "I checked to see if my keys were in my pocket.",
+      "exampleZh": "我檢查鑰匙是否還在口袋裡。"
+    },
+    "in": {
+      "pos": "介系詞",
+      "zh": "在…裡面；在（某段時間內）",
+      "phonics": "in",
+      "example": "My pencils are in my pencil case.",
+      "exampleZh": "我的鉛筆在鉛筆盒裡。"
+    },
+    "instead": {
+      "pos": "副詞",
+      "zh": "代替；反而",
+      "phonics": "in-stead",
+      "example": "I drank water instead of soda.",
+      "exampleZh": "我喝水而不是喝汽水。",
+      "note": "instead of = 而不是。"
+    },
+    "into": {
+      "pos": "介系詞",
+      "zh": "進入…裡面；變成",
+      "phonics": "in-to",
+      "example": "She put the letter into her bag.",
+      "exampleZh": "她把信放進包包裡。"
+    },
+    "is": {
+      "pos": "動詞",
+      "zh": "是（搭配單數 he/she/it）",
+      "phonics": "is",
+      "example": "This story is very interesting.",
+      "exampleZh": "這個故事非常有趣。"
+    },
+    "it": {
+      "pos": "代名詞",
+      "zh": "它；這件事",
+      "phonics": "it",
+      "example": "Look at this puppy. It is so cute!",
+      "exampleZh": "看這隻小狗，牠好可愛！"
+    },
+    "it's": {
+      "pos": "縮寫",
+      "zh": "它是；現在是（it is）",
+      "phonics": "it's",
+      "example": "Hurry up! It's already eight o'clock.",
+      "exampleZh": "快一點！已經八點鐘了。"
+    },
+    "jokes": {
+      "pos": "名詞",
+      "zh": "笑話（複數）",
+      "phonics": "jokes",
+      "example": "My dad loves telling funny jokes.",
+      "exampleZh": "我爸爸很喜歡講好笑的笑話。"
+    },
+    "jump": {
+      "pos": "動詞",
+      "zh": "跳",
+      "phonics": "jump",
+      "example": "The frog can jump very high.",
+      "exampleZh": "青蛙可以跳得很高。"
+    },
+    "just": {
+      "pos": "副詞",
+      "zh": "只是；就是；剛好",
+      "phonics": "just",
+      "example": "I just wanted to say thank you.",
+      "exampleZh": "我只是想跟你說謝謝。"
+    },
+    "keep": {
+      "pos": "動詞",
+      "zh": "飼養；保持；保留",
+      "phonics": "keep",
+      "example": "They keep chickens and ducks on the farm.",
+      "exampleZh": "他們在農場裡養雞和鴨。"
+    },
+    "knew": {
+      "pos": "動詞",
+      "zh": "知道（know 的過去式）",
+      "phonics": "knew",
+      "example": "I knew the answer to that question.",
+      "exampleZh": "我知道那題的答案。",
+      "note": "課本筆記三態：know - knew - known（k 不發音）。"
+    },
+    "know": {
+      "pos": "動詞",
+      "zh": "知道；認識",
+      "phonics": "know",
+      "example": "Do you know where my ruler is?",
+      "exampleZh": "你知道我的尺在哪裡嗎？"
+    },
+    "land": {
+      "pos": "名詞",
+      "zh": "土地；陸地",
+      "phonics": "land",
+      "example": "The farmer has a big piece of land.",
+      "exampleZh": "這位農夫有一大片土地。"
+    },
+    "laugh": {
+      "pos": "動詞／名詞",
+      "zh": "大笑；笑聲",
+      "phonics": "laugh",
+      "example": "The funny movie made us laugh.",
+      "exampleZh": "這部好笑的電影讓我們大笑。"
+    },
+    "lazy": {
+      "pos": "形容詞",
+      "zh": "懶惰的",
+      "phonics": "la-zy",
+      "example": "Don't be lazy! Let's finish our homework first.",
+      "exampleZh": "別懶惰！我們先把功課寫完吧。"
+    },
+    "leaving": {
+      "pos": "動詞",
+      "zh": "正在離開（leave + ing）",
+      "phonics": "leav-ing",
+      "example": "We are leaving the park now.",
+      "exampleZh": "我們現在正要離開公園。",
+      "note": "leave 去 e 加 ing。"
+    },
+    "let": {
+      "pos": "動詞",
+      "zh": "讓",
+      "phonics": "let",
+      "example": "Let me help you open the door.",
+      "exampleZh": "讓我幫你開門。",
+      "note": "課本筆記使役動詞：have / make / let + 人 + 原形動詞。"
+    },
+    "life": {
+      "pos": "名詞",
+      "zh": "生活；生命",
+      "phonics": "life",
+      "example": "We have a happy life in this town.",
+      "exampleZh": "我們在這個小鎮過著快樂的生活。"
+    },
+    "live": {
+      "pos": "動詞",
+      "zh": "居住；生活",
+      "phonics": "live",
+      "example": "I live in New Taipei City with my family.",
+      "exampleZh": "我和家人住在新北市。"
+    },
+    "lives": {
+      "pos": "動詞",
+      "zh": "居住（live 的第三人稱單數）",
+      "phonics": "lives",
+      "example": "My aunt lives near a big park.",
+      "exampleZh": "我阿姨住在大公園附近。"
+    },
+    "long": {
+      "pos": "形容詞／副詞",
+      "zh": "長的；長久地",
+      "phonics": "long",
+      "example": "We took a long trip during summer vacation.",
+      "exampleZh": "我們暑假進行了一趟長途旅行。"
+    },
+    "look": {
+      "pos": "動詞／名詞",
+      "zh": "看；看起來",
+      "phonics": "look",
+      "example": "You look very happy today!",
+      "exampleZh": "你今天看起來很開心！",
+      "note": "look at = 看著…。"
+    },
+    "looks": {
+      "pos": "動詞",
+      "zh": "看；看起來（第三人稱單數）",
+      "phonics": "looks",
+      "example": "The cake looks delicious!",
+      "exampleZh": "這塊蛋糕看起來好美味！"
+    },
+    "lost": {
+      "pos": "形容詞／動詞",
+      "zh": "遺失的；迷路的（lose 過去式）",
+      "phonics": "lost",
+      "example": "She finally found her lost watch.",
+      "exampleZh": "她終於找到了弄丟的手錶。"
+    },
+    "lot": {
+      "pos": "名詞",
+      "zh": "許多（a lot of）",
+      "phonics": "lot",
+      "example": "There are a lot of books in our classroom.",
+      "exampleZh": "我們教室裡有很多書。"
+    },
+    "lunch": {
+      "pos": "名詞",
+      "zh": "午餐",
+      "phonics": "lunch",
+      "example": "What did you eat for lunch today?",
+      "exampleZh": "你今天午餐吃了什麼？"
+    },
+    "lying": {
+      "pos": "動詞",
+      "zh": "躺著（lie 的現在分詞）",
+      "phonics": "ly-ing",
+      "example": "A sleepy cat is lying on the warm rug.",
+      "exampleZh": "一隻想睡的貓正躺在地毯上。",
+      "note": "課本筆記：lie（躺）三態 lie-lay-lain，ing 為 lying；lie（說謊）過去式為 lied！"
+    },
+    "mad": {
+      "pos": "形容詞",
+      "zh": "生氣的",
+      "phonics": "mad",
+      "example": "Don't be mad at me. I am sorry!",
+      "exampleZh": "別生我的氣，對不起！",
+      "note": "be mad at 某人 = 對某人生氣。"
+    },
+    "made": {
+      "pos": "動詞",
+      "zh": "製作（make 的過去式／分詞）",
+      "phonics": "made",
+      "example": "This table is made of wood.",
+      "exampleZh": "這張桌子是用木頭做的。",
+      "note": "be made of = 用…做的。"
+    },
+    "make": {
+      "pos": "動詞",
+      "zh": "製造；使…；賺（錢）",
+      "phonics": "make",
+      "example": "Music makes me feel relaxed.",
+      "exampleZh": "音樂讓我覺得很放鬆。",
+      "note": "make money = 賺錢；使役動詞 make + 人 + 原形動詞。"
+    },
+    "makes": {
+      "pos": "動詞",
+      "zh": "使…；賺（make 的第三人稱單數）",
+      "phonics": "makes",
+      "example": "My mom makes delicious pancakes.",
+      "exampleZh": "我媽媽會做美味的鬆餅。"
+    },
+    "man": {
+      "pos": "名詞",
+      "zh": "男人；男子",
+      "phonics": "man",
+      "example": "That kind man helped us find the way.",
+      "exampleZh": "那位親切的先生幫我們找到了路。"
+    },
+    "many": {
+      "pos": "形容詞",
+      "zh": "許多的（接可數複數）",
+      "phonics": "man-y",
+      "example": "There are many stars in the night sky.",
+      "exampleZh": "夜空裡有許多星星。"
+    },
+    "me": {
+      "pos": "代名詞",
+      "zh": "我（受格）",
+      "phonics": "me",
+      "example": "Please pass me the water bottle.",
+      "exampleZh": "請把水壺遞給我。"
+    },
+    "mean": {
+      "pos": "動詞",
+      "zh": "意思是；打算",
+      "phonics": "mean",
+      "example": "What does this English word mean?",
+      "exampleZh": "這個英文單字是什麼意思？"
+    },
+    "mind": {
+      "pos": "名詞／動詞",
+      "zh": "內心；頭腦；介意",
+      "phonics": "mind",
+      "example": "Keep this good idea in your mind.",
+      "exampleZh": "把這個好主意記在心裡。",
+      "note": "in his mind = 在他的心中。"
+    },
+    "minutes": {
+      "pos": "名詞",
+      "zh": "分鐘（複數）",
+      "phonics": "min-utes",
+      "example": "Class will start in five minutes.",
+      "exampleZh": "再五分鐘就要上課了。"
+    },
+    "mirror": {
+      "pos": "名詞",
+      "zh": "鏡子",
+      "phonics": "mir-ror",
+      "example": "She smiled at herself in the mirror.",
+      "exampleZh": "她對著鏡子裡的自己微笑。"
+    },
+    "moment": {
+      "pos": "名詞",
+      "zh": "時刻；片刻",
+      "phonics": "mo-ment",
+      "example": "At that moment, the bell rang.",
+      "exampleZh": "就在那一刻，鐘聲響了。",
+      "note": "at that moment = 在那個時刻。"
+    },
+    "money": {
+      "pos": "名詞",
+      "zh": "金錢；錢（不可數）",
+      "phonics": "mon-ey",
+      "example": "I save my pocket money to buy a new book.",
+      "exampleZh": "我存零用錢來買新書。"
+    },
+    "more": {
+      "pos": "形容詞／副詞",
+      "zh": "更多的",
+      "phonics": "more",
+      "example": "Would you like some more soup?",
+      "exampleZh": "你想要再喝一點湯嗎？"
+    },
+    "morning": {
+      "pos": "名詞",
+      "zh": "早上；早晨",
+      "phonics": "morn-ing",
+      "example": "Good morning! Did you sleep well?",
+      "exampleZh": "早安！你睡得好嗎？"
+    },
+    "most": {
+      "pos": "形容詞／代名詞",
+      "zh": "大部分的；最…",
+      "phonics": "most",
+      "example": "Most of my classmates like art class.",
+      "exampleZh": "我大部分的同學都喜歡美術課。",
+      "note": "most of the time = 大部分時間。"
+    },
+    "mother": {
+      "pos": "名詞",
+      "zh": "媽媽；母親",
+      "phonics": "moth-er",
+      "example": "My mother reads stories with me.",
+      "exampleZh": "我媽媽會和我一起讀故事。"
+    },
+    "mountain": {
+      "pos": "名詞",
+      "zh": "山",
+      "phonics": "moun-tain",
+      "example": "We hiked up a green mountain on Sunday.",
+      "exampleZh": "我們星期天去爬了一座綠意盎然的山。"
+    },
+    "my": {
+      "pos": "所有格",
+      "zh": "我的",
+      "phonics": "my",
+      "example": "This is my favorite dollhouse.",
+      "exampleZh": "這是我最喜歡的娃娃屋。"
+    },
+    "nearby": {
+      "pos": "副詞／形容詞",
+      "zh": "在附近；附近的",
+      "phonics": "near-by",
+      "example": "There is a bakery nearby.",
+      "exampleZh": "附近有一家麵包店。"
+    },
+    "need": {
+      "pos": "動詞",
+      "zh": "需要",
+      "phonics": "need",
+      "example": "We need two eggs to make a cake.",
+      "exampleZh": "我們需要兩顆蛋來做蛋糕。"
+    },
+    "neighbor": {
+      "pos": "名詞",
+      "zh": "鄰居",
+      "phonics": "neigh-bor",
+      "example": "Our neighbor shared fresh oranges with us.",
+      "exampleZh": "我們的鄰居分我們新鮮的橘子。"
+    },
+    "new": {
+      "pos": "形容詞",
+      "zh": "新的",
+      "phonics": "new",
+      "example": "I got a new backpack for school.",
+      "exampleZh": "我有了一個上學用的新書包。"
+    },
+    "next": {
+      "pos": "形容詞／副詞",
+      "zh": "下一個的；隔壁的",
+      "phonics": "next",
+      "example": "Sit next to me, please.",
+      "exampleZh": "請坐在我旁邊。",
+      "note": "next to = 在…旁邊；the next day = 隔天。"
+    },
+    "night": {
+      "pos": "名詞",
+      "zh": "夜晚；晚上",
+      "phonics": "night",
+      "example": "Good night! Sweet dreams.",
+      "exampleZh": "晚安！祝你好夢。"
+    },
+    "nobody": {
+      "pos": "代名詞",
+      "zh": "沒有人",
+      "phonics": "no-bod-y",
+      "example": "Nobody was in the classroom after five.",
+      "exampleZh": "五點過後教室裡沒有人。"
+    },
+    "noon": {
+      "pos": "名詞",
+      "zh": "中午",
+      "phonics": "noon",
+      "example": "We eat lunch at school at noon.",
+      "exampleZh": "我們中午在學校吃午餐。",
+      "note": "at noon = 在中午。"
+    },
+    "nothing": {
+      "pos": "代名詞",
+      "zh": "沒有東西；沒什麼",
+      "phonics": "noth-ing",
+      "example": "There is nothing in this box.",
+      "exampleZh": "這個盒子裡什麼都沒有。",
+      "note": "nothing but = 什麼都沒有，只有…。"
+    },
+    "o'clock": {
+      "pos": "副詞",
+      "zh": "…點鐘",
+      "phonics": "o'-clock",
+      "example": "School starts at eight o'clock.",
+      "exampleZh": "學校八點鐘開始上課。"
+    },
+    "of": {
+      "pos": "介系詞",
+      "zh": "…的",
+      "phonics": "of",
+      "example": "I drank a glass of milk.",
+      "exampleZh": "我喝了一杯牛奶。"
+    },
+    "old": {
+      "pos": "形容詞",
+      "zh": "舊的；老的",
+      "phonics": "old",
+      "example": "My grandpa has an old fishing rod.",
+      "exampleZh": "我爺爺有一支舊釣魚竿。"
+    },
+    "on": {
+      "pos": "介系詞",
+      "zh": "在…上面；在（某一天）",
+      "phonics": "on",
+      "example": "My notebook is on the desk.",
+      "exampleZh": "我的筆記本在書桌上。"
+    },
+    "once": {
+      "pos": "副詞／連接詞",
+      "zh": "一次；一旦；曾經",
+      "phonics": "once",
+      "example": "I visit my grandma once a week.",
+      "exampleZh": "我每週拜訪奶奶一次。",
+      "note": "once and for all = 就這麼一次、徹底解決。"
+    },
+    "one": {
+      "pos": "數詞／代名詞",
+      "zh": "一；一個（代替前面提過的名詞）",
+      "phonics": "one",
+      "example": "I like the red apple, not the green one.",
+      "exampleZh": "我喜歡紅蘋果，不是綠色的那個。"
+    },
+    "only": {
+      "pos": "副詞／形容詞",
+      "zh": "只；僅僅；唯一的",
+      "phonics": "on-ly",
+      "example": "I only have ten minutes left.",
+      "exampleZh": "我只剩下十分鐘。"
+    },
+    "or": {
+      "pos": "連接詞",
+      "zh": "或者；還是",
+      "phonics": "or",
+      "example": "Do you want tea or juice?",
+      "exampleZh": "你想喝茶還是果汁？"
+    },
+    "other": {
+      "pos": "形容詞",
+      "zh": "其他的；另一（邊）的",
+      "phonics": "oth-er",
+      "example": "On the other side of the street is a park.",
+      "exampleZh": "馬路的另一邊是一座公園。",
+      "note": "on the other part = 在另一部分；at other times = 其他時候。"
+    },
+    "our": {
+      "pos": "所有格",
+      "zh": "我們的",
+      "phonics": "our",
+      "example": "Our classroom is bright and clean.",
+      "exampleZh": "我們的教室明亮又乾淨。"
+    },
+    "out": {
+      "pos": "副詞",
+      "zh": "出去；出來",
+      "phonics": "out",
+      "example": "Take out your English book, please.",
+      "exampleZh": "請拿出你的英文課本。",
+      "note": "take out = 拿出；丟（垃圾）。"
+    },
+    "own": {
+      "pos": "形容詞",
+      "zh": "自己的",
+      "phonics": "own",
+      "example": "I have my own desk in my room.",
+      "exampleZh": "我房間裡有我自己的書桌。"
+    },
+    "p.m.": {
+      "pos": "副詞",
+      "zh": "下午／晚上（中午12點到午夜）",
+      "phonics": "p-m",
+      "example": "I go to bed at 9:30 p.m.",
+      "exampleZh": "我晚上九點半上床睡覺。"
+    },
+    "pants": {
+      "pos": "名詞",
+      "zh": "褲子（常用複數）",
+      "phonics": "pants",
+      "example": "My blue pants have two big pockets.",
+      "exampleZh": "我的藍色褲子有兩個大口袋。"
+    },
+    "part": {
+      "pos": "名詞",
+      "zh": "部分",
+      "phonics": "part",
+      "example": "This is my favorite part of the movie.",
+      "exampleZh": "這是我最喜歡的電影橋段。"
+    },
+    "past": {
+      "pos": "介系詞／名詞",
+      "zh": "經過；過去",
+      "phonics": "past",
+      "example": "We walked past a flower shop.",
+      "exampleZh": "我們走過一家花店。",
+      "note": "drive past = 開車經過。"
+    },
+    "phone": {
+      "pos": "名詞",
+      "zh": "手機；電話",
+      "phonics": "phone",
+      "example": "Don't play with your phone too long.",
+      "exampleZh": "不要玩手機玩太久喔。"
+    },
+    "pillow": {
+      "pos": "名詞",
+      "zh": "枕頭",
+      "phonics": "pil-low",
+      "example": "My pillow is very soft and comfortable.",
+      "exampleZh": "我的枕頭非常柔軟舒服。"
+    },
+    "play": {
+      "pos": "動詞／名詞",
+      "zh": "玩；彈奏",
+      "phonics": "play",
+      "example": "I play basketball with my friends at recess.",
+      "exampleZh": "下課時我和朋友一起打籃球。"
+    },
+    "pockets": {
+      "pos": "名詞",
+      "zh": "口袋（複數）",
+      "phonics": "pock-ets",
+      "example": "He put his hands in his jacket pockets.",
+      "exampleZh": "他把雙手放進外套口袋裡。"
+    },
+    "power": {
+      "pos": "名詞",
+      "zh": "力量；能力",
+      "phonics": "pow-er",
+      "example": "Kind words have great power.",
+      "exampleZh": "親切的話語有很大的力量。"
+    },
+    "pray": {
+      "pos": "動詞",
+      "zh": "祈禱",
+      "phonics": "pray",
+      "example": "She closed her eyes to pray for good weather.",
+      "exampleZh": "她閉上眼睛祈禱明天好天氣。"
+    },
+    "prayed": {
+      "pos": "動詞",
+      "zh": "祈禱（pray 的過去式）",
+      "phonics": "prayed",
+      "example": "He prayed to get a new bike on his birthday.",
+      "exampleZh": "他祈禱生日能得到一輛新腳踏車。"
+    },
+    "proud": {
+      "pos": "形容詞",
+      "zh": "驕傲的；光榮的",
+      "phonics": "proud",
+      "example": "My parents are proud of my hard work.",
+      "exampleZh": "我爸媽為我的努力感到驕傲。",
+      "note": "be proud of = 為…感到光榮／驕傲。"
+    },
+    "put": {
+      "pos": "動詞",
+      "zh": "放",
+      "phonics": "put",
+      "example": "Please put the books back on the shelf.",
+      "exampleZh": "請把書放回書架上。",
+      "note": "三態同形：put - put - put。"
+    },
+    "question": {
+      "pos": "名詞",
+      "zh": "問題；疑問",
+      "phonics": "ques-tion",
+      "example": "Raise your hand if you have a question.",
+      "exampleZh": "如果你有問題請舉手。"
+    },
+    "reading": {
+      "pos": "動詞／名詞",
+      "zh": "閱讀（read + ing）",
+      "phonics": "read-ing",
+      "example": "I enjoy reading English picture books.",
+      "exampleZh": "我喜歡閱讀英文繪本。"
+    },
+    "return": {
+      "pos": "名詞／動詞",
+      "zh": "回報；歸還；返回",
+      "phonics": "re-turn",
+      "example": "I helped him, and he gave me a candy in return.",
+      "exampleZh": "我幫了他，他給我一顆糖當作回報。",
+      "note": "in return = 作為回報。"
+    },
+    "rich": {
+      "pos": "形容詞",
+      "zh": "富有的；有錢的",
+      "phonics": "rich",
+      "example": "The rich king lived in a golden palace.",
+      "exampleZh": "富有的國王住在金色宮殿裡。"
+    },
+    "ride": {
+      "pos": "動詞",
+      "zh": "騎（馬／腳踏車）",
+      "phonics": "ride",
+      "example": "I learned how to ride a bike last summer.",
+      "exampleZh": "我去年夏天學會了騎腳踏車。",
+      "note": "三態：ride - rode - ridden。"
+    },
+    "riding": {
+      "pos": "動詞",
+      "zh": "正在騎（ride + ing）",
+      "phonics": "rid-ing",
+      "example": "They are riding horses on the grass.",
+      "exampleZh": "他們正在草地上騎馬。"
+    },
+    "right": {
+      "pos": "副詞／形容詞",
+      "zh": "立刻；對的；右邊的",
+      "phonics": "right",
+      "example": "Please come back right away!",
+      "exampleZh": "請馬上回來！",
+      "note": "right away = 立刻、馬上。"
+    },
+    "river": {
+      "pos": "名詞",
+      "zh": "河流；小河",
+      "phonics": "riv-er",
+      "example": "Many little fish swim in the clear river.",
+      "exampleZh": "許多小魚在清澈的河裡游泳。"
+    },
+    "rod": {
+      "pos": "名詞",
+      "zh": "竿子（釣魚竿）",
+      "phonics": "rod",
+      "example": "My dad bought a new fishing rod.",
+      "exampleZh": "我爸爸買了一支新釣魚竿。",
+      "note": "fishing rod = 釣魚竿。"
+    },
+    "runs": {
+      "pos": "動詞",
+      "zh": "跑（run 的第三人稱單數）",
+      "phonics": "runs",
+      "example": "The happy puppy runs around the garden.",
+      "exampleZh": "開心的狗狗在花園裡跑來跑去。"
+    },
+    "said": {
+      "pos": "動詞",
+      "zh": "說（say 的過去式）",
+      "phonics": "said",
+      "example": "The teacher said we did a great job.",
+      "exampleZh": "老師說我們做得很好。",
+      "note": "課本筆記：say - said。"
+    },
+    "save": {
+      "pos": "動詞",
+      "zh": "存（錢）；節省；拯救",
+      "phonics": "save",
+      "example": "I want to save money to buy a dollhouse.",
+      "exampleZh": "我想存錢買一座娃娃屋。",
+      "note": "課本筆記三種用法：save money（存錢）、save time/energy/water（節省）、save the boy（救人）。"
+    },
+    "saw": {
+      "pos": "動詞",
+      "zh": "看見（see 的過去式）",
+      "phonics": "saw",
+      "example": "We saw a rainbow after the rain.",
+      "exampleZh": "雨停後我們看見了一道彩虹。",
+      "note": "三態：see - saw - seen。"
+    },
+    "saying": {
+      "pos": "動詞",
+      "zh": "說（say + ing）",
+      "phonics": "say-ing",
+      "example": "She spent ten minutes saying goodbye to her friends.",
+      "exampleZh": "她花了十分鐘和朋友道別。"
+    },
+    "says": {
+      "pos": "動詞",
+      "zh": "說（say 的第三人稱單數）",
+      "phonics": "says",
+      "example": "My mom always says breakfast is important.",
+      "exampleZh": "我媽媽總是說早餐很重要。"
+    },
+    "scared": {
+      "pos": "形容詞",
+      "zh": "害怕的",
+      "phonics": "scared",
+      "example": "I was scared of the loud thunder.",
+      "exampleZh": "我很害怕大聲的雷聲。"
+    },
+    "schedule": {
+      "pos": "名詞",
+      "zh": "時間表；行程表",
+      "phonics": "sched-ule",
+      "example": "Let's check our class schedule for Monday.",
+      "exampleZh": "我們來看一下星期一的課表吧。"
+    },
+    "school": {
+      "pos": "名詞",
+      "zh": "學校",
+      "phonics": "school",
+      "example": "I walk to school with my brother.",
+      "exampleZh": "我和弟弟一起走路上學。"
+    },
+    "scratching": {
+      "pos": "動詞",
+      "zh": "抓癢；抓（scratch + ing）",
+      "phonics": "scratch-ing",
+      "example": "The dog is scratching its ear.",
+      "exampleZh": "狗狗正在抓牠的耳朵。"
+    },
+    "see": {
+      "pos": "動詞",
+      "zh": "看見；明白",
+      "phonics": "see",
+      "example": "I can see the mountains from my window.",
+      "exampleZh": "我從窗戶看得到山。"
+    },
+    "seeing": {
+      "pos": "動詞",
+      "zh": "看見（see + ing）",
+      "phonics": "see-ing",
+      "example": "Seeing the cute rabbit, she smiled happily.",
+      "exampleZh": "看見可愛的兔子，她開心地笑了。"
+    },
+    "sees": {
+      "pos": "動詞",
+      "zh": "看見（see 的第三人稱單數）",
+      "phonics": "sees",
+      "example": "Every morning, he sees his neighbor at the gate.",
+      "exampleZh": "每天早上，他都在門口看見他的鄰居。"
+    },
+    "selling": {
+      "pos": "動詞",
+      "zh": "賣（sell + ing）",
+      "phonics": "sell-ing",
+      "example": "The bakery makes money by selling fresh bread.",
+      "exampleZh": "麵包店靠著賣新鮮麵包賺錢。"
+    },
+    "she": {
+      "pos": "代名詞",
+      "zh": "她",
+      "phonics": "she",
+      "example": "She is a kind and friendly girl.",
+      "exampleZh": "她是個仁慈又友善的女孩。"
+    },
+    "short": {
+      "pos": "形容詞",
+      "zh": "短暫的；短的；矮的",
+      "phonics": "short",
+      "example": "Let's rest for a short while.",
+      "exampleZh": "我們短暫休息一會兒吧。"
+    },
+    "should": {
+      "pos": "助動詞",
+      "zh": "應該",
+      "phonics": "should",
+      "example": "You should drink more water every day.",
+      "exampleZh": "你每天應該多喝水。"
+    },
+    "shouted": {
+      "pos": "動詞",
+      "zh": "大叫；大喊（shout 的過去式）",
+      "phonics": "shout-ed",
+      "example": "He shouted for help when he saw the bear.",
+      "exampleZh": "他看到熊時大喊救命。"
+    },
+    "side": {
+      "pos": "名詞",
+      "zh": "一邊；側面",
+      "phonics": "side",
+      "example": "Our school is on the other side of the road.",
+      "exampleZh": "我們的學校在馬路的另一邊。"
+    },
+    "sing": {
+      "pos": "動詞",
+      "zh": "唱歌",
+      "phonics": "sing",
+      "example": "We like to sing English songs in class.",
+      "exampleZh": "我們喜歡在課堂上唱英文歌。"
+    },
+    "sit": {
+      "pos": "動詞",
+      "zh": "坐",
+      "phonics": "sit",
+      "example": "Let's sit under the big tree and read.",
+      "exampleZh": "我們坐在大樹下看書吧。"
+    },
+    "six": {
+      "pos": "數詞",
+      "zh": "六",
+      "phonics": "six",
+      "example": "I get up at six o'clock on school days.",
+      "exampleZh": "上學日我六點鐘起床。"
+    },
+    "smile": {
+      "pos": "名詞／動詞",
+      "zh": "微笑",
+      "phonics": "smile",
+      "example": "She answered the question with a big smile.",
+      "exampleZh": "她帶著大大的微笑回答問題。"
+    },
+    "so": {
+      "pos": "連接詞／副詞",
+      "zh": "所以；如此",
+      "phonics": "so",
+      "example": "I was tired, so I went to bed early.",
+      "exampleZh": "我累了，所以我早點上床睡覺。",
+      "note": "so...that... = 如此…以致於…；so that = 以便、如此一來。"
+    },
+    "sometimes": {
+      "pos": "副詞",
+      "zh": "有時候",
+      "phonics": "some-times",
+      "example": "Sometimes we go hiking on Saturday mornings.",
+      "exampleZh": "有時候我們星期六早上會去健行。"
+    },
+    "son": {
+      "pos": "名詞",
+      "zh": "兒子",
+      "phonics": "son",
+      "example": "The farmer and his son work together happily.",
+      "exampleZh": "農夫和他的兒子開心地一起工作。"
+    },
+    "songs": {
+      "pos": "名詞",
+      "zh": "歌曲（複數）",
+      "phonics": "songs",
+      "example": "We sang Christmas songs at the party.",
+      "exampleZh": "我們在派對上唱了聖誕歌曲。"
+    },
+    "soon": {
+      "pos": "副詞",
+      "zh": "很快；不久",
+      "phonics": "soon",
+      "example": "Dinner will be ready soon.",
+      "exampleZh": "晚餐很快就好了。",
+      "note": "as soon as = 一…就…。"
+    },
+    "sorry": {
+      "pos": "形容詞",
+      "zh": "難過的；對不起的",
+      "phonics": "sor-ry",
+      "example": "I feel sorry for the wet little puppy.",
+      "exampleZh": "我替淋濕的小狗感到難過。",
+      "note": "feel sorry for = 為…感到難過／同情。"
+    },
+    "speaks": {
+      "pos": "動詞",
+      "zh": "說話（speak 的第三人稱單數）",
+      "phonics": "speaks",
+      "example": "She speaks English very clearly.",
+      "exampleZh": "她英文說得非常清楚。"
+    },
+    "spend": {
+      "pos": "動詞",
+      "zh": "花費（時間／金錢）",
+      "phonics": "spend",
+      "example": "I spend twenty minutes reading every night.",
+      "exampleZh": "我每天晚上花二十分鐘閱讀。",
+      "note": "課本筆記：spend + 時間 + V-ing（過去式 spent）。"
+    },
+    "stable": {
+      "pos": "名詞",
+      "zh": "馬廄",
+      "phonics": "sta-ble",
+      "example": "The horse sleeps inside the warm stable.",
+      "exampleZh": "馬兒睡在溫暖的馬廄裡面。"
+    },
+    "start": {
+      "pos": "動詞",
+      "zh": "開始",
+      "phonics": "start",
+      "example": "Let's start our fun English game!",
+      "exampleZh": "我們開始好玩的英文遊戲吧！"
+    },
+    "started": {
+      "pos": "動詞",
+      "zh": "開始（start 的過去式）",
+      "phonics": "start-ed",
+      "example": "It started to rain when we got home.",
+      "exampleZh": "我們回到家時開始下雨了。"
+    },
+    "stay": {
+      "pos": "動詞",
+      "zh": "停留；待在",
+      "phonics": "stay",
+      "example": "We will stay at grandma's house for two days.",
+      "exampleZh": "我們會在奶奶家待兩天。"
+    },
+    "still": {
+      "pos": "副詞",
+      "zh": "仍然；還是",
+      "phonics": "still",
+      "example": "My coins are still under the pillow.",
+      "exampleZh": "我的硬幣仍然在枕頭下面。"
+    },
+    "stop": {
+      "pos": "動詞",
+      "zh": "停止；停下來",
+      "phonics": "stop",
+      "example": "Please stop at the red light.",
+      "exampleZh": "紅燈時請停下來。"
+    },
+    "stopping": {
+      "pos": "動詞",
+      "zh": "停下來（stop 雙寫 p + ing）",
+      "phonics": "stop-ping",
+      "example": "He walked past without stopping.",
+      "exampleZh": "他沒停下來就直接走過去了。"
+    },
+    "stops": {
+      "pos": "動詞",
+      "zh": "停下來（第三人稱單數）",
+      "phonics": "stops",
+      "example": "The school bus stops in front of our house.",
+      "exampleZh": "校車停在我們家前面。"
+    },
+    "stories": {
+      "pos": "名詞",
+      "zh": "故事（story 的複數）",
+      "phonics": "sto-ries",
+      "example": "My mom tells bedtime stories every night.",
+      "exampleZh": "我媽媽每天晚上講床邊故事。"
+    },
+    "study": {
+      "pos": "動詞",
+      "zh": "讀書；學習",
+      "phonics": "stud-y",
+      "example": "I study English for fifteen minutes a day.",
+      "exampleZh": "我每天讀十五分鐘英文。"
+    },
+    "stupid": {
+      "pos": "形容詞",
+      "zh": "愚笨的；笨的",
+      "phonics": "stu-pid",
+      "example": "He thought the idea was stupid, but it worked!",
+      "exampleZh": "他以為這個點子很笨，結果成功了！"
+    },
+    "successful": {
+      "pos": "形容詞",
+      "zh": "成功的",
+      "phonics": "suc-cess-ful",
+      "example": "She worked hard and became a successful artist.",
+      "exampleZh": "她很努力，成為了一位成功的藝術家。"
+    },
+    "suit": {
+      "pos": "名詞",
+      "zh": "西裝；套裝",
+      "phonics": "suit",
+      "example": "My father wears a neat black suit to work.",
+      "exampleZh": "我爸爸穿整齊的黑西裝去上班。"
+    },
+    "surprise": {
+      "pos": "名詞／動詞",
+      "zh": "驚訝；驚喜",
+      "phonics": "sur-prise",
+      "example": "To my surprise, I won the first prize!",
+      "exampleZh": "令我驚訝的是，我得了第一名！",
+      "note": "To my surprise = 令我驚訝的是。"
+    },
+    "surprised": {
+      "pos": "形容詞",
+      "zh": "感到驚訝的",
+      "phonics": "sur-prised",
+      "example": "I was surprised to see my friend at the zoo.",
+      "exampleZh": "我很驚訝在動物園遇見我的朋友。"
+    },
+    "take": {
+      "pos": "動詞",
+      "zh": "拿；帶；花費（時間）",
+      "phonics": "take",
+      "example": "Don't forget to take your umbrella.",
+      "exampleZh": "別忘了帶你的雨傘。",
+      "note": "課本筆記三態：take - took - taken；take a break = 休息；take out = 拿出／丟。"
+    },
+    "taking": {
+      "pos": "動詞",
+      "zh": "拿；進行（take 去 e + ing）",
+      "phonics": "tak-ing",
+      "example": "I am taking a short break after homework.",
+      "exampleZh": "寫完功課後我正在短暫休息。"
+    },
+    "talk": {
+      "pos": "動詞",
+      "zh": "說話；聊天",
+      "phonics": "talk",
+      "example": "I like to talk with my best friend.",
+      "exampleZh": "我喜歡和最好的朋友聊天。"
+    },
+    "talking": {
+      "pos": "動詞",
+      "zh": "正在說話／聊天（talk + ing）",
+      "phonics": "talk-ing",
+      "example": "The students are talking happily.",
+      "exampleZh": "學生們正開心地聊天。"
+    },
+    "talks": {
+      "pos": "動詞",
+      "zh": "說話（第三人稱單數）",
+      "phonics": "talks",
+      "example": "The father talks to his son while fishing.",
+      "exampleZh": "爸爸在釣魚的時候和兒子聊天。"
+    },
+    "teaches": {
+      "pos": "動詞",
+      "zh": "教導（teach 的第三人稱單數）",
+      "phonics": "teach-es",
+      "example": "Miss Lin teaches us how to draw.",
+      "exampleZh": "林老師教我們如何畫畫。"
+    },
+    "tears": {
+      "pos": "名詞",
+      "zh": "眼淚；淚水（複數）",
+      "phonics": "tears",
+      "example": "Her eyes were full of tears of joy.",
+      "exampleZh": "她的眼睛充滿了開心的淚水。",
+      "note": "burst into tears = 突然大哭。"
+    },
+    "teeth": {
+      "pos": "名詞",
+      "zh": "牙齒（tooth 的複數）",
+      "phonics": "teeth",
+      "example": "Brush your teeth twice a day.",
+      "exampleZh": "每天刷兩次牙。"
+    },
+    "tell": {
+      "pos": "動詞",
+      "zh": "告訴；講（故事）",
+      "phonics": "tell",
+      "example": "Please tell me what happened at school.",
+      "exampleZh": "請告訴我學校發生了什麼事。"
+    },
+    "tells": {
+      "pos": "動詞",
+      "zh": "告訴；講（第三人稱單數）",
+      "phonics": "tells",
+      "example": "My grandpa tells wonderful stories.",
+      "exampleZh": "我爺爺會講很棒的故事。"
+    },
+    "ten": {
+      "pos": "數詞",
+      "zh": "十",
+      "phonics": "ten",
+      "example": "I saved ten coins in my box.",
+      "exampleZh": "我在盒子裡存了十枚硬幣。"
+    },
+    "that": {
+      "pos": "代名詞／連接詞",
+      "zh": "那個；（連接子句）",
+      "phonics": "that",
+      "example": "I think that this cake is yummy.",
+      "exampleZh": "我覺得這個蛋糕很好吃。"
+    },
+    "that's": {
+      "pos": "縮寫",
+      "zh": "那是（that is）",
+      "phonics": "that's",
+      "example": "That's a really good idea!",
+      "exampleZh": "那真是個好主意！"
+    },
+    "the": {
+      "pos": "定冠詞",
+      "zh": "這個；那個（特指）",
+      "phonics": "the",
+      "example": "The sun is shining brightly today.",
+      "exampleZh": "今天太陽非常耀眼。"
+    },
+    "their": {
+      "pos": "所有格",
+      "zh": "他們的",
+      "phonics": "their",
+      "example": "The children put on their shoes.",
+      "exampleZh": "孩子們穿上他們的鞋子。"
+    },
+    "them": {
+      "pos": "代名詞",
+      "zh": "他們／牠們（受格）",
+      "phonics": "them",
+      "example": "I saw two ducks and fed them some bread.",
+      "exampleZh": "我看到兩隻鴨子，餵了牠們一點麵包。"
+    },
+    "then": {
+      "pos": "副詞",
+      "zh": "然後；那時",
+      "phonics": "then",
+      "example": "First we read, and then we play games.",
+      "exampleZh": "我們先讀書，然後再玩遊戲。",
+      "note": "from then on = 從那時起。"
+    },
+    "there": {
+      "pos": "副詞",
+      "zh": "那裡；（There is/are 表示「有」）",
+      "phonics": "there",
+      "example": "There is a cute rabbit over there.",
+      "exampleZh": "那邊有一隻可愛的兔子。"
+    },
+    "they": {
+      "pos": "代名詞",
+      "zh": "他們；牠們",
+      "phonics": "they",
+      "example": "They are playing together in the yard.",
+      "exampleZh": "他們正在院子裡一起玩。"
+    },
+    "think": {
+      "pos": "動詞",
+      "zh": "認為；想",
+      "phonics": "think",
+      "example": "I think English is fun to learn.",
+      "exampleZh": "我覺得學英文很有趣。",
+      "note": "過去式是 thought。"
+    },
+    "thinks": {
+      "pos": "動詞",
+      "zh": "認為；想（第三人稱單數）",
+      "phonics": "thinks",
+      "example": "She thinks this picture book is funny.",
+      "exampleZh": "她覺得這本繪本很好笑。"
+    },
+    "this": {
+      "pos": "代名詞／形容詞",
+      "zh": "這個",
+      "phonics": "this",
+      "example": "This is my favorite color.",
+      "exampleZh": "這是我最喜歡的顏色。"
+    },
+    "thought": {
+      "pos": "動詞",
+      "zh": "以為；想（think 的過去式）",
+      "phonics": "thought",
+      "example": "I thought it was going to rain today.",
+      "exampleZh": "我以為今天會下雨。"
+    },
+    "threw": {
+      "pos": "動詞",
+      "zh": "丟；扔（throw 的過去式）",
+      "phonics": "threw",
+      "example": "He threw the ball to his brother.",
+      "exampleZh": "他把球丟給弟弟。",
+      "note": "課本筆記三態：throw - threw - thrown。"
+    },
+    "ties": {
+      "pos": "動詞",
+      "zh": "綁；繫（tie 的第三人稱單數）",
+      "phonics": "ties",
+      "example": "He ties his shoelaces before running.",
+      "exampleZh": "他跑步前先綁好鞋帶。",
+      "note": "tie A to B = 把 A 綁到 B 上。"
+    },
+    "time": {
+      "pos": "名詞",
+      "zh": "時間；次數",
+      "phonics": "time",
+      "example": "We had a good time at the beach.",
+      "exampleZh": "我們在海灘玩得很開心。",
+      "note": "have a good time = 玩得開心。"
+    },
+    "times": {
+      "pos": "名詞",
+      "zh": "時候；次數（複數）",
+      "phonics": "times",
+      "example": "At times, I like to read quietly in my room.",
+      "exampleZh": "有時候，我喜歡安靜地在房間裡看書。",
+      "note": "at times = 有時；at other times = 其他時候。"
+    },
+    "tired": {
+      "pos": "形容詞",
+      "zh": "累的；疲倦的",
+      "phonics": "tired",
+      "example": "I feel tired after swimming for an hour.",
+      "exampleZh": "游泳一小時後我覺得很累。",
+      "note": "too tired to V = 太累而無法…；課本筆記：Be tired of N（對…感到厭煩）。"
+    },
+    "to": {
+      "pos": "介系詞／不定詞",
+      "zh": "到；向；去（+ 原形動詞）",
+      "phonics": "to",
+      "example": "I walk to the park with my mom.",
+      "exampleZh": "我和媽媽走路去公園。"
+    },
+    "too": {
+      "pos": "副詞",
+      "zh": "太…；也",
+      "phonics": "too",
+      "example": "This box is too heavy to carry.",
+      "exampleZh": "這個箱子太重了搬不動。",
+      "note": "too + 形容詞 + to V = 太…以致於不能…。"
+    },
+    "took": {
+      "pos": "動詞",
+      "zh": "拿；帶走（take 的過去式）",
+      "phonics": "took",
+      "example": "Who took my eraser from the desk?",
+      "exampleZh": "是誰從書桌上拿走了我的橡皮擦？",
+      "note": "take away = 拿走；三態 take-took-taken。"
+    },
+    "toy": {
+      "pos": "名詞",
+      "zh": "玩具",
+      "phonics": "toy",
+      "example": "My little brother loves his toy train.",
+      "exampleZh": "我弟弟非常喜歡他的玩具火車。"
+    },
+    "toys": {
+      "pos": "名詞",
+      "zh": "玩具（複數）",
+      "phonics": "toys",
+      "example": "Please put your toys in the basket.",
+      "exampleZh": "請把你的玩具放進籃子裡。"
+    },
+    "trash": {
+      "pos": "名詞",
+      "zh": "垃圾（不可數）",
+      "phonics": "trash",
+      "example": "Can you help me take out the trash?",
+      "exampleZh": "你可以幫我倒垃圾嗎？",
+      "note": "take out the trash = 丟垃圾。"
+    },
+    "travel": {
+      "pos": "動詞／名詞",
+      "zh": "旅行",
+      "phonics": "trav-el",
+      "example": "My family loves to travel during summer.",
+      "exampleZh": "我們家喜歡在夏天去旅行。"
+    },
+    "tree": {
+      "pos": "名詞",
+      "zh": "樹",
+      "phonics": "tree",
+      "example": "There is a bird's nest in that big tree.",
+      "exampleZh": "那棵大樹上有一個鳥巢。"
+    },
+    "trees": {
+      "pos": "名詞",
+      "zh": "樹（複數）",
+      "phonics": "trees",
+      "example": "Many tall trees grow in the forest.",
+      "exampleZh": "森林裡長著許多高大的樹。"
+    },
+    "trip": {
+      "pos": "名詞",
+      "zh": "旅程；旅行",
+      "phonics": "trip",
+      "example": "We had a fun trip to the mountains.",
+      "exampleZh": "我們去山裡玩了一趟很棒的旅程。"
+    },
+    "turns": {
+      "pos": "動詞",
+      "zh": "轉身；變成（turn 的第三人稱單數）",
+      "phonics": "turns",
+      "example": "He turns around and waves hello.",
+      "exampleZh": "他轉過身揮手打招呼。"
+    },
+    "two": {
+      "pos": "數詞",
+      "zh": "二；兩個",
+      "phonics": "two",
+      "example": "I have two notebooks in my bag.",
+      "exampleZh": "我書包裡有兩本筆記本。"
+    },
+    "under": {
+      "pos": "介系詞",
+      "zh": "在…下面",
+      "phonics": "un-der",
+      "example": "The cat is sleeping under the chair.",
+      "exampleZh": "貓咪正睡在椅子下面。"
+    },
+    "up": {
+      "pos": "副詞",
+      "zh": "向上；起床（wake/get up）",
+      "phonics": "up",
+      "example": "Please stand up and read aloud.",
+      "exampleZh": "請起立大聲朗讀。"
+    },
+    "usually": {
+      "pos": "副詞",
+      "zh": "通常",
+      "phonics": "u-su-al-ly",
+      "example": "I usually eat breakfast at seven o'clock.",
+      "exampleZh": "我通常七點鐘吃早餐。"
+    },
+    "vegetables": {
+      "pos": "名詞",
+      "zh": "蔬菜（複數）",
+      "phonics": "veg-e-ta-bles",
+      "example": "Eating fresh vegetables helps you grow strong.",
+      "exampleZh": "吃新鮮蔬菜能幫助你長壯。"
+    },
+    "very": {
+      "pos": "副詞",
+      "zh": "非常",
+      "phonics": "ver-y",
+      "example": "This strawberry cake is very sweet.",
+      "exampleZh": "這塊草莓蛋糕非常甜。"
+    },
+    "wake": {
+      "pos": "動詞",
+      "zh": "叫醒；醒來",
+      "phonics": "wake",
+      "example": "My alarm clock wakes me up every morning.",
+      "exampleZh": "我的鬧鐘每天早上叫醒我。",
+      "note": "課本筆記三態：wake - woke - woken；wake up = 叫醒／起床。"
+    },
+    "wanted": {
+      "pos": "動詞",
+      "zh": "想要（want 的過去式）",
+      "phonics": "want-ed",
+      "example": "She wanted to buy a cute notebook.",
+      "exampleZh": "她想買一本可愛的筆記本。"
+    },
+    "was": {
+      "pos": "動詞",
+      "zh": "是（am / is 的過去式）",
+      "phonics": "was",
+      "example": "Yesterday was a sunny day.",
+      "exampleZh": "昨天是個晴朗的日子。"
+    },
+    "wave": {
+      "pos": "動詞／名詞",
+      "zh": "揮手；波浪",
+      "phonics": "wave",
+      "example": "I wave at my teacher every morning.",
+      "exampleZh": "我每天早上都會向老師揮手。",
+      "note": "wave at = 對…揮手；wave back = 揮手回應。"
+    },
+    "waves": {
+      "pos": "動詞",
+      "zh": "揮手（wave 的第三人稱單數）",
+      "phonics": "waves",
+      "example": "He waves and says hello to his neighbor.",
+      "exampleZh": "他揮手向鄰居打招呼。"
+    },
+    "way": {
+      "pos": "名詞",
+      "zh": "路；方式",
+      "phonics": "way",
+      "example": "We sang songs all the way home.",
+      "exampleZh": "我們回家的路上一路唱歌。",
+      "note": "all the way = 一路上；come a long way = 大老遠跑來。"
+    },
+    "we": {
+      "pos": "代名詞",
+      "zh": "我們",
+      "phonics": "we",
+      "example": "We are ready for the English class.",
+      "exampleZh": "我們準備好上英文課了。"
+    },
+    "wear": {
+      "pos": "動詞",
+      "zh": "穿；戴",
+      "phonics": "wear",
+      "example": "Wear a warm jacket because it is cold today.",
+      "exampleZh": "今天很冷，要穿件保暖外套。",
+      "note": "三態：wear - wore - worn。"
+    },
+    "wearing": {
+      "pos": "動詞",
+      "zh": "正穿著／戴著（wear + ing）",
+      "phonics": "wear-ing",
+      "example": "The girl is wearing a yellow hat.",
+      "exampleZh": "那個女孩正戴著一頂黃色帽子。"
+    },
+    "well": {
+      "pos": "副詞／形容詞",
+      "zh": "很好地；健康的",
+      "phonics": "well",
+      "example": "We live very well and feel happy.",
+      "exampleZh": "我們過得很好，也很快樂。"
+    },
+    "were": {
+      "pos": "動詞",
+      "zh": "是（are 的過去式）",
+      "phonics": "were",
+      "example": "The coins were still under my pillow.",
+      "exampleZh": "硬幣當時還在我的枕頭下面。"
+    },
+    "what": {
+      "pos": "疑問詞",
+      "zh": "什麼",
+      "phonics": "what",
+      "example": "What do you want to do this weekend?",
+      "exampleZh": "你這週末想做什麼？"
+    },
+    "what's": {
+      "pos": "縮寫",
+      "zh": "什麼是（what is）",
+      "phonics": "what's",
+      "example": "What's wrong? You look sad.",
+      "exampleZh": "怎麼了？你看起來很難過。",
+      "note": "What's worse = 更糟的是；What's wrong = 怎麼了／有啥不對。"
+    },
+    "when": {
+      "pos": "連接詞／疑問詞",
+      "zh": "當…的時候；何時",
+      "phonics": "when",
+      "example": "When I get home, I wash my hands first.",
+      "exampleZh": "當我回到家時，我會先洗手。"
+    },
+    "while": {
+      "pos": "連接詞／名詞",
+      "zh": "當…的時候；一會兒",
+      "phonics": "while",
+      "example": "While we work, we listen to soft music.",
+      "exampleZh": "我們工作的同時會聽輕音樂。",
+      "note": "for a short while = 一小會兒。"
+    },
+    "who": {
+      "pos": "疑問詞／關係代名詞",
+      "zh": "誰",
+      "phonics": "who",
+      "example": "Who is your favorite teacher?",
+      "exampleZh": "誰是你最喜歡的老師？"
+    },
+    "why": {
+      "pos": "疑問詞",
+      "zh": "為什麼",
+      "phonics": "why",
+      "example": "Why don't we play a board game?",
+      "exampleZh": "我們何不來玩桌遊呢？"
+    },
+    "will": {
+      "pos": "助動詞",
+      "zh": "將會；將要",
+      "phonics": "will",
+      "example": "It will be sunny tomorrow.",
+      "exampleZh": "明天會是晴天。",
+      "note": "後面要接原形動詞。"
+    },
+    "wished": {
+      "pos": "動詞",
+      "zh": "許願；希望（wish 的過去式）",
+      "phonics": "wished",
+      "example": "I wished for a puppy on my birthday.",
+      "exampleZh": "我生日時許願想要一隻小狗。"
+    },
+    "with": {
+      "pos": "介系詞",
+      "zh": "和…一起；帶著",
+      "phonics": "with",
+      "example": "I like to read stories with my sister.",
+      "exampleZh": "我喜歡和妹妹一起讀故事。"
+    },
+    "without": {
+      "pos": "介系詞",
+      "zh": "沒有",
+      "phonics": "with-out",
+      "example": "He left home without taking his umbrella.",
+      "exampleZh": "他沒帶雨傘就出門了。",
+      "note": "without + V-ing = 沒有做某事。"
+    },
+    "woke": {
+      "pos": "動詞",
+      "zh": "叫醒；醒來（wake 的過去式）",
+      "phonics": "woke",
+      "example": "My mom woke me up at seven today.",
+      "exampleZh": "我媽媽今天七點叫醒我。",
+      "note": "課本筆記三態：wake - woke - woken。"
+    },
+    "wood": {
+      "pos": "名詞",
+      "zh": "木頭；木材",
+      "phonics": "wood",
+      "example": "This little dollhouse is made of wood.",
+      "exampleZh": "這座小娃娃屋是用木頭做的。"
+    },
+    "work": {
+      "pos": "動詞／名詞",
+      "zh": "工作",
+      "phonics": "work",
+      "example": "The farmer and his son work on the farm.",
+      "exampleZh": "農夫和兒子在農場工作。",
+      "note": "work around the house = 做家事。"
+    },
+    "working": {
+      "pos": "動詞",
+      "zh": "正在工作（work + ing）",
+      "phonics": "work-ing",
+      "example": "My dad is working on his computer.",
+      "exampleZh": "我爸爸正在用電腦工作。"
+    },
+    "worse": {
+      "pos": "形容詞",
+      "zh": "更糟的（bad 的比較級）",
+      "phonics": "worse",
+      "example": "What's worse, it started to rain heavily.",
+      "exampleZh": "更糟的是，開始下起大雨了。",
+      "note": "What's worse = 更糟的是。"
+    },
+    "wrong": {
+      "pos": "形容詞",
+      "zh": "錯誤的；不對的",
+      "phonics": "wrong",
+      "example": "What's wrong about taking a short break?",
+      "exampleZh": "短暫休息一下有什麼不對？"
+    },
+    "yes": {
+      "pos": "副詞",
+      "zh": "是的",
+      "phonics": "yes",
+      "example": "Yes, I finished all my homework!",
+      "exampleZh": "是的，我寫完所有功課了！"
+    },
+    "you": {
+      "pos": "代名詞",
+      "zh": "你；你們",
+      "phonics": "you",
+      "example": "Thank you for helping me!",
+      "exampleZh": "謝謝你幫助我！"
+    },
+    "your": {
+      "pos": "所有格",
+      "zh": "你的；你們的",
+      "phonics": "your",
+      "example": "Don't forget to bring your water bottle.",
+      "exampleZh": "別忘了帶你的水壺。"
+    }
+  },
+  "phrases": {
+    "wake me up": {
+      "zh": "叫醒我",
+      "note": "wake + 人 + up = 叫醒某人（代名詞放中間）"
+    },
+    "wake up": {
+      "zh": "叫醒；起床",
+      "note": "動詞三態：wake - woke - woken"
+    },
+    "get up": {
+      "zh": "起床",
+      "note": "get up = 從床上起來"
+    },
+    "so that": {
+      "zh": "如此一來；以便",
+      "note": "後面常接 can / could + 原形動詞，表示目的"
+    },
+    "work around the house": {
+      "zh": "做家事",
+      "note": "同義筆記：do the chores / do the housework"
+    },
+    "take out the trash": {
+      "zh": "丟垃圾；倒垃圾",
+      "note": "日常家事必考片語"
+    },
+    "do the dishes": {
+      "zh": "洗碗",
+      "note": "日常家事必考片語"
+    },
+    "too tired to": {
+      "zh": "太累而無法…",
+      "note": "句型：too + 形容詞 + to + 原形動詞"
+    },
+    "take a short break": {
+      "zh": "短暫休息一下",
+      "note": "take / have a break = 休息"
+    },
+    "take a break": {
+      "zh": "休息一下",
+      "note": "finish 後面要接 V-ing：finish taking a break"
+    },
+    "taking a short break": {
+      "zh": "短暫休息一下",
+      "note": "spend + 時間 + V-ing：spend two hours taking a short break"
+    },
+    "taking a break": {
+      "zh": "休息",
+      "note": "finish + V-ing：finish taking a break"
+    },
+    "fall asleep": {
+      "zh": "睡著",
+      "note": "fall 的過去式是 fell"
+    },
+    "go to bed": {
+      "zh": "上床睡覺",
+      "note": "不加 the，直接說 go to bed"
+    },
+    "right away": {
+      "zh": "立刻；馬上",
+      "note": "同義詞：at once"
+    },
+    "instead of": {
+      "zh": "而不是；取代",
+      "note": "後面可接名詞、代名詞或 V-ing"
+    },
+    "first grader": {
+      "zh": "一年級生",
+      "note": "序數筆記：first, second, third, fourth, fifth, sixth"
+    },
+    "ask for": {
+      "zh": "要求得到；請求",
+      "note": "get the gift you ask for = 得到你想要的禮物"
+    },
+    "from then on": {
+      "zh": "從那時起",
+      "note": "故事常用時間轉折片語"
+    },
+    "as soon as": {
+      "zh": "一…就…",
+      "note": "課本筆記句型：As soon as S V, S V."
+    },
+    "what's worse": {
+      "zh": "更糟的是",
+      "note": "用來引出接下來的壞消息"
+    },
+    "in return": {
+      "zh": "作為回報；作為交換",
+      "note": "didn't see a computer in return = 沒看到電腦作為回報"
+    },
+    "mad at": {
+      "zh": "對…生氣",
+      "note": "be mad at 某人／某物 = 對…非常生氣"
+    },
+    "bad dream": {
+      "zh": "惡夢",
+      "note": "have a bad dream = 做惡夢"
+    },
+    "next to": {
+      "zh": "在…旁邊；在…隔壁",
+      "note": "lying next to me = 躺在我旁邊"
+    },
+    "burst into tears": {
+      "zh": "突然大哭起來",
+      "note": "課本筆記：burst into + 名詞（tears/laughter）；burst out + V-ing（crying/laughing）"
+    },
+    "to my surprise": {
+      "zh": "令我驚訝的是",
+      "note": "固定介系詞用 To：To one's surprise"
+    },
+    "different from": {
+      "zh": "與…不一樣的",
+      "note": "固定介系詞用 from：be different from"
+    },
+    "dreamed of": {
+      "zh": "夢想…",
+      "note": "had dreamed of = 之前一直夢想的（過去完成式）"
+    },
+    "good enough": {
+      "zh": "足夠好",
+      "note": "enough 放在形容詞後面！"
+    },
+    "at that moment": {
+      "zh": "在那個時刻",
+      "note": "at + moment 固定搭配"
+    },
+    "took away": {
+      "zh": "拿走（過去式）",
+      "note": "take away = 拿走；三態 take - took - taken"
+    },
+    "in the country": {
+      "zh": "在鄉下",
+      "note": "country 在這裡指「鄉下、鄉村」"
+    },
+    "is made of wood": {
+      "zh": "是用木頭做的",
+      "note": "be made of = 由…製成（看得出原料）"
+    },
+    "in front of": {
+      "zh": "在…前面",
+      "note": "反義詞：behind（在…後面）"
+    },
+    "have a break": {
+      "zh": "中斷休息；休息一下",
+      "note": "同義片語：take a break"
+    },
+    "have a good time": {
+      "zh": "玩得開心；度過愉快時光",
+      "note": "have a good time + V-ing = 做某事很開心"
+    },
+    "at noon": {
+      "zh": "在中午",
+      "note": "固定介系詞用 at"
+    },
+    "for lunch": {
+      "zh": "用午餐；當作午餐",
+      "note": "come back for lunch = 回來吃午餐"
+    },
+    "get on": {
+      "zh": "騎上（馬）；上（車）",
+      "note": "get on the horse = 騎上馬"
+    },
+    "all the way": {
+      "zh": "一路上；全程",
+      "note": "sing, talk, and laugh all the way"
+    },
+    "fishing rod": {
+      "zh": "釣魚竿",
+      "note": "rod 是竿子"
+    },
+    "nothing but": {
+      "zh": "什麼都沒有，只有…",
+      "note": "there is nothing but a few trees = 只有幾棵樹"
+    },
+    "a lot of": {
+      "zh": "許多的",
+      "note": "可接可數複數或不可數名詞"
+    },
+    "a few": {
+      "zh": "幾個；少數",
+      "note": "接可數複數名詞（a few trees）"
+    },
+    "most of the time": {
+      "zh": "多半時間；大部分時候",
+      "note": "表頻率的常用片語"
+    },
+    "on holidays": {
+      "zh": "在假日",
+      "note": "假日期間固定用介系詞 on"
+    },
+    "in his mind": {
+      "zh": "在他的心中",
+      "note": "心裡想著"
+    },
+    "feels sorry for": {
+      "zh": "替…感到難過／同情",
+      "note": "feel sorry for 某人"
+    },
+    "in the mirror": {
+      "zh": "在鏡子裡",
+      "note": "look at oneself in the mirror = 照鏡子"
+    },
+    "proud of": {
+      "zh": "為…感到光榮／驕傲",
+      "note": "feel / be proud of oneself"
+    },
+    "at times": {
+      "zh": "有時；偶爾",
+      "note": "同義詞：sometimes"
+    },
+    "at other times": {
+      "zh": "其他時候",
+      "note": "常與 At times 成對使用"
+    },
+    "by the river": {
+      "zh": "在河邊",
+      "note": "by = 在…旁邊"
+    },
+    "once and for all": {
+      "zh": "就這麼一次；徹底解決",
+      "note": "ask the question once and for all = 徹底問清楚"
+    },
+    "waves at": {
+      "zh": "對…揮手",
+      "note": "wave at 某人 = 向某人揮手"
+    },
+    "wave back": {
+      "zh": "揮手回應",
+      "note": "回禮揮手"
+    },
+    "excuse me": {
+      "zh": "不好意思；請問一下",
+      "note": "向陌生人搭話的禮貌用語"
+    },
+    "for a short while": {
+      "zh": "一小會兒；短暫時間",
+      "note": "while 當名詞表示「一會兒」"
+    },
+    "the other side of": {
+      "zh": "…的另一邊",
+      "note": "from the other side of the mountain = 從山的另一邊"
+    },
+    "come a long way": {
+      "zh": "大老遠跑來",
+      "note": "走了很遠的路過來"
+    },
+    "make money": {
+      "zh": "賺錢",
+      "note": "make money by selling... = 靠著賣…賺錢"
+    },
+    "brings happiness": {
+      "zh": "帶來快樂",
+      "note": "bring = 帶來；happiness = 快樂（名詞）"
+    },
+    "decides to": {
+      "zh": "決定要…",
+      "note": "decide to + 原形動詞"
+    }
+  }
+}
