@@ -2196,7 +2196,7 @@
         <span class="brand-icon">🏡</span>
         <div>
           <h1 class="brand-title">森林娃娃屋英文闖關</h1>
-          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端互動閱讀版 · W3</span></p>
+          <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端互動閱讀版 · W3.1</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -4788,6 +4788,8 @@
       return score;
     }
 
+    let fallbackLocalVoice = null;
+
     function initVoices() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
@@ -4795,8 +4797,18 @@
 
       const isDeepOrNovelty = (v) =>
         /Eddy|Reed|Grandpa|Rocko|Sandy|Shelley|Flo|YunJhe|Zhiwei|Li-Mu|Yu-shu|Sinji/i.test(v.name || "");
+      const isOnlineRemote = (v) =>
+        v.localService === false || /Online/i.test(v.name || "");
+
+      // 優先選擇本機離線語音（iPad Siri/Samantha 與 Windows Microsoft Zira 皆為本機語音，不會被公司網路或防火牆擋掉）
+      fallbackLocalVoice =
+        voices.find(v => v.lang === "en-US" && !isOnlineRemote(v) && /Enhanced|Premium|Siri|Samantha|Alex|Zira|Aria|Jenny/i.test(v.name) && !isDeepOrNovelty(v)) ||
+        voices.find(v => v.lang === "en-US" && !isOnlineRemote(v) && !isDeepOrNovelty(v)) ||
+        voices.find(v => v.lang && v.lang.startsWith("en") && !isOnlineRemote(v)) ||
+        null;
 
       preferredVoice =
+        fallbackLocalVoice ||
         voices.find(v => v.lang === "en-US" && /Natural|Online|Enhanced|Premium|Siri/i.test(v.name) && !isDeepOrNovelty(v)) ||
         voices.find(v => v.lang === "en-US" && /Samantha|Alex|Google US English|Jenny|Aria/i.test(v.name)) ||
         voices.find(v => v.lang === "en-US" && !isDeepOrNovelty(v)) ||
@@ -4806,7 +4818,11 @@
 
       const zhVoices = voices
         .filter(v => /^zh/i.test(v.lang || ""))
-        .sort((a, b) => scoreZhVoice(b) - scoreZhVoice(a));
+        .sort((a, b) => {
+          const locDiff = (b.localService ? 1 : 0) - (a.localService ? 1 : 0);
+          if (locDiff !== 0) return locDiff * 60;
+          return scoreZhVoice(b) - scoreZhVoice(a);
+        });
 
       preferredZhVoice =
         zhVoices.find(v => /hanhan/i.test(v.name || "")) ||
@@ -4908,21 +4924,29 @@
       updateStorySpeechUI();
     }
 
-    function speakText(text, rate = 0.9) {
+    function speakText(text, rate = 0.9, retryDefault = false) {
       if (!("speechSynthesis" in window) || !text) return;
-      stopSpeech();
-      initVoices();
+      if (!retryDefault) {
+        stopSpeech();
+        initVoices();
+      }
+      try { window.speechSynthesis.resume(); } catch (e) {}
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
       utter.rate = rate;
       utter.volume = 1.0;
-      if (preferredVoice) utter.voice = preferredVoice;
+      if (!retryDefault && preferredVoice) {
+        utter.voice = preferredVoice;
+      }
       currentUtterance = utter;
       utter.onend = () => {
         if (currentUtterance === utter) currentUtterance = null;
       };
       utter.onerror = () => {
         if (currentUtterance === utter) currentUtterance = null;
+        if (!retryDefault && preferredVoice) {
+          speakText(text, rate, true);
+        }
       };
       window.speechSynthesis.speak(utter);
     }
@@ -4968,7 +4992,9 @@
       speechSessionId += 1;
       const mySession = speechSessionId;
 
-      function speakNext() {
+      let consecutiveErrors = 0;
+
+      function speakNext(useDefaultVoice = false) {
         if (mySession !== speechSessionId || storySpeech.paused) return;
         if (storySpeech.index >= storySpeech.queue.length) {
           storySpeech.active = false;
@@ -4984,7 +5010,7 @@
         if (!remaining.trim()) {
           storySpeech.index += 1;
           storySpeech.charOffset = 0;
-          speakNext();
+          speakNext(false);
           return;
         }
 
@@ -4994,6 +5020,7 @@
         storySpeech.utterStartTime = Date.now();
         updateStorySpeechUI();
 
+        try { window.speechSynthesis.resume(); } catch (e) {}
         const utter = new SpeechSynthesisUtterance(remaining);
         utter.lang = item.lang;
         utter.rate = storySpeech.rate;
@@ -5001,14 +5028,18 @@
         if (item.lang === "zh-TW") {
           utter.volume = 1.0;
           utter.pitch = 1.05;
-          if (preferredZhVoice) utter.voice = preferredZhVoice;
+          if (!useDefaultVoice && preferredZhVoice) utter.voice = preferredZhVoice;
         } else {
           utter.volume = storySpeech.mode === "bilingual" ? 0.8 : 1.0;
           utter.pitch = 1.0;
-          if (preferredVoice) utter.voice = preferredVoice;
+          if (!useDefaultVoice && preferredVoice) utter.voice = preferredVoice;
         }
 
         currentUtterance = utter;
+
+        utter.onstart = () => {
+          consecutiveErrors = 0;
+        };
 
         utter.onboundary = (event) => {
           if (mySession !== speechSessionId || storySpeech.paused) return;
@@ -5020,15 +5051,33 @@
 
         utter.onend = () => {
           if (mySession !== speechSessionId || storySpeech.paused) return;
+          consecutiveErrors = 0;
           storySpeech.index += 1;
           storySpeech.charOffset = 0;
-          speakNext();
+          speakNext(false);
         };
         utter.onerror = () => {
           if (mySession !== speechSessionId || storySpeech.paused) return;
+          if (!useDefaultVoice && utter.voice) {
+            speakNext(true);
+            return;
+          }
+          consecutiveErrors += 1;
+          if (consecutiveErrors >= 3) {
+            storySpeech.active = false;
+            storySpeech.paused = false;
+            currentUtterance = null;
+            updateStorySpeechUI();
+            const statusEl = document.getElementById("readingStatus");
+            if (statusEl) {
+              statusEl.textContent = "⚠️ 這台電腦瀏覽器的系統語音引擎無法發音（可能未安裝 Windows 英文語音包或被網路限制），建議直接播放真人 MP3 或改用 iPad／手機開啟！";
+              statusEl.classList.add("show");
+            }
+            return;
+          }
           storySpeech.index += 1;
           storySpeech.charOffset = 0;
-          speakNext();
+          speakNext(false);
         };
         window.speechSynthesis.speak(utter);
       }
@@ -7376,6 +7425,8 @@
       audioLocalMetaCache[key] = null;
     }
 
+    const audioRemoteResolvedCache = {}; // slot.url -> resolvedUrl | ""
+
     async function checkRemoteAudioExists(url) {
       if (!url) return false;
       if (typeof audioRemoteCheckCache[url] === "boolean") {
@@ -7390,6 +7441,28 @@
         audioRemoteCheckCache[url] = false;
         return false;
       }
+    }
+
+    async function resolveRemoteAudioUrl(primaryUrl) {
+      if (!primaryUrl) return "";
+      if (typeof audioRemoteResolvedCache[primaryUrl] === "string") {
+        return audioRemoteResolvedCache[primaryUrl];
+      }
+      const candidates = [primaryUrl];
+      if (primaryUrl.startsWith("assets/audio/")) {
+        candidates.push(primaryUrl.replace(/^assets\//, ""));
+      } else if (primaryUrl.startsWith("audio/")) {
+        candidates.push("assets/" + primaryUrl);
+      }
+      for (const cand of candidates) {
+        const ok = await checkRemoteAudioExists(cand);
+        if (ok) {
+          audioRemoteResolvedCache[primaryUrl] = cand;
+          return cand;
+        }
+      }
+      audioRemoteResolvedCache[primaryUrl] = "";
+      return "";
     }
 
     function pauseReviewMp3IfPlaying() {
@@ -7837,7 +7910,7 @@
 
           <div class="review-import-bar" id="reviewImportBar">
             <div>
-              <strong>🎵 補習班真人 MP3 管理</strong>（本機匯入不公開，或上傳至 GitHub <code>assets/audio/</code>）
+              <strong>🎵 補習班真人 MP3 管理</strong>（本機匯入不公開，或上傳至 GitHub <code>audio/</code>（或 <code>assets/audio/</code>））
             </div>
             <div class="review-import-btns" id="reviewImportBtns"></div>
           </div>
@@ -7921,12 +7994,12 @@
           audioSrc = activeLocal.url;
           sourceLabel = `📱 本機真人音檔：${activeLocal.filename}`;
         } else if (activeSlot.url) {
-          const remoteOk = await checkRemoteAudioExists(activeSlot.url);
+          const foundUrl = await resolveRemoteAudioUrl(activeSlot.url);
           if (mySeq !== reviewAudioCheckSeq) return;
-          if (remoteOk) {
+          if (foundUrl) {
             resolvedSource = "remote";
-            audioSrc = activeSlot.url;
-            sourceLabel = `☁️ 雲端真人音檔：${activeSlot.url.split("/").pop()}`;
+            audioSrc = foundUrl;
+            sourceLabel = `☁️ 雲端真人音檔：${foundUrl.split("/").pop()}`;
           }
         }
       }
@@ -7957,7 +8030,7 @@
         }
       } else {
         const aiMode = trackType === "bi" ? "bilingual" : "en";
-        const hasRealAvailable = !!(activeLocal || (activeSlot && audioRemoteCheckCache[activeSlot.url]));
+        const hasRealAvailable = !!(activeLocal || (activeSlot && audioRemoteResolvedCache[activeSlot.url]));
         badge.className = "review-source-badge ai";
         badge.textContent = state.reviewUseAi ? "🤖 AI 朗讀模式" : "🤖 AI 自動備援（尚未匯入真人 MP3）";
         mount.innerHTML = `
