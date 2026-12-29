@@ -2196,7 +2196,7 @@
  <span class="brand-icon">🏡</span>
  <div>
  <h1 class="brand-title">森林娃娃屋英文闖關</h1>
- <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端互動閱讀版 · W4</span></p>
+ <p class="brand-sub">🐰 跟著森林小動物一起聽、讀、拼、造句，賺星星佈置娃娃屋！<span style="display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:#EAF4EE; color:#4A7C59; font-weight:800; font-size:0.75rem;">雲端互動閱讀版 · W4.1</span></p>
  </div>
  </div>
  <div class="top-actions">
@@ -2232,7 +2232,7 @@
  ];
 
  // =========================================================================
- // ===== 🏡 森林娃娃屋商店目錄（48 項：三層定價，分五大類）=====
+ // ===== 🏡 森林娃娃屋商店目錄（100 項：三層定價，分五大類）=====
  // =========================================================================
  const DH_CATEGORIES = [
  { id: "all", label: "✨ 全部" },
@@ -2831,6 +2831,62 @@
  interact: "feast",
  isLight: true,
  desc: "鋪上冬青刺繡桌巾，擺滿金黃烤火雞、樹幹蛋糕與燭台的派對餐桌"
+ },
+ {
+ id: "dec_camp_kitchen_shelf",
+ source: "shop",
+ category: "furniture",
+ rarity: "R",
+ name: "營地廚房雙層掛架",
+ img: "assets/dollhouse/dec_camp_kitchen_shelf.png",
+ icon: "🍳",
+ price: 85,
+ baseW: 20,
+ interact: "camp_kitchen",
+ isLight: true,
+ desc: "原木鍛鐵雙層露營料理架，吊掛銅鍋、鑄鐵鍋、琺瑯壺與發光黃銅營燈（夜晚會發光）"
+ },
+ {
+ id: "dec_camp_table_chairs",
+ source: "shop",
+ category: "furniture",
+ rarity: "N",
+ name: "露營折疊桌椅組",
+ img: "assets/dollhouse/dec_camp_table_chairs.png",
+ icon: "🪑",
+ price: 75,
+ baseW: 22,
+ interact: "camp_table",
+ isLight: true,
+ desc: "原木蛋捲折疊桌配兩張帆布露營椅，桌上擺著莓果派、琺瑯壺、果籃與小營燈"
+ },
+ {
+ id: "dec_canvas_camp_cot",
+ source: "shop",
+ category: "furniture",
+ rarity: "N",
+ name: "露營帆布折疊行軍床",
+ img: "assets/dollhouse/dec_canvas_camp_cot.png",
+ icon: "🛏️",
+ price: 70,
+ baseW: 20,
+ interact: "camp_cot",
+ isLight: true,
+ desc: "橄欖綠帆布木架行軍床，鋪著紅白格羊毛毯，床邊配木箱小桌、故事書與發光馬燈"
+ },
+ {
+ id: "dec_camping_gear_rack",
+ source: "shop",
+ category: "decor",
+ rarity: "N",
+ name: "A字型營地裝備掛架",
+ img: "assets/dollhouse/dec_camping_gear_rack.png",
+ icon: "🎒",
+ price: 65,
+ baseW: 19,
+ interact: "gear_rack",
+ isLight: true,
+ desc: "原木A字裝備掛架，吊掛帆布登山包、攀岩繩、金屬水壺、營燈與下層野營爐具柴堆"
  },
 
  // =====================================================================
@@ -3616,6 +3672,75 @@
  interact: "mushroom_mailbox",
  isLight: true,
  desc: "【第九彈隱藏版 SSR】紅白點點香菇屋頂、雙發光掛燈與青鳥棲息的童話森林信箱樹屋（夜晚會發光）！"
+ },
+ {
+ id: "char_bear_camper",
+ source: "gacha",
+ category: "character",
+ rarity: "N",
+ name: "小熊露營家",
+ img: "assets/dollhouse/char_bear_camper.png",
+ icon: "🐻",
+ price: 0,
+ baseW: 12,
+ interact: "animal",
+ isLight: true,
+ greetings: [
+ "Time to set up camp in the woods!",
+ "My brass lantern lights the forest trail!",
+ "Great job earning stars for our camp!"
+ ],
+ desc: "戴芥末黃粗針織毛帽、穿橄欖綠工裝外套，手提發光黃銅營燈與木手杖的小熊露營家"
+ },
+ {
+ id: "char_rabbit_hiker",
+ source: "gacha",
+ category: "character",
+ rarity: "N",
+ name: "兔兔登山家",
+ img: "assets/dollhouse/char_rabbit_hiker.png",
+ icon: "🐰",
+ price: 0,
+ baseW: 12,
+ interact: "animal",
+ greetings: [
+ "Let's check the trail map together!",
+ "Follow my compass to new English words!",
+ "Hiking in the forest is so exciting!"
+ ],
+ desc: "戴遮陽帽與探險背心、掛著迷你黃銅羅盤並手持手繪森林地圖的垂耳兔登山家"
+ },
+ {
+ id: "char_badger_cook",
+ source: "gacha",
+ category: "character",
+ rarity: "R",
+ name: "獾大廚營地料理師",
+ img: "assets/dollhouse/char_badger_cook.png",
+ icon: "🦡",
+ price: 0,
+ baseW: 12,
+ interact: "animal",
+ greetings: [
+ "Fresh camp coffee and warm bread are ready!",
+ "What shall we cook over the campfire today?",
+ "Your English practice smells as sweet as fresh bread!"
+ ],
+ desc: "繫著紅格領巾與帆布工作圍裙、手捧藍色琺瑯咖啡壺與木湯匙的營地料理師獾大廚"
+ },
+ {
+ id: "dec_stone_firepit_tripod",
+ source: "gacha",
+ category: "vehicle",
+ rarity: "SSR",
+ name: "石砌營火三腳吊鍋組",
+ img: "assets/dollhouse/dec_stone_firepit_tripod.png",
+ icon: "🔥",
+ price: 0,
+ baseW: 21,
+ interact: "stone_firepit",
+ isLight: true,
+ desc: "【第十彈隱藏版 SSR】圓石營火坑與鍛鐵三腳架吊銅壺、劈柴墩與烤棉花糖枝條（夜晚會發光）！"
  }
  ];
 
@@ -6227,12 +6352,12 @@
  <section class="gacha-panel">
  <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--wood-deep);">🌲 森林樹樁驚喜扭蛋機（限定盲盒）</h2>
  <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">
- 每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>30 位森林夥伴、復古車具與 11 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
+ 每轉一次 <strong>${isAdminUser() ? "免費（測試模式）" : `${GACHA_COST} ⭐`}</strong>，專屬轉出 <strong>33 位森林夥伴、復古車具與 12 款 SSR 隱藏版</strong>！抽到重複退還 ${GACHA_DUP_REFUND} ⭐，連抽 3 次保底必出新品。
  </p>
  <div class="gacha-odds-row">
  <span class="rarity-badge rarity-N" style="position:static;">N 森林夥伴 / 腳踏車 55%</span>
  <span class="rarity-badge rarity-R" style="position:static;">R 稀有夥伴 / 野餐車 35%</span>
- <span class="rarity-badge rarity-SSR" style="position:static;">SSR 11 款夢幻隱藏版（含橡實扭蛋車／香菇信箱樹屋／聖誕雪橇）10%</span>
+ <span class="rarity-badge rarity-SSR" style="position:static;">SSR 12 款夢幻隱藏版（含石砌營火吊鍋／橡實扭蛋車／香菇信箱樹屋）10%</span>
  </div>
  <div style="font-weight:800; color:var(--green-deep); font-size:0.95rem; margin-bottom:4px;">
  📖 扭蛋限定圖鑑：已收集 ${ownedGacha.length} / ${gachaPool.length} 件
@@ -6304,7 +6429,7 @@
  這裡專賣「房子場景、經典家具與居家小物」，存夠星星就能直接帶回家佈置！
  </p>
  <div class="shop-exclusive-note">
- <span>🐰 想要 30 位森林夥伴、橡實扭蛋車與 11 款 SSR 隱藏版嗎？它們是「森林扭蛋」限定喔！</span>
+ <span>🐰 想要 33 位森林夥伴、橡實扭蛋車與 12 款 SSR 隱藏版嗎？它們是「森林扭蛋」限定喔！</span>
  <button class="dh-mini-btn" onclick="switchDhTab('gacha')">🎰 前往扭蛋機 →</button>
  </div>
  <div class="dh-cat-pills">${shopCatPillsHtml}</div>
@@ -6714,6 +6839,21 @@
  playGachaSpinSound();
  } else if (item.interact === "mushroom_mailbox") {
  spawnItemFxBubble(uid, "🍄 青鳥送信來囉！You got a forest letter! ✉️", "anim-jump");
+ playStarryChime();
+ } else if (item.interact === "camp_kitchen") {
+ spawnItemFxBubble(uid, "🍳 營地廚房開火！現磨咖啡與熱湯好香～", "anim-jump");
+ playSuccessSound();
+ } else if (item.interact === "camp_table") {
+ spawnItemFxBubble(uid, "🥧 森林野餐時間！一起享用莓果派與熱茶 ☕", "anim-jump");
+ playSuccessSound();
+ } else if (item.interact === "camp_cot") {
+ spawnItemFxBubble(uid, "🛏️ 在森林行軍床蓋暖毯看繪本好愜意 ✨", "anim-rock");
+ playSuccessSound();
+ } else if (item.interact === "gear_rack") {
+ spawnItemFxBubble(uid, "🎒 裝備都整齊掛好了！隨時出發探險！", "anim-wiggle");
+ playSuccessSound();
+ } else if (item.interact === "stone_firepit") {
+ spawnItemFxBubble(uid, "🔥 銅壺滾水劈啪響～烤棉花糖好甜喔！✨", "anim-wiggle");
  playStarryChime();
  } else if (item.interact === "bubbles") {
  spawnItemFxBubble(uid, "🫧 泡泡香香浴 ✨", "anim-jump");
